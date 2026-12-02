@@ -46,6 +46,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
+          # Re-runs can originate from an older commit. Always build from the
+          # latest main so generated-data commits never start from a stale SHA.
+          ref: main
           persist-credentials: true
 
       - name: Set up Python
@@ -127,7 +130,11 @@ jobs:
           git add data/discovery_state.json docs/data/
           if ! git diff --cached --quiet; then
             git commit -m "Refresh London sponsor dashboard data"
-            git push
+            # Rebase on the current branch tip in case a human commit landed
+            # while the scans were running, then push explicitly to main.
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
           else
             echo "No generated data changes to commit."
           fi
