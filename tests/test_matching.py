@@ -54,3 +54,14 @@ def test_rank_jobs_excludes_non_london_and_low_relevance_roles():
     ranked = rank_jobs(jobs, PROFILE, min_score=30)
     assert len(ranked) == 1
     assert ranked[0]["location"] == "London"
+
+
+def test_skill_overlap_alone_does_not_promote_unrelated_engineering_roles():
+    job = {
+        "title": "Software Engineer, Cloud Infrastructure",
+        "description": "Python, SQL, Linux, REST APIs, incidents, troubleshooting and AWS.",
+        "location": "London",
+    }
+    score, evidence = score_job(job, PROFILE)
+    assert score == 0
+    assert evidence == ["no relevant support / technical-customer title signal"]
