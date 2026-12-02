@@ -67,6 +67,12 @@ def score_job(job: dict, profile: dict) -> tuple[int, list[str]]:
 
     primary_hits = [term for term in primary if term and term in title]
     adjacent_hits = [term for term in adjacent if term and term in title]
+    # Require title-level evidence of a role the candidate is actually targeting.
+    # Otherwise generic skill mentions in unrelated engineering descriptions can
+    # produce false positives (for example, data engineering or security roles).
+    if not primary_hits and not adjacent_hits:
+        return 0, ["no relevant support / technical-customer title signal"]
+
     skill_hits = [term for term in skill_terms if term and term in full_text]
     strong_hits = [term for term in strong_terms if term and term in full_text]
     seniority_hits = [term for term in seniority_terms if term and term in title]
