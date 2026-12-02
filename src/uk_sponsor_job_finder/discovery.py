@@ -7,6 +7,7 @@ Only manually approved mappings belong in data/career_sources.json.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 import re
@@ -249,6 +250,15 @@ def discover_register(
     _, all_rows = read_register(register_path)
     sponsors = filter_sponsor_rows(all_rows)
     pending = []
+    priority_metadata = {}
+    priority_path = Path("data/priority_sponsors.csv")
+    if priority_path.exists():
+        with priority_path.open("r", encoding="utf-8-sig", newline="") as handle:
+            for priority_row in csv.DictReader(handle):
+                priority_metadata[normalise(priority_row.get("sponsor_name", ""))] = {
+                    "priority": priority_row.get("priority", "normal"),
+                    "sector_hint": priority_row.get("sector_hint", ""),
+                }
     mapped = {
         normalise(row.get("sponsor_name", ""))
         for row in load_json(Path("data/career_sources.json"), {}).get("sources", [])
@@ -267,7 +277,10 @@ def discover_register(
             last_date = None
         if not refresh and last_date and last_date >= cutoff:
             continue
-        pending.append(name)
+        metadata = priority_metadata.get(key_name, {})
+        priority_label = metadata.get("priority", "normal").casefold()
+        priority_rank = 0 if priority_label == "high" else 1 if priority_label == "medium" else 2
+        pending.append((priority_rank, name))
 
     attempted = 0
     errors = 0
@@ -278,12 +291,13 @@ def discover_register(
             file=sys.stderr,
         )
     else:
-        for name in pending[:max(0, limit)]:
+        for _, name in sorted(pending, key=lambda item: (item[0], item[1].casefold()))[:max(0, limit)]:
             query = f'"{name}" official company website careers jobs'
             try:
                 results = brave_search(query, key)
                 record = discover_one(name, results)
                 record["search_query"] = query
+                record.update(priority_metadata.get(normalise(name), {}))
                 checked[normalise(name)] = record
                 attempted += 1
                 print(f"[{record['status']}] {name}")
