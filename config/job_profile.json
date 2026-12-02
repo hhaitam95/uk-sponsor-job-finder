@@ -21,7 +21,8 @@
     "software support specialist",
     "technical support specialist",
     "integration engineer",
-    "platform operations engineer"
+    "platform operations engineer",
+    "technical account manager"
   ],
   "skill_keywords": [
     "saas",
@@ -88,6 +89,14 @@
     "business development",
     "quota-carrying",
     "commission-only"
+  ],
+  "exclude_job_keywords": [
+    "electronic manufacturing environment",
+    "high-volume repair centre",
+    "circuit board level",
+    "electronic hardware at component level",
+    "electronic hardware products at component level",
+    "repair centre operations"
   ],
   "location_keywords": [
     "london",
