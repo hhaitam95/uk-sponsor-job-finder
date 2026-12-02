@@ -23,15 +23,21 @@ LONDON_PLACES = {
     "bexley", "bexleyheath", "brent", "brentford", "bromley", "camden",
     "chiswick", "coulsdon", "croydon", "dagenham", "ealing", "edgware",
     "enfield", "erith", "feltham", "finchley", "greenford", "greenwich",
-    "hackney", "hammersmith", "haringey", "harrow", "harrow weald", "havering",
-    "hayes", "hillingdon", "hounslow", "ilford", "islington", "kensington",
-    "kingston", "kingston upon thames", "lambeth", "lewisham", "merton",
-    "mitcham", "new malden", "newham", "north harrow", "orpington", "pinner",
-    "purley", "redbridge", "richmond", "richmond upon thames", "romford",
-    "sidcup", "south croydon", "south harrow", "southall", "streatham",
-    "stratford", "surbiton", "sutton", "teddington", "tooting", "tottenham",
-    "twickenham", "uxbridge", "waltham forest", "walthamstow", "wandsworth",
-    "wembley", "west drayton", "wimbledon", "woolwich",
+    "hackney", "hammersmith", "hammersmith and fulham", "haringey", "harrow",
+    "harrow weald", "havering", "hayes", "hillingdon", "hounslow", "ilford",
+    "islington", "kensington", "kensington and chelsea", "kingston",
+    "kingston upon thames", "lambeth", "lewisham", "merton", "mitcham",
+    "new malden", "newham", "north harrow", "northolt", "northwood",
+    "orpington", "pinner", "purley", "redbridge", "richmond",
+    "richmond upon thames", "romford", "ruislip", "sidcup", "south croydon",
+    "south harrow", "southall", "streatham", "stratford", "surbiton", "sutton",
+    "teddington", "tooting", "tottenham", "tower hamlets", "twickenham",
+    "uxbridge", "waltham forest", "walthamstow", "wandsworth", "wembley",
+    "west drayton", "westminster", "city of westminster", "wimbledon", "woolwich",
+    "bayswater", "blackheath", "canning town", "catford", "cricklewood",
+    "eltham", "forest gate", "hampstead", "hampton", "harlington", "hoxton",
+    "maida vale", "mill hill", "palmers green", "park royal", "raynes park",
+    "roehampton", "southgate",
 }
 
 # These names also occur outside Greater London. Require a compatible county
@@ -45,6 +51,10 @@ LONDON_COMPATIBLE_COUNTIES = {
     "middlesex", "surrey", "kent", "essex", "england", "united kingdom",
 }
 
+LONDON_TOWN_VALUES = {
+    "london", "greater london", "city of london", "london england",
+    "london united kingdom", "london uk",
+}
 LONDON_COUNTY_VALUES = {
     "london", "greater london", "city of london", "london city of",
     "city of westminster", "westminster",
@@ -73,7 +83,7 @@ def is_london_area(row: Mapping[str, str]) -> bool:
     town = normalise_place(row.get("Town/City"))
     county = normalise_place(row.get("County"))
 
-    if town in {"london", "greater london", "city of london"}:
+    if town in LONDON_TOWN_VALUES:
         return True
 
     if county in LONDON_COUNTY_VALUES:
