@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uk-sponsor-job-finder"
+version = "0.1.0"
+description = "Filter UK Skilled Worker sponsors and rank relevant technical support vacancies"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Haitam Hamdan" }]
+dependencies = []
+
+[project.scripts]
+sponsor-jobs = "uk_sponsor_job_finder.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
