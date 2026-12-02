@@ -58,10 +58,12 @@ Without this secret, the scheduled workflow still builds the dashboard and scans
 ### How discovery works
 
 - Each weekday run searches up to 50 London sponsor entities that do not already have a configured source and have not been searched in the previous 30 days.
+- The curated high-priority technology, SaaS, AI, fintech and gaming employers in `data/priority_sponsors.csv` are researched before the rest of the register.
 - Use the manual workflow input to change the batch size or force a recheck.
 - Search results are ranked using company-name matches, careers-page signals, and known ATS domains.
 - Results are stored in `data/discovery_state.json` and published to `docs/data/discovery-candidates.json`.
 - Candidate sources are **never promoted automatically** into `data/career_sources.json`. Check the official domain, brand and UK employing entity first.
+- High/medium-confidence discoveries on supported ATS platforms are scanned in a separate lane. Their vacancies are labelled **Discovered feed · unverified** and carry an explicit employer-mapping caveat. This surfaces possible leads before manual approval without presenting them as confirmed sponsor vacancies.
 
 The confidence score is a triage signal, not proof of ownership. Search can miss employers or return false matches, especially for generic legal names and corporate groups.
 
@@ -81,7 +83,7 @@ After checking a discovery candidate, add a mapping to `data/career_sources.json
 }
 ```
 
-The scanner currently supports public feeds for Greenhouse, Lever (global and EU), Ashby, and SmartRecruiters. It also supports public careers pages with embedded Schema.org `JobPosting` JSON-LD. Workday, iCIMS, custom portals, and other systems may need dedicated adapters or manual review.
+The configured-source scanner currently supports public feeds for Greenhouse, Lever (global and EU), Ashby, and SmartRecruiters. It also supports public careers pages with embedded Schema.org `JobPosting` JSON-LD. Discovery can recognise additional platforms such as Workday, Workable, Teamtailor and Recruitee, but those feeds are not yet automatically parsed. Workday, iCIMS, custom portals, and other systems may need dedicated adapters or manual review.
 
 ## Job matching
 
