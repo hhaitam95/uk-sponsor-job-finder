@@ -10,7 +10,10 @@ from uk_sponsor_job_finder.jobs import fetch_source_jobs
 from uk_sponsor_job_finder.matching import load_profile, rank_jobs
 from uk_sponsor_job_finder.discovery import load_json
 
-SUPPORTED_DISCOVERY_ATS = {"greenhouse", "lever", "ashby", "smartrecruiters"}
+SUPPORTED_DISCOVERY_ATS = {
+    "greenhouse", "lever", "ashby", "smartrecruiters",
+    "teamtailor", "recruitee", "workable",
+}
 
 
 def scan(candidates_path: str, profile_path: str, output_path: str, min_score: int = 30) -> list[dict]:
