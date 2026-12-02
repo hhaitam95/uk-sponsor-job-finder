@@ -53,6 +53,11 @@ def score_job(job: dict, profile: dict) -> tuple[int, list[str]]:
     description = _normalise(job.get("description", ""))
     full_text = f"{title} {description}"
 
+    exclude_terms = [_normalise(term) for term in profile.get("exclude_job_keywords", [])]
+    exclude_hits = [term for term in exclude_terms if term and term in full_text]
+    if exclude_hits:
+        return 0, [f"excluded: {term}" for term in exclude_hits[:5]]
+
     primary = [_normalise(term) for term in profile.get("primary_title_keywords", [])]
     adjacent = [_normalise(term) for term in profile.get("adjacent_title_keywords", [])]
     skill_terms = [_normalise(term) for term in profile.get("skill_keywords", [])]
