@@ -34,11 +34,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     env:
       DISCOVERY_LIMIT: ${{ inputs.search_limit || '35' }}
       DISCOVERY_REFRESH: ${{ inputs.refresh_discovery || false }}
@@ -147,16 +144,9 @@ jobs:
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
-          # A rerun creates another artifact in the same workflow run. Use a
-          # unique name per attempt so deploy-pages never sees ambiguous files.
+          # Use a unique artifact name per retry to avoid duplicate-name ambiguity.
           name: github-pages-${{ github.run_attempt }}
           path: docs
-
-      - name: Deploy website
-        id: deployment
-        uses: actions/deploy-pages@v4
-        with:
-          artifact_name: github-pages-${{ github.run_attempt }}
 
       - name: Upload downloadable reports
         if: always()
@@ -166,3 +156,19 @@ jobs:
           path: reports/
           if-no-files-found: warn
           retention-days: 30
+
+  deploy:
+    # Wait until the build job (including artifact finalisation) is complete.
+    # This avoids deploy-pages racing the upload in the same job. Failed
+    # deployments can now be retried without repeating the vacancy searches.
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
