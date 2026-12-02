@@ -46,9 +46,11 @@ def build(args) -> dict:
     }
 
     auto_jobs = load_json(args.jobs, [])
+    discovery_jobs = load_json(args.discovery_jobs, [])
     manual_rows = load_csv(args.manual_leads)
+    all_scanned_jobs = auto_jobs + discovery_jobs
 
-    auto_by_sponsor = Counter(norm(item.get("sponsor_name", "")) for item in auto_jobs)
+    auto_by_sponsor = Counter(norm(item.get("sponsor_name", "")) for item in all_scanned_jobs)
     manual_by_sponsor = Counter(norm(item.get("sponsor_legal_entity", "")) for item in manual_rows)
 
     sponsors = []
@@ -107,7 +109,8 @@ def build(args) -> dict:
         })
 
     jobs = []
-    for job in auto_jobs:
+    for job in all_scanned_jobs:
+        source_type = job.get("source_type", "automated")
         jobs.append({
             "company": job.get("company", ""),
             "sponsor_name": job.get("sponsor_name", ""),
@@ -122,8 +125,8 @@ def build(args) -> dict:
             "role_match_type": job.get("role_match_type", ""),
             "match_evidence": job.get("match_evidence", []),
             "fit_note": "",
-            "priority": "Automated match",
-            "source_type": "automated",
+            "priority": "Discovered feed · unverified" if source_type == "discovery" else "Automated match",
+            "source_type": source_type,
             "sponsorship_caveat": job.get(
                 "sponsorship_caveat",
                 "Sponsor-register listing does not confirm sponsorship for this vacancy.",
@@ -155,7 +158,7 @@ def build(args) -> dict:
             "relationship_note": "Manually researched lead; confirm the employing legal entity and vacancy-specific sponsorship.",
         })
 
-    # Avoid showing the same vacancy twice if it appears in the feed and manual file.
+    # Avoid showing the same vacancy twice if it appears in more than one source.
     unique_jobs = {}
     for job in jobs:
         key = job.get("url") or (
@@ -167,8 +170,8 @@ def build(args) -> dict:
     jobs = list(unique_jobs.values())
     jobs.sort(
         key=lambda item: (
-            item.get("source_type") != "automated",
-            -(item.get("match_score") or 0),
+            item.get("source_type") == "manual",
+            -int(item.get("match_score") or 0),
             item.get("company", "").casefold(),
             item.get("title", "").casefold(),
         )
@@ -187,6 +190,7 @@ def build(args) -> dict:
             "needs_research": statuses["needs_research"],
             "matching_jobs": len(jobs),
             "automated_matches": sum(1 for job in jobs if job["source_type"] == "automated"),
+            "discovery_matches": sum(1 for job in jobs if job["source_type"] == "discovery"),
             "manual_leads": sum(1 for job in jobs if job["source_type"] == "manual"),
         },
         "sponsors": sponsors,
@@ -195,8 +199,8 @@ def build(args) -> dict:
             item for item in discovery_records if item.get("candidate")
         ],
         "discovery_note": (
-            "Discovered pages are suggestions, not verified company mappings. "
-            "Confirm the public brand and UK employing entity before adding a source."
+            "Discovered pages and jobs are suggestions, not verified company mappings. "
+            "Confirm the public brand and UK employing entity before relying on them."
         ),
     }
 
@@ -206,6 +210,7 @@ def main() -> int:
     parser.add_argument("--register", required=True)
     parser.add_argument("--sources", default="data/career_sources.json")
     parser.add_argument("--jobs", default="docs/data/matching-jobs.json")
+    parser.add_argument("--discovery-jobs", default="docs/data/discovery-jobs.json")
     parser.add_argument("--manual-leads", default="data/manual_job_leads_2026-12-02.csv")
     parser.add_argument("--discoveries", default="docs/data/discovery-candidates.json")
     parser.add_argument("--out", default="docs/data/dashboard.json")
