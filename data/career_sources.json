@@ -8,6 +8,24 @@
       "careers_url": "https://jobs.ashbyhq.com/WRITER",
       "official_domain": "writer.com",
       "relationship_note": "Board URL was supplied during setup. Confirm that each vacancy is employed by the UK sponsor entity before treating it as a sponsorship lead."
+    },
+    {
+      "sponsor_name": "OpenAI UK Ltd",
+      "company_name": "OpenAI",
+      "ats": "ashby",
+      "board": "openai",
+      "careers_url": "https://openai.com/careers/search/?q=London",
+      "official_domain": "openai.com",
+      "relationship_note": "The official OpenAI careers page links to the public Ashby board. The register contains OpenAI UK Ltd in London; confirm the employing legal entity on the vacancy and offer documents."
+    },
+    {
+      "sponsor_name": "Sony Interactive Entertainment Europe Limited",
+      "company_name": "Sony Interactive Entertainment",
+      "ats": "greenhouse",
+      "board": "sonyinteractiveentertainmentglobal",
+      "careers_url": "https://careers.playstation.com/locations/london",
+      "official_domain": "playstation.com",
+      "relationship_note": "The official PlayStation vacancy application links to this Greenhouse board. Exclude hardware-repair-heavy roles unless the candidate profile changes; verify employing entity on each vacancy."
     }
   ]
 }
