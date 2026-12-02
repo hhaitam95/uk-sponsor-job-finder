@@ -19,86 +19,35 @@ REQUIRED_COLUMNS = {
 # Borough names and recognisable Greater London localities. This is intentionally
 # explicit: substring matching would incorrectly include places such as Londonderry.
 LONDON_PLACES = {
-    "barking",
-    "barking and dagenham",
-    "barkingside",
-    "barnet",
-    "beckenham",
-    "bexley",
-    "bexleyheath",
-    "brent",
-    "brentford",
-    "bromley",
-    "camden",
-    "chiswick",
-    "coulsdon",
-    "croydon",
-    "dagenham",
-    "ealing",
-    "edgware",
-    "enfield",
-    "erith",
-    "feltham",
-    "finchley",
-    "greenford",
-    "greenwich",
-    "hackney",
-    "hammersmith",
-    "haringey",
-    "harrow",
-    "harrow weald",
-    "havering",
-    "hayes",
-    "hillingdon",
-    "hounslow",
-    "ilford",
-    "islington",
-    "kensington",
-    "kingston",
-    "kingston upon thames",
-    "lambeth",
-    "lewisham",
-    "merton",
-    "mitcham",
-    "new malden",
-    "newham",
-    "north harrow",
-    "orpington",
-    "pinner",
-    "purley",
-    "redbridge",
-    "richmond",
-    "richmond upon thames",
-    "romford",
-    "sidcup",
-    "south croydon",
-    "south harrow",
-    "southall",
-    "streatham",
-    "stratford",
-    "surbiton",
-    "sutton",
-    "teddington",
-    "tooting",
-    "tottenham",
-    "twickenham",
-    "uxbridge",
-    "waltham forest",
-    "walthamstow",
-    "wandsworth",
-    "wembley",
-    "west drayton",
-    "wimbledon",
-    "woolwich",
+    "barking", "barking and dagenham", "barkingside", "barnet", "beckenham",
+    "bexley", "bexleyheath", "brent", "brentford", "bromley", "camden",
+    "chiswick", "coulsdon", "croydon", "dagenham", "ealing", "edgware",
+    "enfield", "erith", "feltham", "finchley", "greenford", "greenwich",
+    "hackney", "hammersmith", "haringey", "harrow", "harrow weald", "havering",
+    "hayes", "hillingdon", "hounslow", "ilford", "islington", "kensington",
+    "kingston", "kingston upon thames", "lambeth", "lewisham", "merton",
+    "mitcham", "new malden", "newham", "north harrow", "orpington", "pinner",
+    "purley", "redbridge", "richmond", "richmond upon thames", "romford",
+    "sidcup", "south croydon", "south harrow", "southall", "streatham",
+    "stratford", "surbiton", "sutton", "teddington", "tooting", "tottenham",
+    "twickenham", "uxbridge", "waltham forest", "walthamstow", "wandsworth",
+    "wembley", "west drayton", "wimbledon", "woolwich",
+}
+
+# These names also occur outside Greater London. Require a compatible county
+# when the register supplies one, rather than accepting every same-named place.
+AMBIGUOUS_LONDON_PLACES = {
+    "kingston", "richmond", "sutton", "stratford", "barnet", "bromley",
+    "sidcup", "orpington", "beckenham",
+}
+LONDON_COMPATIBLE_COUNTIES = {
+    "", "london", "greater london", "city of london", "westminster",
+    "middlesex", "surrey", "kent", "essex", "england", "united kingdom",
 }
 
 LONDON_COUNTY_VALUES = {
-    "london",
-    "greater london",
-    "city of london",
-    "london city of",
-    "city of westminster",
-    "westminster",
+    "london", "greater london", "city of london", "london city of",
+    "city of westminster", "westminster",
 }
 
 
@@ -130,24 +79,21 @@ def is_london_area(row: Mapping[str, str]) -> bool:
     if county in LONDON_COUNTY_VALUES:
         return True
 
-    # Handles values such as "London Borough of Hackney" and "Greater London".
+    # Handles values such as "London Borough of Hackney" without matching
+    # "Londonderry".
     if re.search(r"\b(?:greater london|city of london|london borough)\b", county):
         return True
 
-    # The historic county of Middlesex includes places now within Greater London,
-    # but Middlesex by itself is not enough: require a recognised locality too.
     if town in LONDON_PLACES:
-        return True
-
-    # A handful of London localities appear with historic county values in the CSV.
-    if town in LONDON_PLACES and county in {"middlesex", "surrey", "kent", "essex"}:
+        if town in AMBIGUOUS_LONDON_PLACES and county not in LONDON_COMPATIBLE_COUNTIES:
+            return False
         return True
 
     return False
 
 
 def read_register(path: str | Path) -> tuple[list[str], list[dict[str, str]]]:
-    """Read the register while preserving the original five columns."""
+    """Read the register while preserving the original columns."""
     path = Path(path)
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
@@ -175,10 +121,11 @@ def filter_sponsor_rows(
         if not is_a_rated_skilled_worker(row) or not is_london_area(row):
             continue
 
-        name = normalise_place(row.get("Organisation Name"))
-        town = normalise_place(row.get("Town/City"))
-        county = normalise_place(row.get("County"))
-        key = (name, town, county)
+        key = (
+            normalise_place(row.get("Organisation Name")),
+            normalise_place(row.get("Town/City")),
+            normalise_place(row.get("County")),
+        )
         found.setdefault(key, row)
 
     return sorted(
