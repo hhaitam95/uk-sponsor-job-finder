@@ -132,6 +132,11 @@ def command_scan(args: argparse.Namespace) -> int:
     print(f"Sources checked: {len(sources)}")
     print(f"Source errors: {errors}")
     print(f"Relevant London vacancies: {len(ranked)}")
+    for job in ranked[:50]:
+        print(
+            f"[MATCH {job['match_score']:>3}] {job.get('company', '')} — "
+            f"{job.get('title', '')} | {job.get('location', '')} | {job.get('url', '')}"
+        )
     print(f"Saved JSON: {args.out}")
     if args.csv:
         print(f"Saved CSV: {args.csv}")
