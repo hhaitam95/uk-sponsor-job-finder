@@ -1,5 +1,111 @@
 [
   {
+    "sponsor_name": "Accenture (UK) Limited",
+    "status": "candidate_found",
+    "last_checked": "2026-12-02T21:15:59+00:00",
+    "candidate": {
+      "candidate_url": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers",
+      "candidate_type": "ats_board",
+      "ats": "workday",
+      "ats_board": "AccentureCareers",
+      "official_domain": "",
+      "result_title": "Search for Jobs",
+      "result_url": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers",
+      "snippet": "Reinvent with Accenture Bring your incredible skills and join our global team of innovators. We come together from different backgrounds across the world and work with the latest technologies to create value and growth for our clients. With us, you’ll continue to learn and grow so you can advance in your career.",
+      "confidence": "high",
+      "confidence_score": 90,
+      "reasons": [
+        "company-name match: accenture",
+        "company token in host: accenture",
+        "careers/jobs page or recruitment platform detected",
+        "recognised ATS: workday"
+      ]
+    },
+    "alternatives": [
+      {
+        "candidate_url": "https://www.accenture.com/gb-en/careers",
+        "candidate_type": "careers_page",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "accenture.com",
+        "result_title": "Accenture Careers & Job Opportunities",
+        "result_url": "https://www.accenture.com/gb-en/careers",
+        "snippet": "Learn more about job and career opportunities at Accenture. Search our current openings today to find the best fit for you and your career goals.",
+        "confidence": "medium",
+        "confidence_score": 70,
+        "reasons": [
+          "company-name match: accenture",
+          "company token in host: accenture",
+          "careers/jobs page or recruitment platform detected"
+        ]
+      },
+      {
+        "candidate_url": "https://www.accenture.com/en",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "accenture.com",
+        "result_title": "Reinvented with Accenture",
+        "result_url": "https://www.accenture.com/en",
+        "snippet": "Accenture embraces the power of change to create 360° value and shared success for our clients, people, shareholders, partners and communities. Learn more.",
+        "confidence": "low",
+        "confidence_score": 50,
+        "reasons": [
+          "company-name match: accenture",
+          "company token in host: accenture"
+        ]
+      },
+      {
+        "candidate_url": "https://investor.accenture.com",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "investor.accenture.com",
+        "result_title": "Reinvented with Accenture",
+        "result_url": "https://investor.accenture.com",
+        "snippet": "Accenture is a business reinvention and technology company. Our ambition is to be the reinvention partner of choice for our clients and lead in the safe, widespread adoption of AI, and to be the most client-focused, AI-enabled, great place to work in the world. Our approximately 814,000 people bring deep insights across industries and functions, with capabilities spanning strategy, process ...",
+        "confidence": "low",
+        "confidence_score": 50,
+        "reasons": [
+          "company-name match: accenture",
+          "company token in host: accenture"
+        ]
+      }
+    ],
+    "search_results": [
+      {
+        "title": "Reinvented with Accenture",
+        "url": "https://www.accenture.com/en",
+        "snippet": "Accenture embraces the power of change to create 360° value and shared success for our clients, people, shareholders, partners and communities. Learn more."
+      },
+      {
+        "title": "Accenture Careers & Job Opportunities",
+        "url": "https://www.accenture.com/gb-en/careers",
+        "snippet": "Learn more about job and career opportunities at Accenture. Search our current openings today to find the best fit for you and your career goals."
+      },
+      {
+        "title": "Accenture - Wikipedia",
+        "url": "https://en.m.wikipedia.org/wiki/Accenture",
+        "snippet": "Accenture plc is a technology consulting company headquartered in Dublin, Ireland. [2] Founded in 1989 in the United States, Accenture provides information technology and management consulting services across 120 countries globally."
+      },
+      {
+        "title": "Accenture - LinkedIn",
+        "url": "https://www.linkedin.com/company/accenture",
+        "snippet": "Accenture | 15,280,778 followers on LinkedIn. Accenture helps the world’s leading enterprises reinvent by building their digital core and unleashing the power of AI to create value at speed for ..."
+      },
+      {
+        "title": "Reinvented with Accenture",
+        "url": "https://investor.accenture.com/",
+        "snippet": "Accenture is a business reinvention and technology company. Our ambition is to be the reinvention partner of choice for our clients and lead in the safe, widespread adoption of AI, and to be the most client-focused, AI-enabled, great place to work in the world. Our approximately 814,000 people bring deep insights across industries and functions, with capabilities spanning strategy, process ..."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"Accenture (UK) Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)",
+    "priority": "medium",
+    "sector_hint": "IT consulting and enterprise technology"
+  },
+  {
     "sponsor_name": "Amazon UK Services Ltd",
     "status": "candidate_found",
     "last_checked": "2026-12-02T21:01:58+00:00",
@@ -305,6 +411,109 @@
     "sector_hint": "Game technology and developer platforms"
   },
   {
+    "sponsor_name": "Revolut Ltd",
+    "status": "candidate_found",
+    "last_checked": "2026-12-02T21:16:05+00:00",
+    "candidate": {
+      "candidate_url": "https://www.revolut.com",
+      "candidate_type": "company_site",
+      "ats": "unknown",
+      "ats_board": "",
+      "official_domain": "revolut.com",
+      "result_title": "Banking & Beyond | Revolut United Kingdom",
+      "result_url": "https://www.revolut.com",
+      "snippet": "Join 80+ million customers globally using Revolut to send money to 160+ countries, hold up-to 36 currencies in app, spend in 150+ currencies, and manage their money.",
+      "confidence": "low",
+      "confidence_score": 50,
+      "reasons": [
+        "company-name match: revolut",
+        "company token in host: revolut"
+      ]
+    },
+    "alternatives": [
+      {
+        "candidate_url": "https://www.revolut.com/en-US",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "revolut.com",
+        "result_title": "Change the way you money | Revolut US",
+        "result_url": "https://www.revolut.com/en-US",
+        "snippet": "Your money’s safe space With Revolut Secure, you’re entering a new era of money security — where our proactive, purpose-built defenses and team of fraud specialists help protect every account, 24/7.",
+        "confidence": "low",
+        "confidence_score": 50,
+        "reasons": [
+          "company-name match: revolut",
+          "company token in host: revolut"
+        ]
+      },
+      {
+        "candidate_url": "https://business.revolut.com/signin",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "business.revolut.com",
+        "result_title": "Log in to Revolut Business",
+        "result_url": "https://business.revolut.com/signin",
+        "snippet": "Log in or sign up to Revolut Business",
+        "confidence": "low",
+        "confidence_score": 50,
+        "reasons": [
+          "company-name match: revolut",
+          "company token in host: revolut"
+        ]
+      },
+      {
+        "candidate_url": "https://app.revolut.com",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "app.revolut.com",
+        "result_title": "A better way to handle your money | Revolut",
+        "result_url": "https://app.revolut.com",
+        "snippet": "One app for all things money. From your everyday spending, to planning for your future with savings and investments, Revolut helps you get more from your money.",
+        "confidence": "low",
+        "confidence_score": 50,
+        "reasons": [
+          "company-name match: revolut",
+          "company token in host: revolut"
+        ]
+      }
+    ],
+    "search_results": [
+      {
+        "title": "Banking & Beyond | Revolut United Kingdom",
+        "url": "https://www.revolut.com/",
+        "snippet": "Join 80+ million customers globally using Revolut to send money to 160+ countries, hold up-to 36 currencies in app, spend in 150+ currencies, and manage their money."
+      },
+      {
+        "title": "Change the way you money | Revolut US",
+        "url": "https://www.revolut.com/en-US/",
+        "snippet": "Your money’s safe space With Revolut Secure, you’re entering a new era of money security — where our proactive, purpose-built defenses and team of fraud specialists help protect every account, 24/7."
+      },
+      {
+        "title": "Log in to Revolut Business",
+        "url": "https://business.revolut.com/signin",
+        "snippet": "Log in or sign up to Revolut Business"
+      },
+      {
+        "title": "Revolut - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Revolut",
+        "snippet": "Revolut Group Holdings Ltd, known as Revolut, [3] is a British multinational neobank and financial technology company headquartered in London, England. It was founded in July 2015 by Nik Storonsky and Vlad Yatsenko. [4]"
+      },
+      {
+        "title": "A better way to handle your money | Revolut",
+        "url": "https://app.revolut.com/",
+        "snippet": "One app for all things money. From your everyday spending, to planning for your future with savings and investments, Revolut helps you get more from your money."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"Revolut Ltd\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)",
+    "priority": "medium",
+    "sector_hint": "Financial technology"
+  },
+  {
     "sponsor_name": "SAP UK Limited",
     "status": "candidate_found",
     "last_checked": "2026-12-02T21:02:26+00:00",
@@ -406,6 +615,109 @@
     "search_provider": "Bing RSS (public, no API key)",
     "priority": "high",
     "sector_hint": "Enterprise SaaS and business applications"
+  },
+  {
+    "sponsor_name": "Spotify Limited",
+    "status": "candidate_found",
+    "last_checked": "2026-12-02T21:16:07+00:00",
+    "candidate": {
+      "candidate_url": "https://www.spotify.com",
+      "candidate_type": "company_site",
+      "ats": "unknown",
+      "ats_board": "",
+      "official_domain": "spotify.com",
+      "result_title": "Spotify - Official Site",
+      "result_url": "https://www.spotify.com",
+      "snippet": "Spotify is a digital music service that gives you access to millions of songs.",
+      "confidence": "low",
+      "confidence_score": 50,
+      "reasons": [
+        "company-name match: spotify",
+        "company token in host: spotify"
+      ]
+    },
+    "alternatives": [
+      {
+        "candidate_url": "https://open.spotify.com",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "open.spotify.com",
+        "result_title": "Spotify - Web Player: Listen to Music, Podcasts, and Audiobooks Online",
+        "result_url": "https://open.spotify.com",
+        "snippet": "Spotify is a digital music service that gives you access to millions of songs, podcasts, and audiobooks. Listen to your favorites online now.",
+        "confidence": "low",
+        "confidence_score": 50,
+        "reasons": [
+          "company-name match: spotify",
+          "company token in host: spotify"
+        ]
+      },
+      {
+        "candidate_url": "https://open.spotify.com/intl-es",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "open.spotify.com",
+        "result_title": "Spotify - Reproductor web: escucha música, podcasts y audiolibros en línea",
+        "result_url": "https://open.spotify.com/intl-es",
+        "snippet": "Spotify es un servicio de música digital que te brinda acceso a millones de canciones, podcasts y audiolibros. Escucha a tus artistas favoritos en línea ahora mismo.",
+        "confidence": "low",
+        "confidence_score": 50,
+        "reasons": [
+          "company-name match: spotify",
+          "company token in host: spotify"
+        ]
+      },
+      {
+        "candidate_url": "https://accounts.spotify.com/en/login",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "accounts.spotify.com",
+        "result_title": "Spotify",
+        "result_url": "https://accounts.spotify.com/en/login",
+        "snippet": "This site is protected by reCAPTCHA and the Google and apply.",
+        "confidence": "low",
+        "confidence_score": 50,
+        "reasons": [
+          "company-name match: spotify",
+          "company token in host: spotify"
+        ]
+      }
+    ],
+    "search_results": [
+      {
+        "title": "Spotify - Official Site",
+        "url": "https://www.spotify.com/",
+        "snippet": "Spotify is a digital music service that gives you access to millions of songs."
+      },
+      {
+        "title": "Spotify - Web Player: Listen to Music, Podcasts, and Audiobooks Online",
+        "url": "https://open.spotify.com/",
+        "snippet": "Spotify is a digital music service that gives you access to millions of songs, podcasts, and audiobooks. Listen to your favorites online now."
+      },
+      {
+        "title": "Spotify - Reproductor web: escucha música, podcasts y audiolibros en línea",
+        "url": "https://open.spotify.com/intl-es",
+        "snippet": "Spotify es un servicio de música digital que te brinda acceso a millones de canciones, podcasts y audiolibros. Escucha a tus artistas favoritos en línea ahora mismo."
+      },
+      {
+        "title": "Spotify",
+        "url": "https://accounts.spotify.com/en/login",
+        "snippet": "This site is protected by reCAPTCHA and the Google and apply."
+      },
+      {
+        "title": "Free Download for your Platform - Spotify",
+        "url": "https://www.spotify.com/uk/download/other/",
+        "snippet": "Download Spotify Mac OS X (Current) Windows (Current) iOS Android (Google Play | Amazon) Spotify for other platforms Linux Chromebook"
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"Spotify Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)",
+    "priority": "medium",
+    "sector_hint": "Digital platform and media technology"
   },
   {
     "sponsor_name": "Stripe Payments UK Ltd",
@@ -614,6 +926,405 @@
     "sector_hint": "Consumer and enterprise technology"
   },
   {
+    "sponsor_name": "Wise Payments Limited",
+    "status": "candidate_found",
+    "last_checked": "2026-12-02T21:15:57+00:00",
+    "candidate": {
+      "candidate_url": "https://owners.wise.com/about-wise",
+      "candidate_type": "company_site",
+      "ats": "unknown",
+      "ats_board": "",
+      "official_domain": "owners.wise.com",
+      "result_title": "About Wise | Wise Plc.",
+      "result_url": "https://owners.wise.com/about-wise",
+      "snippet": "Customers can make payments to their contacts on Wise, or request money from anyone with their unique Wisetag. They can also get paid like a local by sharing domestic account details for same-currency payments, or international account details for Swift transfers.",
+      "confidence": "medium",
+      "confidence_score": 65,
+      "reasons": [
+        "company-name match: wise, payments",
+        "company token in host: wise"
+      ]
+    },
+    "alternatives": [
+      {
+        "candidate_url": "https://wise.com/gb/money-transfer-app",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "wise.com",
+        "result_title": "International Money Transfer App | Send Money Online App - Wise",
+        "result_url": "https://wise.com/gb/money-transfer-app",
+        "snippet": "Send money, receive payments from abroad, check exchange rates, pay bills or send money back home to your loved ones – wherever you are – all with the Wise money transfer app.",
+        "confidence": "medium",
+        "confidence_score": 65,
+        "reasons": [
+          "company-name match: wise, payments",
+          "company token in host: wise"
+        ]
+      },
+      {
+        "candidate_url": "https://wise.com",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "wise.com",
+        "result_title": "Wise: The international account | Money without borders ...",
+        "result_url": "https://wise.com",
+        "snippet": "Wise is for all the family. Get debit cards for your kids to start their financial journey. Enter new markets in minutes, not months. Get everything you need to pay, get paid, and manage your money in 40+ currencies — all in one place. 18.9 million customers, businesses and banks use Wise every day. Here's how we help protect every penny.",
+        "confidence": "low",
+        "confidence_score": 50,
+        "reasons": [
+          "company-name match: wise",
+          "company token in host: wise"
+        ]
+      },
+      {
+        "candidate_url": "https://wise.com/login",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "wise.com",
+        "result_title": "Wise - Login",
+        "result_url": "https://wise.com/login",
+        "snippet": "Transfer money abroad easily and quickly with our low cost money transfers.",
+        "confidence": "low",
+        "confidence_score": 50,
+        "reasons": [
+          "company-name match: wise",
+          "company token in host: wise"
+        ]
+      }
+    ],
+    "search_results": [
+      {
+        "title": "Wise: The international account | Money without borders ...",
+        "url": "https://wise.com/",
+        "snippet": "Wise is for all the family. Get debit cards for your kids to start their financial journey. Enter new markets in minutes, not months. Get everything you need to pay, get paid, and manage your money in 40+ currencies — all in one place. 18.9 million customers, businesses and banks use Wise every day. Here's how we help protect every penny."
+      },
+      {
+        "title": "Wise - Login",
+        "url": "https://wise.com/login",
+        "snippet": "Transfer money abroad easily and quickly with our low cost money transfers."
+      },
+      {
+        "title": "Wise (company) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Wise_(company)",
+        "snippet": "Wise Business allows businesses to perform cross-border money transfers. Wise Platform is a platform allowing \"banks and businesses to offer their customers fast, cheap and transparent ways to manage their money across borders\"."
+      },
+      {
+        "title": "About Wise | Wise Plc.",
+        "url": "https://owners.wise.com/about-wise",
+        "snippet": "Customers can make payments to their contacts on Wise, or request money from anyone with their unique Wisetag. They can also get paid like a local by sharing domestic account details for same-currency payments, or international account details for Swift transfers."
+      },
+      {
+        "title": "International Money Transfer | Send Money Abroad with Wise",
+        "url": "https://wise.com/gb/send-money/",
+        "snippet": "Find out how much you can save with Wise. The better way to send money internationally. Over 18.9 million customers, 80 countries & 40+ currencies."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"Wise Payments Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)",
+    "priority": "high",
+    "sector_hint": "Financial technology and payments"
+  },
+  {
+    "sponsor_name": "\"K\" Line Energy Shipping (UK) Limited",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:16:22+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "K - Wikipedia",
+        "url": "https://en.m.wikipedia.org/wiki/K",
+        "snippet": "K (minuscule: k) is the eleventh letter of the Latin alphabet, used in the modern English alphabet, the alphabets of other western European languages and others worldwide. Its name in English is kay (pronounced / ˈkeɪ / ⓘ), plural kays. [1] The letter K usually represents the voiceless velar plosive."
+      },
+      {
+        "title": "Learn The Letter K | Let's Learn About The Alphabet | Phonics ...",
+        "url": "https://m.youtube.com/watch?v=jdI2ad0lNpA",
+        "snippet": "This Alphabet song in our Let’s Learn About the Alphabet Series is all about the consonant k Your children will be engaged in singing, listening and following along as they’ll learn to: identify..."
+      },
+      {
+        "title": "Letter K | Sing and Learn the Letters of the Alphabet | Learn ...",
+        "url": "https://m.youtube.com/watch?v=5aCzKU1-fLI",
+        "snippet": "Letter K song has lots of repetition to enhance and strengthen learning. Jack sings the letter, letter sound and word the first two times and the third time he sings the letter and letter sounds..."
+      },
+      {
+        "title": "K (disambiguation) - Wikipedia",
+        "url": "https://en.m.wikipedia.org/wiki/K_(disambiguation)",
+        "snippet": "K, or k, is the eleventh letter of the English alphabet. K may also refer to: K, an alias used by Yoisaki Kanade in Hatsune Miku: Colorful Stage! Search for \"k\" on Wikipedia. If an internal link incorrectly led you here, you may wish to change the link to point directly to the intended article."
+      },
+      {
+        "title": "The Letter K – Made Easy - sofatutor",
+        "url": "https://us.sofatutor.com/english-language-arts/videos/the-letter-k",
+        "snippet": "Welcome to the world of the letter K! The letter K is a fascinating character in our alphabet with a distinct sound that children find fun to learn. It makes the sound /k/ – a sound that's crisp and clear, like the snap of a twig or the click of a key."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"\"K\" Line Energy Shipping (UK) Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "&SISTERS LTD",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:16:24+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "THE 10 BEST Pizza Places in London (Updated 2026) - Tripadvisor",
+        "url": "https://www.tripadvisor.com/Restaurants-g186338-c31-London_England.html",
+        "snippet": "Best Pizza in London, England: Find Tripadvisor traveller reviews of London Pizza places and search by price, location, and more."
+      },
+      {
+        "title": "Pizza Near Me: Takeaways & Delivery from best Restaurants | Just Eat",
+        "url": "https://www.just-eat.co.uk/takeaway/nearme/pizza",
+        "snippet": "Simply enter your delivery address on our website or app, and we'll show you all the local restaurants offering delicious Pizza right to your door. Which takeaway Pizza are dairy free? To find out which Pizza are dairy free, it's best to carefully review your selected takeaway menu for Pizza."
+      },
+      {
+        "title": "Pizza Hut | Pizza Delivery",
+        "url": "https://www.pizzahut.co.uk/",
+        "snippet": "This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply. By clicking \"Accept\", you agree to the storing of cookies on your device, including third-party cookies, to enhance site navigation, analyze usage, and assist in our marketing efforts."
+      },
+      {
+        "title": "Pizza recipes - BBC Food",
+        "url": "https://www.bbc.co.uk/food/pizza",
+        "snippet": "Homemade pizzas are well worth the effort - get everyone involved by adding your own toppings. Making your own pizza base is easier than you think. The great thing about learning how to make..."
+      },
+      {
+        "title": "Rudy's Pizza - True Neapolitan Pizza",
+        "url": "https://www.rudyspizza.co.uk/",
+        "snippet": "Discover the authentic taste of Neapolitan pizza at Rudy's Pizza. Fresh ingredients, traditional recipes, and a welcoming atmosphere. Book your table now."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"&SISTERS LTD\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "'O Ver St. James Ltd",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:16:26+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Chip Hale - Baseball Coach - University of Arizona Athletics",
+        "url": "https://arizonawildcats.com/sports/baseball/roster/coaches/chip-hale/6736",
+        "snippet": "Standout former Arizona Wildcat Chip Hale, an NCAA National Champion player and a World Series Champion coach, has completed five seasons at the helm of his alma mater's program. He was named the next Head Coach of Arizona Baseball on July 5, 2021 and earned a four-year contract extension through the 2030 season on June 23, 2025 following the Wildcats trip to the Men's College World Series ..."
+      },
+      {
+        "title": "University of Arizona Athletics - Official Athletics Website",
+        "url": "https://arizonawildcats.com/",
+        "snippet": "The official athletics website for the University of Arizona Wildcats"
+      },
+      {
+        "title": "Arizona Basketball Season Ticket Renewals",
+        "url": "https://app.arizonawildcats.com/renewmbk",
+        "snippet": "2026-27 Arizona Men's Basketball Parking Information PARKING INFORMATION Complimentary parking for Men’s Basketball games is available to Directors level members ($3,000) and above. Parking is available for purchase for donors at the Wildcat level ($35), Red & Blue level ($100), Bear Down level ($500), and Coaches level ($1,500)."
+      },
+      {
+        "title": "Arizona Men's Basketball Tickets",
+        "url": "https://app.arizonawildcats.com/mbk",
+        "snippet": "520-621-CATS (2287) or 1-800-452-CATS McKale Ticket Office Hours:"
+      },
+      {
+        "title": "Women's Tennis - University of Arizona Athletics",
+        "url": "https://arizonawildcats.com/sports/womens-tennis",
+        "snippet": "The official Women's Tennis page for the University of Arizona Wildcats"
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"'O Ver St. James Ltd\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "(A1F1 Limited T/A ) Ultrasound Direct London",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:16:28+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Official Miami Marlins Website | MLB.com",
+        "url": "https://www.mlb.com/marlins",
+        "snippet": "The official website of the Miami Marlins with the most up-to-date information on news, tickets, schedule, stadium, roster, rumors, scores, and stats."
+      },
+      {
+        "title": "Miami Marlins - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Miami_Marlins",
+        "snippet": "The Miami Marlins are an American professional baseball team based in Miami. The Marlins compete in Major League Baseball (MLB) as a member club of the National League (NL) East Division."
+      },
+      {
+        "title": "Active Roster | Miami Marlins - MLB.com",
+        "url": "https://www.mlb.com/marlins/roster",
+        "snippet": "Marlins Roster & Staff Active Depth Chart 40-Man Non-Roster Coaches Transactions ... While not officially part of the 40-man roster, players on the 60-day injured list (IL-60) are included on the 40-Man tab."
+      },
+      {
+        "title": "Miami Marlins Rumors - MLB Trade Rumors",
+        "url": "https://www.mlbtraderumors.com/miami-marlins",
+        "snippet": "The Marlins haven’t made any major additions this offseason, though they’ve now rounded out the bench nicely with Vargas and Gary Sánchez. Their biggest move of the winter was this morning."
+      },
+      {
+        "title": "Miami Marlins MLB Baseball News & Results | Miami Herald",
+        "url": "https://www.miamiherald.com/sports/mlb/miami-marlins/",
+        "snippet": "Find the latest Miami Marlins updates, videos and analysis. Follow headlines on the Major League Baseball team's home and away games, scores, trades, recaps, injuries and more."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"(A1F1 Limited T/A ) Ultrasound Direct London\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "003 Ltd",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:16:30+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Tanook Hines - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tanook_Hines",
+        "snippet": "Hines attended Dekaney High School in Harris County, Texas. As a sophomore he had 50 receptions for 867 yards with eight touchdowns and as a junior had 35 receptions for 528 yards and five touchdowns over only six games. [2]"
+      },
+      {
+        "title": "Tanook Hines - USC Trojans Wide Receiver - ESPN",
+        "url": "https://www.espn.com/college-football/player/_/id/5141975/tanook-hines",
+        "snippet": "View the profile of USC Trojans Wide Receiver Tanook Hines on ESPN. Get the latest news, live stats and game highlights."
+      },
+      {
+        "title": "Tanook Hines - Football - USC Athletics",
+        "url": "https://usctrojans.com/sports/football/roster/tanook-hines/18716",
+        "snippet": "Tanook Hines (16) Wide Receiver - 2026: Hines, a dynamic young receiver, returns as an integral part of the wide receiver unit as a sophomore in 2026. 2025: ..."
+      },
+      {
+        "title": "Tanook Hines College Stats, School, Draft, Gamelog, Splits ...",
+        "url": "https://www.sports-reference.com/cfb/players/tanook-hines-1.html",
+        "snippet": "Check out Tanook Hines's College Stats, School, Draft, Gamelog, Splits and More College Stats at Sports-Reference.com"
+      },
+      {
+        "title": "Tanook Hines Wide Receiver USC - NFL DRAFT BUZZ",
+        "url": "https://www.nfldraftbuzz.com/Player/Tanook-Hines-WR-USC",
+        "snippet": "Ranked #200 | Rating 79.9 - Tanook Hines scouting report: USC receiver with rare sprinter speed, four touchdowns in 2026 and 17 career starts."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"003 Ltd\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "0086 LIMITED",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:16:32+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Jerome Bettis Jr. - Football 2025-26 - Notre Dame Fighting ...",
+        "url": "https://fightingirish.com/sports/football/roster/season/2025-26/player/jerome-bettis-jr",
+        "snippet": "Jerome Bettis Jr., WR, So.: 2026-27 player statistics, game log and career totals on WMT Stats."
+      },
+      {
+        "title": "Notre Dame football recruiting: Jerome Bettis Jr., son of ...",
+        "url": "https://www.cbssports.com/college-football/news/notre-dame-football-recruiting-jerome-bettis-jr-son-of-nfl-hall-of-famer-and-ex-fighting-irish-rb-commits/",
+        "snippet": "Notre Dame landed a commitment Sunday from 2025 wide receiver Jerome Bettis Jr., the son of Pro Football Hall of Famer and former Fighting Irish running back Jerome Bettis. The three-star wide ..."
+      },
+      {
+        "title": "Jerome Bettis Jr. follows in dad's footsteps, commits to ...",
+        "url": "https://www.espn.co.uk/college-football/story/_/id/39750968/jerome-bettis-jr-follows-dad-steps-commits-notre-dame",
+        "snippet": "Jerome Bettis Jr. announced his commitment to Notre Dame on Sunday and will follow in his father's footsteps."
+      },
+      {
+        "title": "Meet Jerome Bettis Jr. and the many sons of NFL legends on ...",
+        "url": "https://www.sportingnews.com/us/ncaa-football/notre-dame/news/jerome-bettis-jr-sons-nfl-legends-notre-dame/0278234c79f0fc1aaa4854a4",
+        "snippet": "Jerome Bettis Jr. is a wide receiver in his second season with the Fighting Irish. Bettis Jr. played in just one game as a freshman, but now has seen more action as his role in the offense expands."
+      },
+      {
+        "title": "Jerome Bettis Jr. commits to Notre Dame: How does son of ...",
+        "url": "https://www.nytimes.com/athletic/5348303/2024/03/17/notre-dame-jerome-bettis-jr-recruiting/",
+        "snippet": "The son of former first-round pick Jerome Bettis, who went on to have a 13-year NFL career before ultimately returning to Notre Dame to finish his degree two years ago, became the 18th verbal ..."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"0086 LIMITED\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "0086 Ltd",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:16:35+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Víctor Caratini - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/V%C3%ADctor_Caratini",
+        "snippet": "Víctor Manuel Caratini (born August 17, 1993) is a Puerto Rican professional baseball catcher and first baseman for the Minnesota Twins of Major League Baseball (MLB). He has previously played in MLB for the Chicago Cubs, San Diego Padres, Milwaukee Brewers, and Houston Astros."
+      },
+      {
+        "title": "Victor Caratini Stats, Height, Weight, Position, Rookie ...",
+        "url": "https://www.baseball-reference.com/players/c/caratvi01.shtml",
+        "snippet": "Check out the latest Stats, Height, Weight, Position, Rookie Status & More of Victor Caratini. Get info about his position, age, height, weight, draft status, bats, throws, school and more on Baseball-reference.com"
+      },
+      {
+        "title": "Victor Caratini Stats, Age, Position, Height, Weight, Fantasy ...",
+        "url": "https://www.mlb.com/player/victor-caratini-605170",
+        "snippet": "Victor hit a career-best .291 (120-for-412) with 25 doubles, two triples, six homers and 47 RBI in 115 games for Double-A Tennessee, his first year at that level ... named a Southern League mid-season and post-season All-Star ..."
+      },
+      {
+        "title": "Victor Caratini Stats 2026: OPS, Home Runs & Game Log",
+        "url": "https://pitcherstat.com/hitter/victor-caratini",
+        "snippet": "Victor Caratini 2026 stats with H-Score, AVG, OPS, home runs, platoon splits, recent form, game log and next matchup for the Minnesota Twins on PitcherStat."
+      },
+      {
+        "title": "Victor Caratini Winter, Minor & Fall Leagues Statistics ...",
+        "url": "https://www.baseball-reference.com/register/player.fcgi?id=carati000vic",
+        "snippet": "Victor Caratini Winter, Minor & Fall Leagues Statistics including batting, fielding, prospect rankings and more on Baseball-Reference.com"
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"0086 Ltd\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "00Nation Limited",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:16:37+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Cm to Feet+Inches Converter (cm to ft) - The Calculator Site",
+        "url": "https://www.thecalculatorsite.com/conversions/common/cm-to-feet-inches.php",
+        "snippet": "Convert centimeters to feet and inches (cm to ft) for height, length or distance measurements."
+      },
+      {
+        "title": "Convert cm to feet - Unit Converter",
+        "url": "https://www.unitconverters.net/length//cm-to-feet.htm",
+        "snippet": "Instant free online tool for centimeter to foot conversion or vice versa. The centimeter [cm] to foot [ft] conversion table and conversion steps are also listed."
+      },
+      {
+        "title": "Convert Centimeters to Feet - CalculateMe.com",
+        "url": "https://www.calculateme.com/length/centimeters/to-feet/",
+        "snippet": "Use this easy and mobile-friendly calculator to convert between centimeters and feet. Just type the number of centimeters into the box and hit the Calculate button."
+      },
+      {
+        "title": "CM to Feet Converter - RapidTables.com",
+        "url": "https://www.rapidtables.com/convert//length/cm-to-feet.html",
+        "snippet": "CM to feet converter: convert centimeters to feet, feet and inches (with fractions) and inches, with calculation steps, a visual scale, how to convert and conversion tables."
+      },
+      {
+        "title": "Height Converter - cm, meters, feet and inches - The Calculator Site",
+        "url": "https://www.thecalculatorsite.com/conversions/common/height-converter.php",
+        "snippet": "Calculate your height in cm or feet and inches using our height converter and chart, with conversion for imperial and US units to metric units."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"00Nation Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
     "sponsor_name": "Akamai Technologies Limited",
     "status": "not_found",
     "last_checked": "2026-12-02T21:01:56+00:00",
@@ -729,6 +1440,45 @@
     "search_provider": "Bing RSS (public, no API key)",
     "priority": "high",
     "sector_hint": "Linux and cloud software"
+  },
+  {
+    "sponsor_name": "Capgemini UK PLC",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:16:01+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Official Boston Red Sox Website | MLB.com",
+        "url": "https://www.mlb.com/redsox",
+        "snippet": "The official website of the Boston Red Sox with the most up-to-date information on news, tickets, schedule, stadium, roster, rumors, scores, and stats."
+      },
+      {
+        "title": "Boston Red Sox - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Boston_Red_Sox",
+        "snippet": "The Boston Red Sox are an American professional baseball team based in Boston. The Red Sox compete in Major League Baseball (MLB) as a member club of the American League (AL) East Division."
+      },
+      {
+        "title": "Active Roster | Boston Red Sox - MLB.com",
+        "url": "https://www.mlb.com/redsox/roster",
+        "snippet": "Red Sox Roster & Staff Active Depth Chart 40-Man Non-Roster Coaches Transactions ... While not officially part of the 40-man roster, players on the 60-day injured list (IL-60) are included on the 40-Man tab."
+      },
+      {
+        "title": "Boston Red Sox Team History & Encyclopedia | Baseball ...",
+        "url": "https://www.baseball-reference.com/teams/BOS/index.shtml",
+        "snippet": "Get information about Boston Red Sox history, past franchise names, retired numbers, top players and more on Baseball-Reference.com"
+      },
+      {
+        "title": "Boston Red Sox News, Videos, Schedules, Roster, Stats - Yahoo ...",
+        "url": "https://sports.yahoo.com/mlb/teams/boston/",
+        "snippet": "Get the latest news and information for the Boston Red Sox. 2026 season schedule, scores, stats, and highlights."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"Capgemini UK PLC\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)",
+    "priority": "medium",
+    "sector_hint": "IT consulting and enterprise technology"
   },
   {
     "sponsor_name": "Cloudflare Limited",
@@ -875,6 +1625,45 @@
     "search_provider": "Bing RSS (public, no API key)",
     "priority": "high",
     "sector_hint": "Identity and access management SaaS"
+  },
+  {
+    "sponsor_name": "Oracle Financial Services Software B.V.",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:16:03+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Adam Macko - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Adam_Macko",
+        "snippet": "Adam Macko (born December 30, 2000) is a Slovak-born Canadian professional baseball pitcher for the Texas Rangers of Major League Baseball (MLB). He has previously played in MLB for the Toronto Blue Jays."
+      },
+      {
+        "title": "Adam Macko Stats, Height, Weight, Position, Rookie Status ...",
+        "url": "https://www.baseball-reference.com/players/m/mackoad01.shtml",
+        "snippet": "Check out the latest Stats, Height, Weight, Position, Rookie Status & More of Adam Macko. Get info about his position, age, height, weight, draft status, bats, throws, school and more on Baseball-reference.com."
+      },
+      {
+        "title": "‘Who is this guy?’: From Greystones to Major League Baseball ...",
+        "url": "https://www.irishtimes.com/sport/2026/08/08/who-is-this-guy-from-greystones-to-major-league-baseball-the-story-of-adam-macko/",
+        "snippet": "Now 25, Adam Macko became a rare phenomenon this summer: an Irish (ish) professional baseball player. There have been Irish big leaguers aplenty, immigration across the Atlantic leading to a..."
+      },
+      {
+        "title": "Adam Macko Stats, Age, Position, Height, Weight, Fantasy ...",
+        "url": "https://www.mlb.com/player/adam-macko-671936",
+        "snippet": "LHP Adam Macko assigned to Buffalo Bisons from New Hampshire Fisher Cats."
+      },
+      {
+        "title": "Adam Macko Minor, Fall & WBC Leagues Statistics | Baseball ...",
+        "url": "https://www.baseball-reference.com/register/player.fcgi?id=macko-000ada",
+        "snippet": "Adam Macko Minor, Fall & WBC Leagues Statistics including batting, fielding, prospect rankings and more on Baseball-Reference.com"
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"Oracle Financial Services Software B.V.\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)",
+    "priority": "medium",
+    "sector_hint": "Enterprise software and financial technology"
   },
   {
     "sponsor_name": "PALO ALTO NETWORKS (UK) LIMITED",
@@ -1111,6 +1900,45 @@
     "sector_hint": "Data platform and cloud software"
   },
   {
+    "sponsor_name": "ThoughtWorks Ltd",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:16:09+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Official New York Rangers Website | New York Rangers - NHL.com",
+        "url": "https://www.nhl.com/rangers/",
+        "snippet": "Junior Rangers Youth Hockey Powered by a gold standard hockey club, we are growing the game and sharing our sport with children and families around the Tri-State area."
+      },
+      {
+        "title": "New York Rangers - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/New_York_Rangers",
+        "snippet": "The New York Rangers are a professional ice hockey team based in New York City. The Rangers compete in the National Hockey League (NHL) as a member of the Metropolitan Division in the Eastern Conference."
+      },
+      {
+        "title": "New York Rangers Roster | New York Rangers - NHL.com",
+        "url": "https://www.nhl.com/rangers/roster/",
+        "snippet": "The official 2026 - 2027 roster of the New York Rangers, including position, height, weight, date of birth, age, and birth place."
+      },
+      {
+        "title": "New York Rangers News, Scores, Stats & Rumors | New York Post",
+        "url": "https://nypost.com/new-york-rangers/",
+        "snippet": "Get the latest New York Rangers news including scores, stats, standings, rumors, expert analysis and more from the New York Post."
+      },
+      {
+        "title": "New York Rangers - YouTube",
+        "url": "https://www.youtube.com/channel/UCXlX2t7ziIJpZQWZcrHGnow",
+        "snippet": "Live Playlists Posts Whisper Challenge with Eeli Tolvanen and Oliver Bjorkstrand | New York Rangers 1,371 views 9d ago"
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"ThoughtWorks Ltd\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)",
+    "priority": "medium",
+    "sector_hint": "Software engineering and consulting"
+  },
+  {
     "sponsor_name": "Veeva Systems UK Ltd",
     "status": "not_found",
     "last_checked": "2026-12-02T21:02:36+00:00",
@@ -1148,5 +1976,200 @@
     "search_provider": "Bing RSS (public, no API key)",
     "priority": "high",
     "sector_hint": "Enterprise SaaS"
+  },
+  {
+    "sponsor_name": "Warner Bros Television Production UK Limited",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:16:11+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Scattering of light - BYJU'S",
+        "url": "https://byjus.com/physics/what-is-scattering-of-light/",
+        "snippet": "Why Is the Colour of the Clear Sky Blue? And Why Are the Clouds White? Molecules with a larger size than the wavelength of light experience the scattering effect differently; the phenomenon is known as the Mie effect. Due to the largeness of particles, the light appears white. That is why the clouds, which are made of water droplets, are white."
+      },
+      {
+        "title": "NCERT Exemplar Solutions Class 10 Science Chapter 11 – Free ... - BYJU'S",
+        "url": "https://byjus.com/ncert-exemplar-class-10-science-chapter-11-human-eye-and-colourful-world/",
+        "snippet": "23. Why is the colour of the clear sky blue? Soln: Blue is the colour in the visible spectrum which is having maximum scattering. This makes the blue colour to reach us and the sky appears blue."
+      },
+      {
+        "title": "KSEEB Class 8 English Textbook Second Language - Byju's",
+        "url": "https://cdn1.byjus.com/wp-content/uploads/2020/06/KSEEB-Class-8-English-Textbook-Second-Language.pdf",
+        "snippet": "Earlier in his life, while on a voyage to Europe, he saw the wonderful blue of the Mediterranean Sea. This led to his work on the Laws of Light Scattering in liquids and it ended in his discovery of the Raman Effect."
+      },
+      {
+        "title": "NCERT Solutions Class 10 English - Chapter 9 Madam Rides the Bus - Byju's",
+        "url": "https://cdn1.byjus.com/wp-content/uploads/2020/09/ncert-solutions-first-flight-class-10-english-story-chapter-9.pdf",
+        "snippet": "'The blue sky' and 'acres and acres of green field', show the zeal and enthusiasm of a child. Further, when Valli sees the cow running in front of the bus, this fascinated her too whereas the sight of dead cow brought tears in her eyes. The memory of the cow haunted her and she refused to look outside the window on her return journey."
+      },
+      {
+        "title": "BYJU'S Online learning Programs For K3, K10, K12, NEET, JEE, UPSC ...",
+        "url": "https://byjus.com/english/sentence-structure/",
+        "snippet": "3. The sky is blue. 4. Every year, the company updates its registry. 5. Brittany bought me a pair of shoes. 6. Nobody knows the answer. 7. The movie was great. 8. I will come home as soon as I finish work. 9. In September, she will be travelling to New York. 10. My brother’s phone is not working. Check if you got it right from the answers ..."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"Warner Bros Television Production UK Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)",
+    "priority": "medium",
+    "sector_hint": "Games and media technology"
+  },
+  {
+    "sponsor_name": "Warner Bros. Entertainment UK Limited",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:16:14+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "THE 10 BEST Pizza Places in San Antonio (Updated 2026)",
+        "url": "https://www.tripadvisor.com/Restaurants-g60956-c31-San_Antonio_Texas.html",
+        "snippet": "Best Pizza in San Antonio, Texas: Find Tripadvisor traveller reviews of San Antonio Pizza places and search by price, location, and more."
+      },
+      {
+        "title": "Marcos Pizza San Antonio, Texas – Marcos Pizza",
+        "url": "https://www.marcos.com/our-locations/restaurants/tx/san-antonio/",
+        "snippet": "Order Pizza in San Antonio, Texas now for delivery or collection from Marcos Pizza!"
+      },
+      {
+        "title": "PIZZA DELIVERY & CARRYOUT IN San Antonio, TX",
+        "url": "https://locations.pizzahut.com/tx/san-antonio",
+        "snippet": "Looking for Pizza Delivery or Carryout? Browse all Pizza Hut locations in San Antonio, TX to find hot and fresh pizza, wings, pasta and more! Order online for quick service."
+      },
+      {
+        "title": "THE BEST 10 PIZZA PLACES IN SAN ANTONIO, TX - (2026 GUIDE) - Yelp",
+        "url": "https://www.yelp.com/search?cflt=pizza&find_loc=San+Antonio%2C+TX",
+        "snippet": "Best Pizza in San Antonio, TX - Last Updated November 2026 - Fiamma Pizzeria, Milk Pizza Shop, Dough Pizzeria Napoletana, Leo's Hideout, Pope's Pizza Place, Yaghi's Pizzeria, VG Pizzeria, Lovers Pizzeria, Chicago's Pizza , Trilogy Pizza & Wine"
+      },
+      {
+        "title": "The Best Pizza in San Antonio, According to Locals - mySA",
+        "url": "https://www.mysanantonio.com/best/map/best-pizza-san-antonio/",
+        "snippet": "From wood oven pizza to Buffalo-style pizza — with wings on the side, of course — there are many different styles of pizza in San Antonio, and they’ve all got their own delicious spin."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"Warner Bros. Entertainment UK Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)",
+    "priority": "medium",
+    "sector_hint": "Games and media technology"
+  },
+  {
+    "sponsor_name": "Warner Bros. Productions Limited",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:16:16+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Official New York Yankees Website | MLB.com",
+        "url": "https://www.mlb.com/yankees",
+        "snippet": "The official website of the New York Yankees with the most up-to-date information on news, tickets, schedule, stadium, roster, rumors, scores, and stats."
+      },
+      {
+        "title": "New York Yankees - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/New_York_Yankees",
+        "snippet": "The New York Yankees are an American professional baseball team based in the New York City borough of the Bronx. The Yankees compete in Major League Baseball as a member club of the American League (AL) East Division."
+      },
+      {
+        "title": "New York Yankees: Breaking News, Rumors & Highlights | Yardbarker",
+        "url": "https://www.yardbarker.com/mlb/teams/new_york_yankees/18",
+        "snippet": "The New York Yankees recently reached a new contract agreement with closer David Bednar. New York’s manager Aaron Boone is opening up about what makes Bednar so special."
+      },
+      {
+        "title": "Latest Yankees News | New York Yankees - MLB.com",
+        "url": "https://www.mlb.com/yankees/news",
+        "snippet": "The official Yankees news source including trades, rumors, scores, standings, stats, game recaps, highlights, injuries and more from MLB."
+      },
+      {
+        "title": "New York Yankees news, rumors and fan Community - Yanks Go Yard",
+        "url": "https://yanksgoyard.com/",
+        "snippet": "Your ultimate source for New York Yankees news, rumors, scores, and analysis from Yanks Go Yard, part of the FanSided Network."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"Warner Bros. Productions Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)",
+    "priority": "medium",
+    "sector_hint": "Games and media technology"
+  },
+  {
+    "sponsor_name": "Warner Media International Limited",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:16:18+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Official Seattle Kraken Website | Seattle Kraken - NHL.com",
+        "url": "https://www.nhl.com/kraken/",
+        "snippet": "From 25% off food and beverages at Kraken home games to a menu of choose-your-own-adventure experiences, there's never been a better time to be part of The Deep."
+      },
+      {
+        "title": "Seattle Kraken - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Seattle_Kraken",
+        "snippet": "The Seattle Kraken are a professional ice hockey team based in Seattle. The Kraken compete in the National Hockey League (NHL) as a member of the Pacific Division in the Western Conference."
+      },
+      {
+        "title": "Seattle Kraken Schedule | Seattle Kraken - NHL.com",
+        "url": "https://www.nhl.com/kraken/schedule",
+        "snippet": "The official calendar for the Seattle Kraken including ticket information, stats, rosters, and more."
+      },
+      {
+        "title": "2026–27 Seattle Kraken season - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Seattle_Kraken_season",
+        "snippet": "The New York Rangers ' fourth-round pick went to the Seattle Kraken as the result of a trade on December 19, 2025, that sent Mason Marchment to Columbus in exchange for a second-round pick in 2027 and this pick."
+      },
+      {
+        "title": "Seattle Kraken History - Team Origin and Achievements",
+        "url": "https://sportsteamhistory.com/seattle-kraken/",
+        "snippet": "Seattle Kraken history began when the NHL approved Seattle as its 32nd team in 2018; the Kraken started play in 2021 and upset the defending champion Colorado Avalanche in their first playoff series in 2023."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"Warner Media International Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)",
+    "priority": "medium",
+    "sector_hint": "Media and technology"
+  },
+  {
+    "sponsor_name": "Warner Music (UK) Ltd",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:16:20+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Vegas Golden Knights - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Vegas_Golden_Knights",
+        "snippet": "The Vegas Golden Knights are a professional ice hockey team based in the Las Vegas metropolitan area. The Golden Knights compete in the National Hockey League (NHL) as a member of the Pacific Division in the Western Conference."
+      },
+      {
+        "title": "Official Vegas Golden Knights Website | Vegas Golden Knights",
+        "url": "https://www.nhl.com/goldenknights/",
+        "snippet": "The official National Hockey League website including news, rosters, stats, schedules, teams, and video."
+      },
+      {
+        "title": "Vegas Golden Knights Roster | Vegas Golden Knights - NHL.com",
+        "url": "https://www.nhl.com/goldenknights/roster",
+        "snippet": "The official 2026 - 2027 roster of the Vegas Golden Knights, including position, height, weight, date of birth, age, and birth place."
+      },
+      {
+        "title": "Vegas Golden Knights - Roster, News, Stats & more",
+        "url": "https://www.eliteprospects.com/team/22211/vegas-golden-knights",
+        "snippet": "Vegas Golden Knights - NHL - hockey team page with roster, stats, transactions at eliteprospects.com"
+      },
+      {
+        "title": "2026-27 Vegas Golden Knights Roster, Stats, Injuries, Scores ...",
+        "url": "https://www.hockey-reference.com/teams/VEG/index.html",
+        "snippet": "Check out the latest Vegas Golden Knights Roster, Stats, Injuries, Scores, Results, Shootouts and more on Hockey-Reference.com"
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"Warner Music (UK) Ltd\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)",
+    "priority": "medium",
+    "sector_hint": "Media and digital platforms"
   }
 ]

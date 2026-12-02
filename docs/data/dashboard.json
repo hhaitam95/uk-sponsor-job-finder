@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-02T21:02:39+00:00",
+  "generated_at": "2026-12-02T21:16:40+00:00",
   "register_file": "SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv",
   "summary": {
     "total_sponsors": 44687,
     "configured_sources": 3,
-    "candidate_pages": 6,
+    "candidate_pages": 10,
     "manual_lead_sponsors": 2,
-    "needs_research": 44676,
+    "needs_research": 44672,
     "matching_jobs": 5,
     "automated_matches": 3,
     "discovery_matches": 0,
@@ -24,7 +24,7 @@
       "careers_url": "",
       "ats": "",
       "discovery_confidence": "",
-      "last_checked": "",
+      "last_checked": "2026-12-02T21:16:30+00:00",
       "matching_job_count": 0,
       "discovery_snippet": "",
       "discovery_reason": "",
@@ -41,7 +41,7 @@
       "careers_url": "",
       "ats": "",
       "discovery_confidence": "",
-      "last_checked": "",
+      "last_checked": "2026-12-02T21:16:32+00:00",
       "matching_job_count": 0,
       "discovery_snippet": "",
       "discovery_reason": "",
@@ -58,7 +58,7 @@
       "careers_url": "",
       "ats": "",
       "discovery_confidence": "",
-      "last_checked": "",
+      "last_checked": "2026-12-02T21:16:35+00:00",
       "matching_job_count": 0,
       "discovery_snippet": "",
       "discovery_reason": "",
@@ -75,7 +75,7 @@
       "careers_url": "",
       "ats": "",
       "discovery_confidence": "",
-      "last_checked": "",
+      "last_checked": "2026-12-02T21:16:37+00:00",
       "matching_job_count": 0,
       "discovery_snippet": "",
       "discovery_reason": "",
@@ -8949,7 +8949,7 @@
       "careers_url": "",
       "ats": "",
       "discovery_confidence": "",
-      "last_checked": "",
+      "last_checked": "2026-12-02T21:16:28+00:00",
       "matching_job_count": 0,
       "discovery_snippet": "",
       "discovery_reason": "",
@@ -14249,14 +14249,14 @@
       "licence_type_rating": "Worker (A rating)",
       "route": "Skilled Worker",
       "company_name": "",
-      "careers_status": "needs_research",
-      "careers_url": "",
-      "ats": "",
-      "discovery_confidence": "",
-      "last_checked": "",
+      "careers_status": "candidate_found",
+      "careers_url": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers",
+      "ats": "workday",
+      "discovery_confidence": "high",
+      "last_checked": "2026-12-02T21:15:59+00:00",
       "matching_job_count": 0,
-      "discovery_snippet": "",
-      "discovery_reason": "",
+      "discovery_snippet": "Reinvent with Accenture Bring your incredible skills and join our global team of innovators. We come together from different backgrounds across the world and work with the latest technologies to create value and growth for our clients. With us, you’ll continue to learn and grow so you can advance in your career.",
+      "discovery_reason": "company-name match: accenture; company token in host: accenture; careers/jobs page or recruitment platform detected; recognised ATS: workday",
       "relationship_note": ""
     },
     {
@@ -44139,7 +44139,7 @@
       "careers_url": "",
       "ats": "",
       "discovery_confidence": "",
-      "last_checked": "",
+      "last_checked": "2026-12-02T21:16:24+00:00",
       "matching_job_count": 0,
       "discovery_snippet": "",
       "discovery_reason": "",
@@ -123240,7 +123240,7 @@
       "careers_url": "",
       "ats": "",
       "discovery_confidence": "",
-      "last_checked": "",
+      "last_checked": "2026-12-02T21:16:01+00:00",
       "matching_job_count": 0,
       "discovery_snippet": "",
       "discovery_reason": "",
@@ -358435,7 +358435,7 @@
       "careers_url": "",
       "ats": "",
       "discovery_confidence": "",
-      "last_checked": "",
+      "last_checked": "2026-12-02T21:16:22+00:00",
       "matching_job_count": 0,
       "discovery_snippet": "",
       "discovery_reason": "",
@@ -484031,7 +484031,7 @@
       "careers_url": "",
       "ats": "",
       "discovery_confidence": "",
-      "last_checked": "",
+      "last_checked": "2026-12-02T21:16:26+00:00",
       "matching_job_count": 0,
       "discovery_snippet": "",
       "discovery_reason": "",
@@ -494554,7 +494554,7 @@
       "careers_url": "",
       "ats": "",
       "discovery_confidence": "",
-      "last_checked": "",
+      "last_checked": "2026-12-02T21:16:03+00:00",
       "matching_job_count": 0,
       "discovery_snippet": "",
       "discovery_reason": "",
@@ -561054,14 +561054,14 @@
       "licence_type_rating": "Worker (A rating)",
       "route": "Skilled Worker",
       "company_name": "",
-      "careers_status": "needs_research",
-      "careers_url": "",
-      "ats": "",
-      "discovery_confidence": "",
-      "last_checked": "",
+      "careers_status": "candidate_found",
+      "careers_url": "https://www.revolut.com",
+      "ats": "unknown",
+      "discovery_confidence": "low",
+      "last_checked": "2026-12-02T21:16:05+00:00",
       "matching_job_count": 0,
-      "discovery_snippet": "",
-      "discovery_reason": "",
+      "discovery_snippet": "Join 80+ million customers globally using Revolut to send money to 160+ countries, hold up-to 36 currencies in app, spend in 150+ currencies, and manage their money.",
+      "discovery_reason": "company-name match: revolut; company token in host: revolut",
       "relationship_note": ""
     },
     {
@@ -625926,14 +625926,14 @@
       "licence_type_rating": "Worker (A rating)",
       "route": "Skilled Worker",
       "company_name": "",
-      "careers_status": "needs_research",
-      "careers_url": "",
-      "ats": "",
-      "discovery_confidence": "",
-      "last_checked": "",
+      "careers_status": "candidate_found",
+      "careers_url": "https://www.spotify.com",
+      "ats": "unknown",
+      "discovery_confidence": "low",
+      "last_checked": "2026-12-02T21:16:07+00:00",
       "matching_job_count": 0,
-      "discovery_snippet": "",
-      "discovery_reason": "",
+      "discovery_snippet": "Spotify is a digital music service that gives you access to millions of songs.",
+      "discovery_reason": "company-name match: spotify; company token in host: spotify",
       "relationship_note": ""
     },
     {
@@ -683883,7 +683883,7 @@
       "careers_url": "",
       "ats": "",
       "discovery_confidence": "",
-      "last_checked": "",
+      "last_checked": "2026-12-02T21:16:09+00:00",
       "matching_job_count": 0,
       "discovery_snippet": "",
       "discovery_reason": "",
@@ -730650,7 +730650,7 @@
       "careers_url": "",
       "ats": "",
       "discovery_confidence": "",
-      "last_checked": "",
+      "last_checked": "2026-12-02T21:16:14+00:00",
       "matching_job_count": 0,
       "discovery_snippet": "",
       "discovery_reason": "",
@@ -730667,7 +730667,7 @@
       "careers_url": "",
       "ats": "",
       "discovery_confidence": "",
-      "last_checked": "",
+      "last_checked": "2026-12-02T21:16:16+00:00",
       "matching_job_count": 0,
       "discovery_snippet": "",
       "discovery_reason": "",
@@ -730684,7 +730684,7 @@
       "careers_url": "",
       "ats": "",
       "discovery_confidence": "",
-      "last_checked": "",
+      "last_checked": "2026-12-02T21:16:11+00:00",
       "matching_job_count": 0,
       "discovery_snippet": "",
       "discovery_reason": "",
@@ -730701,7 +730701,7 @@
       "careers_url": "",
       "ats": "",
       "discovery_confidence": "",
-      "last_checked": "",
+      "last_checked": "2026-12-02T21:16:18+00:00",
       "matching_job_count": 0,
       "discovery_snippet": "",
       "discovery_reason": "",
@@ -730718,7 +730718,7 @@
       "careers_url": "",
       "ats": "",
       "discovery_confidence": "",
-      "last_checked": "",
+      "last_checked": "2026-12-02T21:16:20+00:00",
       "matching_job_count": 0,
       "discovery_snippet": "",
       "discovery_reason": "",
@@ -741900,14 +741900,14 @@
       "licence_type_rating": "Worker (A rating)",
       "route": "Skilled Worker",
       "company_name": "",
-      "careers_status": "needs_research",
-      "careers_url": "",
-      "ats": "",
-      "discovery_confidence": "",
-      "last_checked": "",
+      "careers_status": "candidate_found",
+      "careers_url": "https://owners.wise.com/about-wise",
+      "ats": "unknown",
+      "discovery_confidence": "medium",
+      "last_checked": "2026-12-02T21:15:57+00:00",
       "matching_job_count": 0,
-      "discovery_snippet": "",
-      "discovery_reason": "",
+      "discovery_snippet": "Customers can make payments to their contacts on Wise, or request money from anyone with their unique Wisetag. They can also get paid like a local by sharing domestic account details for same-currency payments, or international account details for Swift transfers.",
+      "discovery_reason": "company-name match: wise, payments; company token in host: wise",
       "relationship_note": ""
     },
     {
@@ -759824,6 +759824,112 @@
   ],
   "discovery_candidates": [
     {
+      "sponsor_name": "Accenture (UK) Limited",
+      "status": "candidate_found",
+      "last_checked": "2026-12-02T21:15:59+00:00",
+      "candidate": {
+        "candidate_url": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers",
+        "candidate_type": "ats_board",
+        "ats": "workday",
+        "ats_board": "AccentureCareers",
+        "official_domain": "",
+        "result_title": "Search for Jobs",
+        "result_url": "https://accenture.wd103.myworkdayjobs.com/AccentureCareers",
+        "snippet": "Reinvent with Accenture Bring your incredible skills and join our global team of innovators. We come together from different backgrounds across the world and work with the latest technologies to create value and growth for our clients. With us, you’ll continue to learn and grow so you can advance in your career.",
+        "confidence": "high",
+        "confidence_score": 90,
+        "reasons": [
+          "company-name match: accenture",
+          "company token in host: accenture",
+          "careers/jobs page or recruitment platform detected",
+          "recognised ATS: workday"
+        ]
+      },
+      "alternatives": [
+        {
+          "candidate_url": "https://www.accenture.com/gb-en/careers",
+          "candidate_type": "careers_page",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "accenture.com",
+          "result_title": "Accenture Careers & Job Opportunities",
+          "result_url": "https://www.accenture.com/gb-en/careers",
+          "snippet": "Learn more about job and career opportunities at Accenture. Search our current openings today to find the best fit for you and your career goals.",
+          "confidence": "medium",
+          "confidence_score": 70,
+          "reasons": [
+            "company-name match: accenture",
+            "company token in host: accenture",
+            "careers/jobs page or recruitment platform detected"
+          ]
+        },
+        {
+          "candidate_url": "https://www.accenture.com/en",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "accenture.com",
+          "result_title": "Reinvented with Accenture",
+          "result_url": "https://www.accenture.com/en",
+          "snippet": "Accenture embraces the power of change to create 360° value and shared success for our clients, people, shareholders, partners and communities. Learn more.",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: accenture",
+            "company token in host: accenture"
+          ]
+        },
+        {
+          "candidate_url": "https://investor.accenture.com",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "investor.accenture.com",
+          "result_title": "Reinvented with Accenture",
+          "result_url": "https://investor.accenture.com",
+          "snippet": "Accenture is a business reinvention and technology company. Our ambition is to be the reinvention partner of choice for our clients and lead in the safe, widespread adoption of AI, and to be the most client-focused, AI-enabled, great place to work in the world. Our approximately 814,000 people bring deep insights across industries and functions, with capabilities spanning strategy, process ...",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: accenture",
+            "company token in host: accenture"
+          ]
+        }
+      ],
+      "search_results": [
+        {
+          "title": "Reinvented with Accenture",
+          "url": "https://www.accenture.com/en",
+          "snippet": "Accenture embraces the power of change to create 360° value and shared success for our clients, people, shareholders, partners and communities. Learn more."
+        },
+        {
+          "title": "Accenture Careers & Job Opportunities",
+          "url": "https://www.accenture.com/gb-en/careers",
+          "snippet": "Learn more about job and career opportunities at Accenture. Search our current openings today to find the best fit for you and your career goals."
+        },
+        {
+          "title": "Accenture - Wikipedia",
+          "url": "https://en.m.wikipedia.org/wiki/Accenture",
+          "snippet": "Accenture plc is a technology consulting company headquartered in Dublin, Ireland. [2] Founded in 1989 in the United States, Accenture provides information technology and management consulting services across 120 countries globally."
+        },
+        {
+          "title": "Accenture - LinkedIn",
+          "url": "https://www.linkedin.com/company/accenture",
+          "snippet": "Accenture | 15,280,778 followers on LinkedIn. Accenture helps the world’s leading enterprises reinvent by building their digital core and unleashing the power of AI to create value at speed for ..."
+        },
+        {
+          "title": "Reinvented with Accenture",
+          "url": "https://investor.accenture.com/",
+          "snippet": "Accenture is a business reinvention and technology company. Our ambition is to be the reinvention partner of choice for our clients and lead in the safe, widespread adoption of AI, and to be the most client-focused, AI-enabled, great place to work in the world. Our approximately 814,000 people bring deep insights across industries and functions, with capabilities spanning strategy, process ..."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Accenture (UK) Limited\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "medium",
+      "sector_hint": "IT consulting and enterprise technology"
+    },
+    {
       "sponsor_name": "Amazon UK Services Ltd",
       "status": "candidate_found",
       "last_checked": "2026-12-02T21:01:58+00:00",
@@ -760129,6 +760235,109 @@
       "sector_hint": "Game technology and developer platforms"
     },
     {
+      "sponsor_name": "Revolut Ltd",
+      "status": "candidate_found",
+      "last_checked": "2026-12-02T21:16:05+00:00",
+      "candidate": {
+        "candidate_url": "https://www.revolut.com",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "revolut.com",
+        "result_title": "Banking & Beyond | Revolut United Kingdom",
+        "result_url": "https://www.revolut.com",
+        "snippet": "Join 80+ million customers globally using Revolut to send money to 160+ countries, hold up-to 36 currencies in app, spend in 150+ currencies, and manage their money.",
+        "confidence": "low",
+        "confidence_score": 50,
+        "reasons": [
+          "company-name match: revolut",
+          "company token in host: revolut"
+        ]
+      },
+      "alternatives": [
+        {
+          "candidate_url": "https://www.revolut.com/en-US",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "revolut.com",
+          "result_title": "Change the way you money | Revolut US",
+          "result_url": "https://www.revolut.com/en-US",
+          "snippet": "Your money’s safe space With Revolut Secure, you’re entering a new era of money security — where our proactive, purpose-built defenses and team of fraud specialists help protect every account, 24/7.",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: revolut",
+            "company token in host: revolut"
+          ]
+        },
+        {
+          "candidate_url": "https://business.revolut.com/signin",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "business.revolut.com",
+          "result_title": "Log in to Revolut Business",
+          "result_url": "https://business.revolut.com/signin",
+          "snippet": "Log in or sign up to Revolut Business",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: revolut",
+            "company token in host: revolut"
+          ]
+        },
+        {
+          "candidate_url": "https://app.revolut.com",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "app.revolut.com",
+          "result_title": "A better way to handle your money | Revolut",
+          "result_url": "https://app.revolut.com",
+          "snippet": "One app for all things money. From your everyday spending, to planning for your future with savings and investments, Revolut helps you get more from your money.",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: revolut",
+            "company token in host: revolut"
+          ]
+        }
+      ],
+      "search_results": [
+        {
+          "title": "Banking & Beyond | Revolut United Kingdom",
+          "url": "https://www.revolut.com/",
+          "snippet": "Join 80+ million customers globally using Revolut to send money to 160+ countries, hold up-to 36 currencies in app, spend in 150+ currencies, and manage their money."
+        },
+        {
+          "title": "Change the way you money | Revolut US",
+          "url": "https://www.revolut.com/en-US/",
+          "snippet": "Your money’s safe space With Revolut Secure, you’re entering a new era of money security — where our proactive, purpose-built defenses and team of fraud specialists help protect every account, 24/7."
+        },
+        {
+          "title": "Log in to Revolut Business",
+          "url": "https://business.revolut.com/signin",
+          "snippet": "Log in or sign up to Revolut Business"
+        },
+        {
+          "title": "Revolut - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Revolut",
+          "snippet": "Revolut Group Holdings Ltd, known as Revolut, [3] is a British multinational neobank and financial technology company headquartered in London, England. It was founded in July 2015 by Nik Storonsky and Vlad Yatsenko. [4]"
+        },
+        {
+          "title": "A better way to handle your money | Revolut",
+          "url": "https://app.revolut.com/",
+          "snippet": "One app for all things money. From your everyday spending, to planning for your future with savings and investments, Revolut helps you get more from your money."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Revolut Ltd\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "medium",
+      "sector_hint": "Financial technology"
+    },
+    {
       "sponsor_name": "SAP UK Limited",
       "status": "candidate_found",
       "last_checked": "2026-12-02T21:02:26+00:00",
@@ -760230,6 +760439,109 @@
       "search_provider": "Bing RSS (public, no API key)",
       "priority": "high",
       "sector_hint": "Enterprise SaaS and business applications"
+    },
+    {
+      "sponsor_name": "Spotify Limited",
+      "status": "candidate_found",
+      "last_checked": "2026-12-02T21:16:07+00:00",
+      "candidate": {
+        "candidate_url": "https://www.spotify.com",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "spotify.com",
+        "result_title": "Spotify - Official Site",
+        "result_url": "https://www.spotify.com",
+        "snippet": "Spotify is a digital music service that gives you access to millions of songs.",
+        "confidence": "low",
+        "confidence_score": 50,
+        "reasons": [
+          "company-name match: spotify",
+          "company token in host: spotify"
+        ]
+      },
+      "alternatives": [
+        {
+          "candidate_url": "https://open.spotify.com",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "open.spotify.com",
+          "result_title": "Spotify - Web Player: Listen to Music, Podcasts, and Audiobooks Online",
+          "result_url": "https://open.spotify.com",
+          "snippet": "Spotify is a digital music service that gives you access to millions of songs, podcasts, and audiobooks. Listen to your favorites online now.",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: spotify",
+            "company token in host: spotify"
+          ]
+        },
+        {
+          "candidate_url": "https://open.spotify.com/intl-es",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "open.spotify.com",
+          "result_title": "Spotify - Reproductor web: escucha música, podcasts y audiolibros en línea",
+          "result_url": "https://open.spotify.com/intl-es",
+          "snippet": "Spotify es un servicio de música digital que te brinda acceso a millones de canciones, podcasts y audiolibros. Escucha a tus artistas favoritos en línea ahora mismo.",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: spotify",
+            "company token in host: spotify"
+          ]
+        },
+        {
+          "candidate_url": "https://accounts.spotify.com/en/login",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "accounts.spotify.com",
+          "result_title": "Spotify",
+          "result_url": "https://accounts.spotify.com/en/login",
+          "snippet": "This site is protected by reCAPTCHA and the Google and apply.",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: spotify",
+            "company token in host: spotify"
+          ]
+        }
+      ],
+      "search_results": [
+        {
+          "title": "Spotify - Official Site",
+          "url": "https://www.spotify.com/",
+          "snippet": "Spotify is a digital music service that gives you access to millions of songs."
+        },
+        {
+          "title": "Spotify - Web Player: Listen to Music, Podcasts, and Audiobooks Online",
+          "url": "https://open.spotify.com/",
+          "snippet": "Spotify is a digital music service that gives you access to millions of songs, podcasts, and audiobooks. Listen to your favorites online now."
+        },
+        {
+          "title": "Spotify - Reproductor web: escucha música, podcasts y audiolibros en línea",
+          "url": "https://open.spotify.com/intl-es",
+          "snippet": "Spotify es un servicio de música digital que te brinda acceso a millones de canciones, podcasts y audiolibros. Escucha a tus artistas favoritos en línea ahora mismo."
+        },
+        {
+          "title": "Spotify",
+          "url": "https://accounts.spotify.com/en/login",
+          "snippet": "This site is protected by reCAPTCHA and the Google and apply."
+        },
+        {
+          "title": "Free Download for your Platform - Spotify",
+          "url": "https://www.spotify.com/uk/download/other/",
+          "snippet": "Download Spotify Mac OS X (Current) Windows (Current) iOS Android (Google Play | Amazon) Spotify for other platforms Linux Chromebook"
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Spotify Limited\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "medium",
+      "sector_hint": "Digital platform and media technology"
     },
     {
       "sponsor_name": "Stripe Payments UK Ltd",
@@ -760436,6 +760748,109 @@
       "search_provider": "Bing RSS (public, no API key)",
       "priority": "high",
       "sector_hint": "Consumer and enterprise technology"
+    },
+    {
+      "sponsor_name": "Wise Payments Limited",
+      "status": "candidate_found",
+      "last_checked": "2026-12-02T21:15:57+00:00",
+      "candidate": {
+        "candidate_url": "https://owners.wise.com/about-wise",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "owners.wise.com",
+        "result_title": "About Wise | Wise Plc.",
+        "result_url": "https://owners.wise.com/about-wise",
+        "snippet": "Customers can make payments to their contacts on Wise, or request money from anyone with their unique Wisetag. They can also get paid like a local by sharing domestic account details for same-currency payments, or international account details for Swift transfers.",
+        "confidence": "medium",
+        "confidence_score": 65,
+        "reasons": [
+          "company-name match: wise, payments",
+          "company token in host: wise"
+        ]
+      },
+      "alternatives": [
+        {
+          "candidate_url": "https://wise.com/gb/money-transfer-app",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "wise.com",
+          "result_title": "International Money Transfer App | Send Money Online App - Wise",
+          "result_url": "https://wise.com/gb/money-transfer-app",
+          "snippet": "Send money, receive payments from abroad, check exchange rates, pay bills or send money back home to your loved ones – wherever you are – all with the Wise money transfer app.",
+          "confidence": "medium",
+          "confidence_score": 65,
+          "reasons": [
+            "company-name match: wise, payments",
+            "company token in host: wise"
+          ]
+        },
+        {
+          "candidate_url": "https://wise.com",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "wise.com",
+          "result_title": "Wise: The international account | Money without borders ...",
+          "result_url": "https://wise.com",
+          "snippet": "Wise is for all the family. Get debit cards for your kids to start their financial journey. Enter new markets in minutes, not months. Get everything you need to pay, get paid, and manage your money in 40+ currencies — all in one place. 18.9 million customers, businesses and banks use Wise every day. Here's how we help protect every penny.",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: wise",
+            "company token in host: wise"
+          ]
+        },
+        {
+          "candidate_url": "https://wise.com/login",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "wise.com",
+          "result_title": "Wise - Login",
+          "result_url": "https://wise.com/login",
+          "snippet": "Transfer money abroad easily and quickly with our low cost money transfers.",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: wise",
+            "company token in host: wise"
+          ]
+        }
+      ],
+      "search_results": [
+        {
+          "title": "Wise: The international account | Money without borders ...",
+          "url": "https://wise.com/",
+          "snippet": "Wise is for all the family. Get debit cards for your kids to start their financial journey. Enter new markets in minutes, not months. Get everything you need to pay, get paid, and manage your money in 40+ currencies — all in one place. 18.9 million customers, businesses and banks use Wise every day. Here's how we help protect every penny."
+        },
+        {
+          "title": "Wise - Login",
+          "url": "https://wise.com/login",
+          "snippet": "Transfer money abroad easily and quickly with our low cost money transfers."
+        },
+        {
+          "title": "Wise (company) - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Wise_(company)",
+          "snippet": "Wise Business allows businesses to perform cross-border money transfers. Wise Platform is a platform allowing \"banks and businesses to offer their customers fast, cheap and transparent ways to manage their money across borders\"."
+        },
+        {
+          "title": "About Wise | Wise Plc.",
+          "url": "https://owners.wise.com/about-wise",
+          "snippet": "Customers can make payments to their contacts on Wise, or request money from anyone with their unique Wisetag. They can also get paid like a local by sharing domestic account details for same-currency payments, or international account details for Swift transfers."
+        },
+        {
+          "title": "International Money Transfer | Send Money Abroad with Wise",
+          "url": "https://wise.com/gb/send-money/",
+          "snippet": "Find out how much you can save with Wise. The better way to send money internationally. Over 18.9 million customers, 80 countries & 40+ currencies."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Wise Payments Limited\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Financial technology and payments"
     }
   ],
   "discovery_note": "Discovered pages and jobs are suggestions, not verified company mappings. Confirm the public brand and UK employing entity before relying on them."
