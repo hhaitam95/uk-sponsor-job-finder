@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       search_limit:
-        description: "Maximum sponsor careers searches to run in this refresh"
+        description: "Maximum free public-search queries to run in this refresh"
         required: false
-        default: "50"
+        default: "20"
         type: string
       refresh_discovery:
         description: "Recheck sponsors already searched"
@@ -32,8 +32,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     env:
-      BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
-      DISCOVERY_LIMIT: ${{ inputs.search_limit || '50' }}
+      DISCOVERY_LIMIT: ${{ inputs.search_limit || '20' }}
       DISCOVERY_REFRESH: ${{ inputs.refresh_discovery || false }}
     steps:
       - name: Check out repository
