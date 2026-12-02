@@ -94,7 +94,7 @@ def strip_html(value: str | None) -> str:
     parser = _TextExtractor()
     try:
         parser.feed(value)
-        return re.sub(r"\\s+", " ", " ".join(parser.parts)).strip()
+        return re.sub(r"\s+", " ", " ".join(parser.parts)).strip()
     except Exception:
         return re.sub(r"<[^>]+>", " ", value).strip()
 
@@ -291,7 +291,7 @@ def fetch_teamtailor(source: dict) -> list[dict[str, str]]:
             location = "; ".join(
                 node.text.strip()
                 for node in item.findall("category")
-                if node.text and re.search(r"london|united kingdom|\\buk\\b|remote", node.text, re.I)
+                if node.text and re.search(r"london|united kingdom|\buk\b|remote", node.text, re.I)
             )
         jobs.append(_make_job(
             company=source["company_name"],
