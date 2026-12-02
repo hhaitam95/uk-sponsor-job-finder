@@ -13,7 +13,6 @@ from .matching import load_profile, rank_jobs
 from .sponsors import filter_sponsor_rows, read_register, write_sponsors_csv, write_sponsors_json
 
 
-ROOT = Path.cwd()
 DEFAULT_REGISTER = "SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv"
 
 
@@ -21,18 +20,9 @@ def _write_queue(path: str | Path, rows: list[dict[str, str]]) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fields = [
-        "sponsor_name",
-        "town_city",
-        "county",
-        "licence_type_rating",
-        "route",
-        "official_website",
-        "careers_url",
-        "ats",
-        "ats_board",
-        "research_status",
-        "last_checked",
-        "notes",
+        "sponsor_name", "town_city", "county", "licence_type_rating", "route",
+        "official_website", "careers_url", "ats", "ats_board",
+        "research_status", "last_checked", "notes",
     ]
     seen = set()
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
@@ -69,17 +59,9 @@ def _write_jobs_csv(path: str | Path, rows: list[dict]) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fields = [
-        "company",
-        "title",
-        "location",
-        "location_match",
-        "salary",
-        "employment_type",
-        "date_posted",
-        "match_score",
-        "url",
-        "careers_source",
-        "ats",
+        "company", "sponsor_name", "relationship_note", "title", "location",
+        "location_match", "salary", "employment_type", "date_posted",
+        "match_score", "url", "careers_source", "official_domain", "ats",
         "match_evidence",
     ]
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
@@ -115,11 +97,9 @@ def command_queue(args: argparse.Namespace) -> int:
 
 
 def command_scan(args: argparse.Namespace) -> int:
-    sources_path = Path(args.sources)
-    profile_path = Path(args.profile)
-    config = json.loads(sources_path.read_text(encoding="utf-8"))
+    config = json.loads(Path(args.sources).read_text(encoding="utf-8"))
     sources = config.get("sources", [])
-    profile = load_profile(profile_path)
+    profile = load_profile(args.profile)
 
     all_jobs: list[dict] = []
     errors = 0
@@ -131,8 +111,9 @@ def command_scan(args: argparse.Namespace) -> int:
             for job in jobs:
                 job["sponsor_name"] = source.get("sponsor_name", "")
                 job["relationship_note"] = source.get("relationship_note", "")
+                job["official_domain"] = source.get("official_domain", "")
             all_jobs.extend(jobs)
-        except Exception as exc:  # Network and source failures should not stop other boards.
+        except Exception as exc:  # Network/source failures should not stop other boards.
             errors += 1
             print(f"[WARN] {name}: {exc}", file=sys.stderr)
 
