@@ -47,7 +47,7 @@ This is a best-effort use of a public search page, **not a supported search API*
 
 ### How discovery works
 
-- Each weekday run searches up to 20 London sponsor entities that do not already have a configured source and have not been searched in the previous 30 days.
+- Each weekday run searches up to 35 London sponsor entities that do not already have a configured source and have not been searched in the previous 30 days. Curated high-priority employers are searched first.
 - The curated high-priority technology, SaaS, AI, fintech and gaming employers in `data/priority_sponsors.csv` are researched before the rest of the register.
 - Use the manual workflow input to change the batch size or force a recheck.
 - Search results are ranked using company-name matches, careers-page signals, and known ATS domains.
@@ -73,7 +73,7 @@ After checking a discovery candidate, add a mapping to `data/career_sources.json
 }
 ```
 
-The configured-source scanner currently supports public feeds for Greenhouse, Lever (global and EU), Ashby, and SmartRecruiters. It also supports public careers pages with embedded Schema.org `JobPosting` JSON-LD. Discovery can recognise additional platforms such as Workday, Workable, Teamtailor and Recruitee, but those feeds are not yet automatically parsed. Workday, iCIMS, custom portals, and other systems may need dedicated adapters or manual review.
+The configured-source scanner supports public listings from Greenhouse, Lever (global and EU), Ashby, SmartRecruiters, Teamtailor RSS, Recruitee public offers, and Workable's documented public account endpoint. For ordinary careers pages, it makes a shallow same-domain crawl of a small number of job links and extracts Schema.org `JobPosting` JSON-LD when available. It does not execute JavaScript or crawl an employer's whole website. Workday, iCIMS, dynamic JavaScript-only portals, and other systems may still need a dedicated adapter or manual review.
 
 ## Job matching
 
@@ -147,7 +147,7 @@ The `London Sponsor Job Finder` workflow runs on weekdays and can also be starte
 1. Runs the Python test suite.
 2. Exports all London A-rated Skilled Worker sponsors.
 3. Scans the configured public careers feeds.
-4. Searches a batch of not-yet-researched sponsor entities (using a free public RSS search page (no secret required)).
+4. Searches up to 35 not-yet-researched sponsor entities, prioritising the curated employer list (using a free public RSS search page, no secret required).
 5. Rebuilds the site data and commits refreshed discovery state.
 6. Deploys the Bootstrap website to GitHub Pages.
 7. Uploads downloadable CSV reports as a workflow artifact.
@@ -158,7 +158,7 @@ The manual workflow supports a configurable discovery batch size and a force-ref
 
 - Sponsor register entries are legal entities, not necessarily public brands or the employing entity for every vacancy.
 - Search discovery uses a public RSS search page rather than a paid search API. It is best-effort, may be throttled or change without notice, and requires a human to confirm a candidate before it becomes an active scan source.
-- Only a subset of common ATS platforms have structured feed adapters. Some career sites are dynamic or block automated access.
+- Some ATS platforms (notably Workday) and JavaScript-only custom career sites still need dedicated adapters. The generic careers crawler is intentionally shallow and only follows a few same-domain job links.
 - A vacancy appearing at a company does not mean that the employer will sponsor that particular role.
 - The scanner does not infer a SOC code or determine immigration eligibility. That requires reviewing the actual role and current UK immigration rules.
 
