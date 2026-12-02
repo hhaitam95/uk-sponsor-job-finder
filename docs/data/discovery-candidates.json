@@ -1,5 +1,87 @@
 [
   {
+    "sponsor_name": "22 Hotel Management Limited",
+    "status": "candidate_found",
+    "last_checked": "2026-12-02T21:55:37+00:00",
+    "candidate": {
+      "candidate_url": "https://community.ricksteves.com/travel-forum/scotland/edinburgh-hotel-recommendations-b4153aa5-95c0-488d-b289-b53caf9cd207",
+      "candidate_type": "company_site",
+      "ats": "unknown",
+      "ats_board": "",
+      "official_domain": "community.ricksteves.com",
+      "result_title": "Edinburgh Hotel Recommendations - Rick Steves Travel Forum",
+      "result_url": "https://community.ricksteves.com/travel-forum/scotland/edinburgh-hotel-recommendations-b4153aa5-95c0-488d-b289-b53caf9cd207",
+      "snippet": "We did Premier Inn York Place. Last stop on tram line from airport is at the front door of the hotel. Some upper floor rooms have lovely view of harbor. About 5-10 minute walk from train station.",
+      "confidence": "low",
+      "confidence_score": 35,
+      "reasons": [
+        "company-name match: hotel"
+      ]
+    },
+    "alternatives": [
+      {
+        "candidate_url": "https://community.ricksteves.com/travel-forum/england-reviews/premier-inn-f415b5a6-ac53-4fb6-83a3-34f14ae6c4db",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "community.ricksteves.com",
+        "result_title": "Premier Inn? - Rick Steves Travel Forum",
+        "result_url": "https://community.ricksteves.com/travel-forum/england-reviews/premier-inn-f415b5a6-ac53-4fb6-83a3-34f14ae6c4db",
+        "snippet": "We stayed in the Premier Inn Paddington Basin a couple of times last June. Spotless. Decent steak restaurant/bar with happy hour. Within walking distance to the train station and the Tube station--300 yards. Good mid line hotel chain. From this specific property, you can be sitting in Heathrow Airport in 45 minutes.",
+        "confidence": "low",
+        "confidence_score": 35,
+        "reasons": [
+          "company-name match: hotel"
+        ]
+      },
+      {
+        "candidate_url": "https://community.ricksteves.com/travel-forum/england/walking-to-hotels-from-heathrow",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "community.ricksteves.com",
+        "result_title": "walking to hotels from Heathrow? - Rick Steves Travel Forum",
+        "result_url": "https://community.ricksteves.com/travel-forum/england/walking-to-hotels-from-heathrow",
+        "snippet": "The hotel is newish and very large. Rates are usually extremely low for a hotel located right at the airport and considerably lower than Premier Inns in downtown London. There are three different cancellation options for Premier Inn reservations; I always choose the most expensive one.",
+        "confidence": "low",
+        "confidence_score": 35,
+        "reasons": [
+          "company-name match: hotel"
+        ]
+      }
+    ],
+    "search_results": [
+      {
+        "title": "hub by Premier Inn London Westminster Abbey - Rick Steves",
+        "url": "https://community.ricksteves.com/travel-forum/england/hub-by-premier-inn-london-westminster-abbey",
+        "snippet": "Hub is a great product but different from the regular Premier Inn model so make sure you like what Hub offers. I stayed 5 nights happily at the hub Westminster Abbey last year."
+      },
+      {
+        "title": "Edinburgh Hotel Recommendations - Rick Steves Travel Forum",
+        "url": "https://community.ricksteves.com/travel-forum/scotland/edinburgh-hotel-recommendations-b4153aa5-95c0-488d-b289-b53caf9cd207",
+        "snippet": "We did Premier Inn York Place. Last stop on tram line from airport is at the front door of the hotel. Some upper floor rooms have lovely view of harbor. About 5-10 minute walk from train station."
+      },
+      {
+        "title": "Download and install Google Chrome",
+        "url": "https://support.google.com/chrome/answer/95346?hl=en-na&co=GENIE.Platform%3DDesktop&open_embed_dialog=1&start_dialog_maximized=1&ai1hc=1",
+        "snippet": "On your computer, download the installation file. To install the file, follow the on-screen instructions. If you get the message 'Do you want to run this file?', select Run. If you get the message 'Do you want to allow this app to make changes to your device?', select Yes. Open Chrome. For Windows 10 and up, when the installation is complete, a Chrome window opens. You can make Chrome your ..."
+      },
+      {
+        "title": "Sign in with app passwords - Google Account Help",
+        "url": "https://support.google.com/accounts/answer/185833?hl=en-GB",
+        "snippet": "Tip: Don't create an app password unless the app or device you want to connect to your account doesn't have \"Sign in with Google.\""
+      },
+      {
+        "title": "Premier Inn at Heathrow Terminal 5 - Rick Steves Travel Forum",
+        "url": "https://community.ricksteves.com/travel-forum/england/premier-inn-at-heathrow-terminal-5",
+        "snippet": "I'd like to know how convenient it is to get from the Premier Inn at Heathrow Term 5 to the actual Terminal 5."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"22 Hotel Management Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
     "sponsor_name": "Accenture (UK) Limited",
     "status": "candidate_found",
     "last_checked": "2026-12-02T21:15:59+00:00",
@@ -3902,6 +3984,1191 @@
     ],
     "verification_status": "needs_human_review",
     "search_query": "\"1CLICK STUDIO\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1E Limited",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:54:27+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "為什麼大陸把杜拜念成迪拜？ - 知乎",
+        "url": "https://www.zhihu.com/question/28314058",
+        "snippet": "因为古称“Dibei”，查了一下维基百科 The earliest recorded mention of Dubai is in 1095 in the Book of Geography by the Andalusian -Arab geographer Abu Abdullah al-Bakri . [citation needed] The Venetian pearl merchant Gaspero Balbi visited the area in 1580 and mentioned Dubai (Dibei) for its pearling industry."
+      },
+      {
+        "title": "阿联酋的港口有哪些？ - 知乎",
+        "url": "https://www.zhihu.com/question/49228650",
+        "snippet": "阿联酋的其他主要海运港口： 阿布扎比 ABU DHABI 阿治曼 AJMAN 沙迦SHARJAH 迪拜（DUBAI）包括两个港区：迪拜杰贝阿里 JEBEL ALI 迪拜拉希德港 PORT RASHID 阿联酋有15个港口，308个码头（总长45公里），年货物吞吐量为达7亿吨。迪拜拉希德港是中东第二大深水港。 阿拉伯联合酋长国，一般简称阿联酋，俗称 ..."
+      },
+      {
+        "title": "知乎 - 有问题，就会有答案",
+        "url": "https://www.zhihu.com/question/26914555",
+        "snippet": "说起油价，目前全球市场上最常用的就是布兰特（brent）原油和美原油（WTI）。但很多人并不知道这两者分别指什么，以及 ..."
+      },
+      {
+        "title": "在迪拜生活是什么样的？ - 知乎",
+        "url": "https://www.zhihu.com/question/23995465",
+        "snippet": "这个是在dubai mall拍的，当地最大的购物中心，也是世界最大的购物中心，占地110万平方米，根本逛不过来。 。。 饭店里面各种酒都可以喝。 这家店叫DELI，在阿玛尼酒店里面，吃饭的地方视野很好，正对音乐喷泉，张学友的歌曲也会放。"
+      },
+      {
+        "title": "dubai为什么翻译成“迪拜”？ - 知乎",
+        "url": "https://www.zhihu.com/question/28921896",
+        "snippet": "迪拜有一个旧称dibei The Venetian pearl merchant Gaspero Balbi visited the area in 1580 and mentioned Dubai (Dibei) for its pearling industry."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1E Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1GLOBAL Operations (UK) Limited",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:54:29+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Tom Izzo - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tom_Izzo",
+        "snippet": "Thomas Michael Izzo[1] (/ ˈɪzoʊ /, Italian pronunciation: [ˈittso]; born January 30, 1955) is an American college basketball coach who has been the head coach at Michigan State University since 1995. [2]"
+      },
+      {
+        "title": "Tom Izzo – Bio, MSU, Net Worth, Salary, Wife, Children ...",
+        "url": "https://factceleb.com/biography/tom-izzo-bio-msu-net-worth-salary-wife-children-adoption-height/",
+        "snippet": "Tom Izzo is a college basketball coach by profession and an American by nationality. He has been the Michigan State Spartans men's basketball team’s head coach since 1995."
+      },
+      {
+        "title": "Tom Izzo - Salary, Net Worth, Son, Wife & Height - Biography",
+        "url": "https://biographyhost.com/p/tom-izzo.html",
+        "snippet": "Tom Izzo is a National Collegiate Athletic Association’s (NCAA) coach, who works for Michigan State University. He has been working with the University since 1995. How old is Tom Izzo? Tom Izzo was born on 30 January 1955 in Iron Mountain, Michigan. He is 66 as of 2021."
+      },
+      {
+        "title": "Tom Izzo - Michigan State Spartans Coach News & Updates",
+        "url": "https://spartanswire.usatoday.com/tom-izzo/",
+        "snippet": "Follow the latest news and updates on Tom Izzo, the head coach of Michigan State Spartans. Get insights, interviews, and exclusive content."
+      },
+      {
+        "title": "Why Tom Izzo isn't planning on retiring from Michigan State ...",
+        "url": "https://sports.yahoo.com/articles/why-tom-izzo-isnt-planning-203343532.html",
+        "snippet": "ROSEMONT, IL – Dana Altman called Tom Izzo earlier this week and asked the Michigan State basketball coach if he could borrow a quote of his. Izzo said yes and asked why."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1GLOBAL Operations (UK) Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1OAK CAPITAL LIMITED",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:54:32+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "13 Bangor Road, EDINBURGH, EH6 5JY | Property Info & Valuation",
+        "url": "https://zestate.co.uk/address/13-Bangor-Road,-EDINBURGH,-EH6-5JY/9582003/",
+        "snippet": "13 Bangor Road, EDINBURGH, EH6 5JY in EH6 5JY — estimated property value, sales history, transport links, schools and full area data for Leith, City of Edinburgh, Scotland."
+      },
+      {
+        "title": "Church, 13 Bangor Road, Leith, Edinburgh · The Great Britain Guide",
+        "url": "https://thegreatbritainguide.com/place/church-13-bangor-road-leith-edinburgh/",
+        "snippet": "Church, 13 Bangor Road, Leith, Edinburgh — category C listed building-listed church in scotland-central, United Kingdom. To visit the Church at 13 Bangor Road, Leith, Edinburgh, the nearest railway station is Edinburgh Waverley, located 2.5 km away. Entry to the church is free."
+      },
+      {
+        "title": "13 Bangor Road, Edinburgh 13 Bangor Road - 192.com",
+        "url": "https://www.192.com/address/details/edinburgh/eh6+5jy/13+bangor+road,+edinburgh+13+bangor+road/",
+        "snippet": "We have occupancy information for 5 people based at this address from Companies House."
+      },
+      {
+        "title": "13 Bangor Road Edinburgh City Of Edinburgh EH6 5JY",
+        "url": "https://www.192.com/address/details/edinburgh/eh6+5jy/13/",
+        "snippet": "Home » Places » Your results for EH6 5JY » 13, Bangor Road, Edinburgh, City Of Edinburgh, EH6 5JY 13 Bangor Road Edinburgh City Of Edinburgh EH6 5JY"
+      },
+      {
+        "title": "Church, 13 Bangor Road, Leith, Edinburgh - British Listed Buildings",
+        "url": "https://britishlistedbuildings.co.uk/200363542-church-13-bangor-road-leith-edinburgh-edinburgh",
+        "snippet": "Church, 13 Bangor Road, Leith, Edinburgh is a Category C listed building in Leith, Edinburgh, Scotland. See why it was listed, view it on a map, see visitor comments and photos and share your own comments and photos of this building."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1OAK CAPITAL LIMITED\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1PS Group Limited",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:54:34+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "AOL.com - News, Sports, Weather, Entertainment, Local & Lifestyle",
+        "url": "https://www.aol.com/",
+        "snippet": "AOL latest headlines, entertainment, sports, articles for business, health and world news."
+      },
+      {
+        "title": "AOL.co.uk | Breaking News, Sport, Features and Video - AOL.co.uk",
+        "url": "https://www.aol.co.uk/",
+        "snippet": "Discover the latest breaking news in the U.K. and around the world — politics, weather, entertainment, lifestyle, finance, sports and much more."
+      },
+      {
+        "title": "AOL - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/AOL",
+        "snippet": "AOL Media LLC (formerly a predecessor company known as AOL Inc. and originally known as America Online) [1] is an American web portal and former online service provider based in New York City. It is owned by Bending Spoons. AOL traces its history to PlayNET, an online service."
+      },
+      {
+        "title": "AOL Mail",
+        "url": "https://mail.aol.com/",
+        "snippet": "Get AOL Mail for FREE! Manage your email like never before with travel, photo & document views. Personalize your inbox with themes & tabs. You've Got Mail!"
+      },
+      {
+        "title": "AOL Mail - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/AOL_Mail",
+        "snippet": "AOL Mail offers a variety of features designed to enhance the user experience. Users can send email attachments up to 25 MB in size, [1] and while the maximum mailbox size is technically unlimited, [2] new accounts typically come with a 1 TB storage cap. The service supports standard email protocols including POP3, SMTP, IMAP, [3] allowing for integration with a wide range of email clients ..."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1PS Group Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1SA LIMITED T/A Subway",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:54:36+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Edmonton Oilers Roster | Edmonton Oilers - NHL.com",
+        "url": "https://www.nhl.com/oilers/roster/",
+        "snippet": "The official 2026 - 2027 roster of the Edmonton Oilers, including position, height, weight, date of birth, age, and birth place."
+      },
+      {
+        "title": "Edmonton Oilers Collectibles, Oilers Memorabilia, Edmonton Oilers ...",
+        "url": "https://shop.nhl.com/edmonton-oilers/collectibles/t-47154062+d-83887222+z-984-557538057",
+        "snippet": "Shop for Edmonton Oilers collectibles and great memorabilia and gifts at the official online store of the National Hockey League. Browse our selection of Oilers collectible merchandise, trading cards, figurines, photographs and more at shop.nhl.com."
+      },
+      {
+        "title": "Scouting Staff | Edmonton Oilers - NHL.com",
+        "url": "https://www.nhl.com/oilers/team/scouting-player-development",
+        "snippet": "The official National Hockey League website including news, rosters, stats, schedules, teams, and video."
+      },
+      {
+        "title": "Edmonton Oilers T-Shirts",
+        "url": "https://shop.nhl.com/edmonton-oilers/t-shirts/t-14370639+d-94006220+z-949-797190604",
+        "snippet": "Shop for Edmonton Oilers t-shirts, shirts, tank tops, and more at the official online store of the National Hockey League. Browse deals and savings on our selection of Oilers tees for men, women, and kids in the sizes, styles, and colors you need at shop.nhl.com."
+      },
+      {
+        "title": "Edmonton Oilers NHL Auction",
+        "url": "https://auctions.nhl.com/iSynApp/allAuction.action?sid=1100803&rc=40&pgmode1=profilepage&pgcust1=oilers&pgcust2=partner&pgcust3=panname_profileName_s&qt%5b0%5d.type=fieldmatch&qt%5b0%5d.name=panname_profileName_s&qt%5b0%5d.value1=oilers",
+        "snippet": "Edmonton Oilers NHL Auction. Bid on signed Edmonton Oilers items and rare collectibles: jerseys, sticks, pucks, photos, etc."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1SA LIMITED T/A Subway\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1st Adtube Limited",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:54:38+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "...calculate anything, anytime, anywhere. | calculator.com",
+        "url": "https://calculator.com/",
+        "snippet": "From our very first calculators in 1996 to today’s growing collection, our goal has remained the same: to make calculations simple, accurate, and accessible to everyone. New calculators and improvements are added regularly, so check back often. Thank you for making Calculator.com part of your day."
+      },
+      {
+        "title": "Scientific Calculator - Desmos",
+        "url": "https://www.desmos.com/scientific",
+        "snippet": "A beautiful, free online scientific calculator with advanced features for evaluating percentages, fractions, exponential functions, logarithms, trigonometry, statistics, and more."
+      },
+      {
+        "title": "Online Calculator",
+        "url": "https://www.online-calculator.com/",
+        "snippet": "The original calculator was invented in the 17th century by a Frenchman called Blaise Pascal! He was just 18 years old, and wanted to help his father do his tax calculations."
+      },
+      {
+        "title": "Basic Calculator",
+        "url": "https://www.calculator.net/basic-calculator.html",
+        "snippet": "This free online calculator can be used for basic computations such as addition, subtraction, multiplication, division, and square roots."
+      },
+      {
+        "title": "Math Calculators",
+        "url": "https://www.calculator.net/math-calculator.html",
+        "snippet": "This is a free online math calculator together with a variety of other free math calculators that compute standard deviation, percentage, fractions, and more."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1st Adtube Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1ST ASSIST LIMITED",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:54:40+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "BMI Calculator for Women | Female BMI Chart",
+        "url": "https://www.omnicalculator.com/health/bmi-women",
+        "snippet": "Use this BMI calculator for women to estimate your body mass index (BMI) based on your height and weight. Then compare your result with standard adult BMI categories and age-based female BMI percentiles."
+      },
+      {
+        "title": "Calculate your body mass index (BMI) - NHS",
+        "url": "https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/",
+        "snippet": "Calculate your body mass index (BMI) Check an adult's or child's BMI to find out if they're a healthy weight. It's important to use the right calculator for adults (aged 18 and over) or children and teenagers (aged between 2 and 17)."
+      },
+      {
+        "title": "BMI Calculator",
+        "url": "https://www.calculator.net/bmi-calculator.html",
+        "snippet": "The Body Mass Index (BMI) Calculator can be used to calculate BMI value and corresponding weight status while taking age into consideration. Use the \"Metric Units\" tab for the International System of Units or the \"Other Units\" tab to convert units into either US or metric units."
+      },
+      {
+        "title": "BMI Calculator for Women - Healthy Weight Range & Charts",
+        "url": "https://best-calculators.com/health-fitness/bmi-women-calculator/",
+        "snippet": "Free BMI calculator for women — compute female Body Mass Index, healthy weight ranges, body fat estimates, and waist circumference risks instantly."
+      },
+      {
+        "title": "BMI for women: Calculator, chart, and what it means for health",
+        "url": "https://www.medicalnewstoday.com/articles/bmi-for-women",
+        "snippet": "Body mass index (BMI) can help someone understand their weight and risk for certain illnesses. Learn how to calculate BMI for women."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1ST ASSIST LIMITED\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1ST CHOICE CABS LTD",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:54:45+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Home | The Law Society",
+        "url": "https://www.lawsociety.org.uk/",
+        "snippet": "The Law Society of England and Wales is the professional body that represents solicitors for the jurisdiction of England and Wales."
+      },
+      {
+        "title": "Find a Solicitor - The Law Society",
+        "url": "https://solicitors.lawsociety.org.uk/?Pro=True",
+        "snippet": "The Law Society is the professional body for solicitors and a place where you can connect, grow and thrive. We're here to support you at every stage of your career, from qualification through to retirement, and to advocate on the issues solicitors have told us matter most."
+      },
+      {
+        "title": "Work at the Law Society",
+        "url": "https://www.lawsociety.org.uk/about-us/work-at-the-law-society/",
+        "snippet": "Welcome to careers at the Law Society. Explore what it’s like to work here, learn more about our people and culture, and search our current vacancies."
+      },
+      {
+        "title": "Emirates - The Law Society",
+        "url": "https://solicitors.lawsociety.org.uk/office/490520/emirates",
+        "snippet": "Report abuse To notify the Law Society about any inappropriate or offensive content displayed on Find a Solicitor, please visit our contact us page."
+      },
+      {
+        "title": "Property news | Property | Communities | The Law Society",
+        "url": "https://communities.lawsociety.org.uk/property/news-and-updates/property-news",
+        "snippet": "Property news from the Property Section - the community for residential and commercial property practitioners."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1ST CHOICE CABS LTD\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1st Class Protection Ltd",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:54:47+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Mount Rainier National Park (U.S. National Park Service)",
+        "url": "https://www.nps.gov/mora/index.htm",
+        "snippet": "An active volcano, Mount Rainier is the most glaciated peak in the contiguous U.S.A., spawning five major rivers. Subalpine wildflower meadows ring the icy volcano while ancient forest cloaks Mount Rainier’s lower slopes."
+      },
+      {
+        "title": "Mount Rainier National Park - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mount_Rainier_National_Park",
+        "snippet": "The park was established on March 2, 1899, as the fourth national park in the United States, preserving 236,381 acres (369.3 sq mi; 956.6 km2)[1] including all of Mount Rainier, a 14,406-foot (4,391 m) stratovolcano."
+      },
+      {
+        "title": "Plan Your Visit - Mount Rainier National Park (U.S. National Park Service)",
+        "url": "https://www.nps.gov/mora/planyourvisit/index.htm",
+        "snippet": "From the spectacular heights of Mount Rainier to the hidden depths of old growth forest, Mount Rainier National Park has much to discover. If you are unfamiliar with the park, this video provides a tour of just a few of the amazing things to see and explore in every corner of the park."
+      },
+      {
+        "title": "Mount Rainier - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mount_Rainier",
+        "snippet": "In 1890, the United States Board on Geographic Names declared that the mountain would be known as Rainier. [26] Following this in 1897, the Pacific Forest Reserve became the Mount Rainier Forest Reserve, and the national park was established three years later."
+      },
+      {
+        "title": "Everything you should know about Mount Rainier National Park",
+        "url": "https://www.nationalgeographic.com/travel/national-parks/article/mount-rainier-national-park",
+        "snippet": "Championed by John Muir, Mount Rainier was designated a national park in 1899 by President William McKinley as the fifth national park in the United States."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1st Class Protection Ltd\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1st Formations Limited",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:54:49+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "대만관광청 한국사무소",
+        "url": "https://www.taiwantour.or.kr/introduction/korean-office.html",
+        "snippet": "대만관광청 서울사무소 전화 02-732-2358 팩스 02-732-2359 이메일 taiwan@tourtaiwan.or.kr 홈페이지 taiwantour.or.kr (새 창에서 열기) 업무시간 월~금 오전 09:00~오후 03:30 (점심시간 11:30~13:30) 오시는길 지하철 2호선 을지로입구 3번출구 (경기빌딩 9층 902호)"
+      },
+      {
+        "title": "台湾人不使用汉语拼音，但是为什么看一些台湾的媒体还有BBC等都是用Taiwan？",
+        "url": "https://www.zhihu.com/question/430467875",
+        "snippet": "首先，日语罗马字里面台湾就是Taiwan，威妥玛拼音里面台湾就是T'ai-wan。 虽然国语罗马字是Tairuan，但是国际上通用Taiwan已经很久了，至2009年后台湾决定地名和大陆拼音系统接轨，更没有这个问题了。"
+      },
+      {
+        "title": "台湾人说的 “靠北” 和 “靠腰” 是什么意思啊？ - 知乎",
+        "url": "https://www.zhihu.com/question/19969734",
+        "snippet": "请例句列一下吧！ 维基百科“台湾闽南语脏话”词条即可回答题主的问题。 哭枵（khàu-iau） 字面意义是“因肚子饿而哭嚎”，以人“因饥饿而吵闹”之比喻，来骂对方无理取闹。亦为纯粹之口头情绪语言，用来表示惊讶、糟糕、不满或遗憾。常俗写成“靠么”、“靠夭”、“靠腰”。 哭夭（khàu ..."
+      },
+      {
+        "title": "대만 소개",
+        "url": "https://www.taiwantour.or.kr/info/introduction.html",
+        "snippet": "방문시기 대만은 연중 여행하기가 좋은 최고의 관광지이다. 그러나 매해 2월에 있는 춘절 (중국식 설날)과 같은 특별 연휴기간 동안에는 거의 모든 상점들과 음식점들이 영업을 하지 않으며 대만 내 도로들이 귀향 길에 오른 차들로 심한 정체현상을 빚는다. 어떠한 경우에는 이기간 동안에 숙박비가 ..."
+      },
+      {
+        "title": "鱼腥草（折耳根）会导致马兜铃肾病，甚至肾衰吗？ - 知乎",
+        "url": "https://www.zhihu.com/question/47548920",
+        "snippet": "近日，权威科学杂志《Science》子刊《科学转化医学》（Science Translational Medicine）以封面文章的形式发表了《台湾和亚洲地区肝癌与马兜铃酸以及衍生物广泛相关》一文。文章的简介部分的标题是——《一种草药的黑暗面》。 该文揭示了马兜铃酸及其衍生物的化学物质不但损坏肾还损坏肝。"
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1st Formations Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1st Fresh Foods Ltd",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:54:51+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "The Ultimate Chart of 100 Lighthouses of the United States - SI Yachts",
+        "url": "https://www.siyachts.com/100-lighthouses-united-states",
+        "snippet": "The Ultimate Chart of 100 Lighthouses of the United States Written By: Rob Bowman Calling all lighthouse-lovers! If you're as mesmerized at the sight of one of the many magnificent lighthouses along the U.S. coasts as we are, then this is the guide for you!"
+      },
+      {
+        "title": "Top 10 Most Beautiful Lighthouses in the USA - Attractions of America",
+        "url": "https://www.attractionsofamerica.com/thingstodo/most-beautiful-lighthouses-usa.php",
+        "snippet": "If you’re a lighthouse lover, be sure to visit the most beautiful lighthouses in the USA at some point in your future travels! Here are ten of the loveliest lighthouses in the US for your bucket list."
+      },
+      {
+        "title": "10 Most Beautiful Lighthouses in the USA (2026)",
+        "url": "https://must-visit-destinations.com/best-lighthouses-usa/",
+        "snippet": "This list covers the most beautiful lighthouses in the USA, from the Atlantic to the Pacific and the Great Lakes, and for each we tell you if you can actually climb it, where to stand for the photo, and which nearby town makes the best base."
+      },
+      {
+        "title": "List of lighthouses in the United States - Wikipedia",
+        "url": "https://en.m.wikipedia.org/wiki/List_of_lighthouses_in_the_United_States",
+        "snippet": "This is a list of lighthouses in the United States. The United States has had approximately a thousand lights as well as light towers, range lights, and pier head lights."
+      },
+      {
+        "title": "THE 10 BEST United States Lighthouses (2026) - Tripadvisor",
+        "url": "https://www.tripadvisor.co.uk/Attractions-g191-Activities-c47-t22-United_States.html",
+        "snippet": "The lighthouse is beautifully preserved, and the exhibits do a great job telling the story of its history and importance on Lake Superior. The views are outstanding, with dramatic cliffs, beautiful shoreline scenery, and excellent photo opportunities in every direction."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1st Fresh Foods Ltd\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1st Mr Clutch Ltd",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:54:53+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Official BYU Athletics Homepage | Teams, News, Schedules ...",
+        "url": "https://byucougars.com/",
+        "snippet": "Official home of BYU Athletics. Get the latest news, scores, schedules, and tickets for all BYU sports."
+      },
+      {
+        "title": "BYU Cougars - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/BYU_Cougars",
+        "snippet": "The BYU Cougars men's soccer team is a college soccer club. The team plays its home games at The Stadium at South Field on the campus of Brigham Young University, where they have played since 2003."
+      },
+      {
+        "title": "BYU Football | Schedule, News, Roster, Stats, And More ...",
+        "url": "https://byucougars.com/sports/football",
+        "snippet": "Official home of BYU Athletics. Get the latest news, scores, schedules, and tickets for all BYU sports."
+      },
+      {
+        "title": "BYU Cougars - YouTube",
+        "url": "https://www.youtube.com/BYUCougars/featured",
+        "snippet": "A cinematic recap of the Cougs' win over Arizona State at LaVell Edwards Stadium SUBSCRIBE: https://www.youtube.com/@BYUCougars FOLLOW BYU FOOTBALL: Facebook -..."
+      },
+      {
+        "title": "BYU continued its upward trajectory in 2026, but there’s more ...",
+        "url": "https://sports.yahoo.com/college-football/articles/byu-continued-upward-trajectory-2026-233241914.html",
+        "snippet": "BYU continued to establish itself as one of the top teams in college football in 2026 regular season. Can the Cougars make some noise in postseason play?"
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1st Mr Clutch Ltd\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1st Option Representation Limited",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:54:55+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Forma for Preconstruction",
+        "url": "https://construction.autodesk.co.uk/products/bundles/forma-preconstruction/",
+        "snippet": "Forma for Preconstruction is Autodesk’s early planning solution, used by teams to evaluate feasibility, cost, and risk before build."
+      },
+      {
+        "title": "AUTODESK FORMA PRICING",
+        "url": "https://construction.autodesk.co.uk/pricing/",
+        "snippet": "Take advantage of purpose-built solutions that help you reduce costs and mitigate risks throughout the project lifecycle. We can support your business needs with flexible user, project, and account-based pricing."
+      },
+      {
+        "title": "Design Authoring - Autodesk Forma",
+        "url": "https://construction.autodesk.co.uk/workflows/design-authoring/",
+        "snippet": "Make model-based designs with Revit. Drive efficiency and accuracy across the project lifecycle, from conceptual design, visualisation, and analysis to fabrication and construction."
+      },
+      {
+        "title": "Subcontractor Qualification & Risk Assessment | Autodesk Forma",
+        "url": "https://construction.autodesk.co.uk/workflows/subcontractor-qualification-risk-assessment/",
+        "snippet": "Safeguard your business with automated risk assessment and easy contractor qualification."
+      },
+      {
+        "title": "Construction Document Management | Autodesk Forma",
+        "url": "https://construction.autodesk.co.uk/workflows/construction-document-management/",
+        "snippet": "A structured document control process ensures the right information is in the right hands, keeping project teams in sync and on track. Autodesk Forma makes document control simple. Its robust access and permission tools and customisable sharing options eliminate the risk of working with the wrong information."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1st Option Representation Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1ST SHIELD SECURITY SERVICE LIMITED",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:54:58+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Indian Clothes Shops in East Ham, Newham, East London",
+        "url": "https://indianbusinessdirectory.co.uk/indian-clothes-shops-east-ham-london/",
+        "snippet": "Indian/ Pakistani Clothes Shops in East Ham Region Of Newham in East London Specialising in Punjabi Suits, Salwar Kameez, Bridal Lehengas, Sherwanis, Saree, Ghagra Cholis, Kuti Tops, Anarkali Suits, and Bollywood Clothes."
+      },
+      {
+        "title": "Indian Grocery Stores East Ham, Newham, London",
+        "url": "https://indianbusinessdirectory.co.uk/indian-grocery-stores-east-ham-newham-london/",
+        "snippet": "Small and Large Indian Grocery Stores and Super Markets in East Ham, Newham Specialising in Indian Groceries, Spices, Cooking Utensils, Frozen Fruits & Vegetables."
+      },
+      {
+        "title": "THE 5 BEST Indian Restaurants in East Ham (Updated 2026)",
+        "url": "https://www.tripadvisor.co.uk/Restaurants-g13958819-c24-East_Ham_Greater_London_England.html",
+        "snippet": "Best Indian Restaurants in East Ham, Greater London: Find Tripadvisor traveller reviews of East Ham Indian restaurants and search by price, location, and more."
+      },
+      {
+        "title": "Indian Takeaways in East Ham - All In London",
+        "url": "https://www.allinlondon.co.uk/regions/east-ham/directory/indian-takeaways",
+        "snippet": "Find listings of Indian Takeaways in East Ham. Page contains names, addresses and telephone numbers - brought to you by All In London."
+      },
+      {
+        "title": "The Best 10 Indian Restaurants near East Ham, London, United Kingdom - Yelp",
+        "url": "https://www.yelp.com/search?cflt=indpak&find_loc=East+Ham%2C+London",
+        "snippet": "\"If you are craving for authentic Madras Biryani, this is the place to go."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1ST SHIELD SECURITY SERVICE LIMITED\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1st Step Childcare Ltd",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:55:00+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "YouTube",
+        "url": "https://www.youtube.com/",
+        "snippet": "Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube."
+      },
+      {
+        "title": "YouTube - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/YouTube",
+        "snippet": "On November 13, 2006, YouTube was purchased by Google for 1.65 billion USD (equivalent to $ 2.44 billion in 2025). Google expanded YouTube's business model from generating revenue through advertisements alone to paid offerings such as movies and exclusive programming explicitly produced for YouTube."
+      },
+      {
+        "title": "uk - YouTube",
+        "url": "https://www.youtube.com/uk/en/Homepage",
+        "snippet": "Share your videos with friends, family, and the world"
+      },
+      {
+        "title": "‎YouTube App - App Store",
+        "url": "https://apps.apple.com/gb/app/youtube/id544007664",
+        "snippet": "Get the official YouTube app on iPhones and iPads. See what the world is watching -- from the hottest music videos to what’s popular in gaming, fashion, beauty, news, learning and more. Subscribe to channels you love, create content of your own, share with friends, and watch on any device."
+      },
+      {
+        "title": "YouTube - Google Accounts",
+        "url": "https://accounts.google.com/InteractiveLogin?service=youtube",
+        "snippet": "Share your videos with friends, family, and the world."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1st Step Childcare Ltd\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1ST VISA INTERNATIONAL LIMITED",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:55:02+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Wish | Shop and Save",
+        "url": "https://www.wish.com/",
+        "snippet": "Discover affordable items for your home and life needs. Enjoy our money back guarantee, frequent discounts, flat rate shipping (select markets), and more."
+      },
+      {
+        "title": "WISH 8 - WISH",
+        "url": "https://wish.org.qa/",
+        "snippet": "The World Innovation Summit for Health (WISH) connects global leaders to address policy, innovation, and philanthropy that collectively tackle the world’s most pressing health challenges. Over two days, policymakers, innovators, and practitioners will gather in Doha to foster ideas, strengthen health systems, and improve outcomes worldwide."
+      },
+      {
+        "title": "GoWish | Your Digital Wishlist – Find It. Love It. Share It.",
+        "url": "https://gowish.com/",
+        "snippet": "Make a wishlist for birthdays, Christmas and every occasion. Save wishes from your favorite stores and share your wish list with friends and family."
+      },
+      {
+        "title": "Wish (film) - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Wish_(film)",
+        "snippet": "Wish is a 2023 American animated musical fantasy film produced by Walt Disney Animation Studios. It was directed by Chris Buck and Fawn Veerasunthorn and written by Jennifer Lee and Allison Moore, and stars the voices of Ariana DeBose, Chris Pine, Alan Tudyk, Angelique Cabral, Victor Garber, and Natasha Rothwell. The story follows a 17-year-old girl named Asha (DeBose) living in the kingdom of ..."
+      },
+      {
+        "title": "Cheap Fashion, Top Quality. On Sale Now. | Wish",
+        "url": "https://www.wish.com/~/fashion",
+        "snippet": "Buy Fashion at Deep Discounts. Direct from Manufacturer Pricing. Satisfaction Guaranteed. We have Bags and Purses, Cute and Funny Outfits, Fashion Accessories, Fashion Brands, Kids' Clothing and more."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1ST VISA INTERNATIONAL LIMITED\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1stavenue.co.uk Ltd",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:55:04+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Texas Rangers Schedule | Texas Rangers - MLB.com",
+        "url": "https://www.mlb.com/rangers/schedule",
+        "snippet": "The Official Site of Major League Baseball"
+      },
+      {
+        "title": "The Official Online Auction Site of the Texas Rangers | Texas Rangers ...",
+        "url": "https://rangers.auctions.mlb.com/",
+        "snippet": "Bid on or buy AUTHENTICATED, autographed Texas Rangers memorabilia from the official, online auction site of the Texas Rangers"
+      },
+      {
+        "title": "History of Rangers Ballparks | Texas Rangers - MLB.com",
+        "url": "https://www.mlb.com/rangers/history/ballparks",
+        "snippet": "Information on all of the past ballparks in which the Texas Rangers have played."
+      },
+      {
+        "title": "Texas Rangers Statcast, Visuals & Advanced Metrics | MLB.com",
+        "url": "https://baseballsavant.mlb.com/team/140",
+        "snippet": "Explore advanced metrics, visuals, and Statcast data for the Texas Rangers on MLB.com."
+      },
+      {
+        "title": "Texas Rangers Team Store | Texas Rangers - MLB.com",
+        "url": "https://www.mlb.com/rangers/ballpark/shop/globe-life-field",
+        "snippet": "The Grand Slam Team Store offers the largest selection of Official Texas Rangers merchandise! Jerseys, t-shirts, caps, sweatshirts and novelty items are available and make the perfect gift for any Rangers fan, or yourself."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1stavenue.co.uk Ltd\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1STOP GLAZING LIMITED Trading as Imperial Glazing Solutions",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:55:06+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1STOP GLAZING LIMITED Trading as Imperial Glazing Solutions\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1stopbabystore ltd",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:55:08+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Go Mountain Climbing in Banff, Alberta | Banff National Park",
+        "url": "https://banffnationalpark.com/banff-activities/mountain-climbing-in-banff-national-park-canadian-rockies/",
+        "snippet": "Popular Mountain Climbing Sites in Banff National Park Moderate-Level Climbing in Banff Cascade Mountain and Mt. Rundle: near Banff townsite and Mt. Fairview in the Lake Louise area, popular for scrambling. Mts. Edith and Cory: each located close to the road near Banff for roped rock climbs and attractive peaks, popular for scrambling."
+      },
+      {
+        "title": "Cheapest Way to Get to Banff by Train | Budget Rail Guide",
+        "url": "https://banffnationalpark.com/cheapest-way-to-get-to-banff-by-train/",
+        "snippet": "Traveling to Banff National Park by train does not have to be expensive. While luxury options like the Rocky Mountaineer can cost thousands of dollars, there are much more affordable ways to reach Banff using Canada’s regular passenger rail system combined with short ground transfers. This guide explains the cheapest way to get to Banff by train, including routes, costs, and practical tips ..."
+      },
+      {
+        "title": "How to Work in Banff, Alberta | Banff National Park",
+        "url": "https://banffnationalpark.com/banff-jobs/banff-jobs-work-for-the-park/",
+        "snippet": "Here's a quick rundown of the info you need to get started with working for Parks Canada in Banff National Park."
+      },
+      {
+        "title": "Rare Bear Attack in Banff National Park: Essential Bear Safety Tips",
+        "url": "https://banffnationalpark.com/rare-bear-attack-in-banff-national-park-essential-bear-safety-tips/",
+        "snippet": "Learn bear safety tips following a rare bear attack in Banff National Park. Stay informed and protected while exploring the Canadian Rockies."
+      },
+      {
+        "title": "Train vs Car vs Plane to Banff | Travel Comparison Guide",
+        "url": "https://banffnationalpark.com/train-vs-car-vs-plane-to-banff-which-is-best/",
+        "snippet": "Not sure how to get to Banff? Compare train, car, and plane options including costs, travel time, scenic views, and tips to choose the best journey."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1stopbabystore ltd\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "1WorldSync Limited",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:55:11+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Roblox",
+        "url": "https://www.roblox.com/",
+        "snippet": "Roblox is the world's largest social platform for play. We help power the imaginations of people around the world."
+      },
+      {
+        "title": "Pixelfix: Remove the black edges on scaled images - Roblox",
+        "url": "https://devforum.roblox.com/t/pixelfix-remove-the-black-edges-on-scaled-images/201802",
+        "snippet": "Pixelfix Pixelfix changes the color of transparent pixels to match the color of the nearest non-transparent pixel. Transparent pixels stay transparent, but when resized and blended with non-transparent pixels they won’t cause dark borders. How it works Here are screenshots of images in Roblox that have been scaled down, showing with/without Pixelfix and with/without transparency: Since the ..."
+      },
+      {
+        "title": "All about Object Oriented Programming - Roblox",
+        "url": "https://devforum.roblox.com/t/all-about-object-oriented-programming/8585",
+        "snippet": "ALL ABOUT OOP! Prerequisites An understanding of meta-tables (although the required code will be explained) How tables work and a competent grasp of the Lua syntax Parts What is OOP? How does it help me? How do I make this work in Lua? Integrating with module scripts What about inheritance? What is OOP? OOP stands for Object Orientated Programming and is a way of laying out code in a more ..."
+      },
+      {
+        "title": "How to use loadstrings? - Scripting Support - Roblox",
+        "url": "https://devforum.roblox.com/t/how-to-use-loadstrings/605158",
+        "snippet": "Hello! I’m basically new to loadstrings. I’m trying to make a command on my admin that goes like the following; :execute print (\"Hello\"). I need to use a Remote because everything I do is in a LocalScript. How would I d…"
+      },
+      {
+        "title": "Ban API: New Device Blocking Capability - Roblox",
+        "url": "https://devforum.roblox.com/t/ban-api-new-device-blocking-capability/4668265",
+        "snippet": "Hi Creators, Following our beta, we’re launching Device Blocking via the Ban API, which allows you to restrict disruptive users at the device level. This feature is available to everyone today. Based on your feedback, we know account bans alone aren’t always enough to stop persistent bad actors from returning on burner accounts. By using device-based identifiers, you can implement a ..."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"1WorldSync Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "2 Chai Ltd",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:55:13+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "corey simms (@coreysimms20) • Instagram photos and videos",
+        "url": "https://www.instagram.com/coreysimms20/",
+        "snippet": "25K Followers, 12 Following, 46 Posts - corey simms (@coreysimms20) on Instagram: \"Married to Miranda Bridget Patterson, Father of Aliannah and Aleeah. My Daughters are my world!\""
+      },
+      {
+        "title": "Are ‘Teen Mom’s Corey & Miranda Simms Still Together?",
+        "url": "https://www.tvinsider.com/swooon/1257938/teen-mom-corey-miranda-simms-still-together-relationship-updates/",
+        "snippet": "Are Corey and Miranda Simms still together? Yes, Corey and Miranda are going strong."
+      },
+      {
+        "title": "Corey Simms - USC Trojans Wide Receiver - ESPN",
+        "url": "https://www.espn.com/college-football/player/_/id/5148664/corey-simms",
+        "snippet": "View the profile of USC Trojans Wide Receiver Corey Simms on ESPN. Get the latest news, live stats and game highlights."
+      },
+      {
+        "title": "Corey Simms | 16 and Pregnant & Teen Mom Wiki | Fandom",
+        "url": "https://teenmom.fandom.com/wiki/Corey_Simms",
+        "snippet": "Corey has not been in the limelight much since the twins started getting older, but he has appeared in all seasons related to Teen Mom 2 and is a current cast member on Teen Mom: The Next Chapter series."
+      },
+      {
+        "title": "Teen Mom's Corey Simms poses in rare photo with reclusive ...",
+        "url": "https://www.the-sun.com/entertainment/9809383/teen-mom-corey-simms-rare-photo-wife-miranda-kids/",
+        "snippet": "Corey, 34, chooses to keep his family out of the public eye, sharing very few photos of his wife and their daughter. The MTV star recently reappeared on Instagram after Corey’s dad, Jeff, posted a picture from their Thanksgiving celebration."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"2 Chai Ltd\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "2 Love Coffee Shop LTD",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:55:15+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Marsden Building Society | Savings, Mortgages, Home Insurance",
+        "url": "https://www.themarsden.co.uk/",
+        "snippet": "With over 160 years' experience, Marsden Building Society supports its members with a range of services, including savings, mortgages and home insurance."
+      },
+      {
+        "title": "Home page | The Royal Marsden",
+        "url": "https://www.royalmarsden.nhs.uk/",
+        "snippet": "Since 1851, The Royal Marsden has led the way in cancer research, education and treatment, building a legacy of innovation that continues to shape the future of cancer care."
+      },
+      {
+        "title": "Cash ISAs - Marsden Building Society",
+        "url": "https://www.themarsden.co.uk/savings/cash-isas",
+        "snippet": "View the Cash ISAs currently available with the Marsden Building Society. Our savings accounts can be opened at any of our branches across Lancashire."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"2 Love Coffee Shop LTD\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "2 Picardy Road Ltd",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:55:17+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Facebook - Log In or Sign Up",
+        "url": "https://www.facebook.com",
+        "snippet": "Create an account or log into Facebook. Connect with friends, family and other people you know. Share photos and videos, send messages and get updates."
+      },
+      {
+        "title": "Je ne trouve plus mes contacts facebook [Résolu] - Forum Facebook",
+        "url": "https://forums.commentcamarche.net/forum/affich-37081086-je-ne-trouve-plus-mes-contacts-facebook",
+        "snippet": "Meilleure réponse: Bonjour, Moi non plus sur mon profil elle n'y ai plus et il ne reste que la bulle pour écrire un message mais si vous allez sur l'accueil général de Facebook vous retrouverez votre liste..."
+      },
+      {
+        "title": "Prélèvement frauduleux FACEBK [Résolu] - Forum Consommation & Internet",
+        "url": "https://forums.commentcamarche.net/forum/affich-35780946-prelevement-frauduleux-facebk",
+        "snippet": "Meilleure réponse: Bonjour, Pour moi c'est pareil, j'ai eu pour 400€ de prélèvements frauduleux du 30.04.2019 au 07.05.2019 de Facebk. J'ai contacté immédiatement Facebook. J'ai donné les 6 premiers et 4 derniers chiffres de ma carte bancaire et..."
+      },
+      {
+        "title": "Recuperar contraseña de Facebook: con y sin correo o número - CCM",
+        "url": "https://es.ccm.net/aplicaciones-e-internet/redes-sociales-y-mensajeria/915-que-hacer-si-olvidaste-tu-contrasena-de-facebook/",
+        "snippet": "¿Has olvidado tu contraseña de Facebook y no puedes entrar? En este artículo te explicamos cómo recuperar tu cuenta si olvidaste tu contraseña, incluso sin usar tu correo o tu teléfono y sin ..."
+      },
+      {
+        "title": "Link para eliminar tu Facebook definitivamente [Resuelto] - CCM",
+        "url": "https://es.ccm.net/forum/affich-141643-link-para-eliminar-tu-facebook-definitivamente",
+        "snippet": "Para darte de baja o eliminar tu cuenta de Facebook: *Inicia sesión en Facebook *Haz clic en el botón a la derecha de Inicio (arriba a la derecha) y selecciona Configuración de la cuenta *Haz ..."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"2 Picardy Road Ltd\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "2.0 Consulting Limited",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:55:19+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "UK temperature map - Met Office",
+        "url": "https://weather.metoffice.gov.uk/maps-and-charts/temperature-map",
+        "snippet": "Our temperature map shows you the latest temperature forecasts for the UK. Includes forecasts up to 5 days and observations from the last 48 hours."
+      },
+      {
+        "title": "Temperature map for London - meteoblue",
+        "url": "https://www.meteoblue.com/en/products/cityclimate/urbanmaps/london",
+        "snippet": "Identify urban heat islands with hyperlocal (10m) temperature maps for cities worldwide Heat Wave Management Urban Planning Local Climate Zones"
+      },
+      {
+        "title": "London Heat Map",
+        "url": "https://apps.london.gov.uk/heatmap/",
+        "snippet": "The London Heat Map shows the locations of existing and proposed heat networks along with related assets such as potential sources of waste heat."
+      },
+      {
+        "title": "Yr - London - Temperature map",
+        "url": "https://www.yr.no/en/map/temperature/2-2643743/United%20Kingdom/England/Greater%20London/London",
+        "snippet": "See temperature in map."
+      },
+      {
+        "title": "Weather Map London – Real-Time Conditions | MeteoNavigator",
+        "url": "https://meteonavigator.com/gb/weather/london/map",
+        "snippet": "Interactive weather map for London: precipitation, temperature, clouds, and wind overlays. Real-time meteorological data visualization."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"2.0 Consulting Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "20-20 Events Management Limited",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:55:22+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "AOL.com - News, Sports, Weather, Entertainment, Local & Lifestyle",
+        "url": "https://www.aol.com/",
+        "snippet": "AOL latest headlines, entertainment, sports, articles for business, health and world news."
+      },
+      {
+        "title": "AOL.co.uk | Breaking News, Sport, Features and Video - AOL.co.uk",
+        "url": "https://www.aol.co.uk/",
+        "snippet": "Discover the latest breaking news in the U.K. and around the world — politics, weather, entertainment, lifestyle, finance, sports and much more."
+      },
+      {
+        "title": "AOL - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/AOL",
+        "snippet": "AOL Media LLC (formerly a predecessor company known as AOL Inc. and originally known as America Online) [1] is an American web portal and former online service provider based in New York City. It is owned by Bending Spoons. AOL traces its history to PlayNET, an online service."
+      },
+      {
+        "title": "AOL Mail",
+        "url": "https://mail.aol.com/",
+        "snippet": "Get AOL Mail for FREE! Manage your email like never before with travel, photo & document views. Personalize your inbox with themes & tabs. You've Got Mail!"
+      },
+      {
+        "title": "AOL Mail - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/AOL_Mail",
+        "snippet": "AOL Mail offers a variety of features designed to enhance the user experience. Users can send email attachments up to 25 MB in size, [1] and while the maximum mailbox size is technically unlimited, [2] new accounts typically come with a 1 TB storage cap. The service supports standard email protocols including POP3, SMTP, IMAP, [3] allowing for integration with a wide range of email clients ..."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"20-20 Events Management Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "201 ASIAN KITCHEN",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:55:24+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Official Los Angeles Angels Website | MLB.com",
+        "url": "https://www.mlb.com/angels",
+        "snippet": "The official website of the Los Angeles Angels with the most up-to-date information on news, tickets, schedule, stadium, roster, rumors, scores, and stats."
+      },
+      {
+        "title": "Angels Team Store | Los Angeles Angels - MLB.com",
+        "url": "https://www.mlb.com/angels/ballpark/team-stores",
+        "snippet": "Official Angels team store hours of operation, locations and information"
+      },
+      {
+        "title": "The Official Online Auction Site of the Los Angeles Angels | Los ...",
+        "url": "https://angels.auctions.mlb.com/",
+        "snippet": "Bid on or buy AUTHENTICATED, autographed Los Angeles Angels memorabilia from the official, online auction site of the Los Angeles Angels"
+      },
+      {
+        "title": "Los Angeles Dodgers",
+        "url": "https://baseballsavant.mlb.com/team/119",
+        "snippet": "Discover advanced metrics, Statcast data, and visuals for the Los Angeles Dodgers on MLB.com."
+      },
+      {
+        "title": "Los Angeles Angels Statcast, Visuals & Advanced Metrics | MLB.com",
+        "url": "https://baseballsavant.mlb.com/team/los-angeles-angels-108",
+        "snippet": "Los Angeles Angels Statcast, Visuals & Advanced Metrics | MLB.com"
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"201 ASIAN KITCHEN\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "2023 Cool Foods Ltd T/A Oishii Sushi",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:55:26+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Zimbabwe | International applicants | The University of Edinburgh",
+        "url": "https://www.ed.ac.uk/studying/international/agents/list/zimbabwe",
+        "snippet": "We work with the following agents in Zimbabwe:"
+      },
+      {
+        "title": "George Karekwaivanane - University of Edinburgh Research Explorer",
+        "url": "https://www.research.ed.ac.uk/en/persons/george-karekwaivanane/",
+        "snippet": "Fingerprint Dive into the research topics where George Karekwaivanane is active. These topic labels come from the works of this person. Together they form a unique fingerprint."
+      },
+      {
+        "title": "Zimbabwe | The University of Edinburgh",
+        "url": "https://study.ed.ac.uk/programmes/regions/zimbabwe",
+        "snippet": "View programmes with graduate entry on the degree finder for more details on their entry requirements: If you have a question about postgraduate entry requirements, contact us. Contact us."
+      },
+      {
+        "title": "Zimbabwe - The University of Edinburgh",
+        "url": "https://www.ed.ac.uk/studying/international/country/africa/zimbabwe",
+        "snippet": "Students from Zimbabwe are admitted to the University of Edinburgh with a range of qualifications: GCE A Levels, the IB, Standardised Tests (SAT, ACT or AP) and other recognised regional systems. Applicants with the Zimbabwean GCE Advanced Level will often be considered for direct entry."
+      },
+      {
+        "title": "George Karekwaivanane - Senior Lecturer in African Studies, University ...",
+        "url": "https://uk.linkedin.com/in/george-karekwaivanane-589023172",
+        "snippet": "Senior Lecturer in African Studies, University of Edinburgh · Experienced Lecturer with a demonstrated history of working in the research industry. Skilled in African History, Public..."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"2023 Cool Foods Ltd T/A Oishii Sushi\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "21 Six Platform Limited",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:55:28+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Vaginal discharge - Causes and definition - Mayo Clinic",
+        "url": "https://www.mayoclinic.org/symptoms/vaginal-discharge/basics/causes/sym-20050825",
+        "snippet": "Vaginal discharge, also called leukorrhea, is made up of both fluid and cells. Your vagina sheds discharge throughout the day. Typical discharge helps keep the vagina healthy and clean. By keeping the tissues wet, it protects against infection and irritation. Vaginal discharge might seem different ..."
+      },
+      {
+        "title": "Diskectomy - About - Mayo Clinic",
+        "url": "https://www.mayoclinic.org/tests-procedures/diskectomy/about/pac-20393837",
+        "snippet": "Diskectomy is the surgical removal of the damaged portion of a herniated disk in the spine. A herniated disk occurs when some of the softer material inside a disk pushes out through a crack in the tougher outside of the disk. This can irritate or press on nearby nerves and cause pain, numbness or weakness."
+      },
+      {
+        "title": "Retinal diseases - Doctors and departments - Mayo Clinic",
+        "url": "https://www.mayoclinic.org/diseases-conditions/retinal-diseases/doctors-departments/ddc-20355829",
+        "snippet": "Mayo Clinic has a long history of research on retinal diseases and cancers of the eye. The large number of people who seek care at Mayo Clinic helps contribute to research that evaluates new treatments. Mayo Clinic eye experts combine patient care with research to expand the understanding of retinal conditions."
+      },
+      {
+        "title": "Colostomy: Surgery, Bags and Stoma Care - About - Mayo Clinic",
+        "url": "https://www.mayoclinic.org/tests-procedures/colostomy/about/pac-20583139",
+        "snippet": "A colostomy is an opening in the colon that lets stools pass from the body without going through the anus. During colostomy surgery, an opening is made in the belly called a stoma. Part of the colon is brought through that opening and attaches to a pouch outside the body. Stools pass through the ..."
+      },
+      {
+        "title": "Obsessive-compulsive disorder (OCD) - Symptoms and causes",
+        "url": "https://www.mayoclinic.org/diseases-conditions/obsessive-compulsive-disorder/symptoms-causes/syc-20354432",
+        "snippet": "Obsessive-compulsive disorder usually includes both obsessions and compulsions. But it's also possible to have only obsession symptoms or only compulsion symptoms. You may or may not know that your obsessions and compulsions are beyond reason. But they take up a great deal of time, reduce your quality of life, and get in the way of your daily routines and responsibilities."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"21 Six Platform Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "214 Limited T/A Chai Naasto",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:55:30+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Facebook",
+        "url": "https://www.facebook.com/",
+        "snippet": "Connect and share with friends, family, and the world on Facebook."
+      },
+      {
+        "title": "Facebook",
+        "url": "https://www.facebook.com/index.php/?lang=en-gb",
+        "snippet": "Log into Facebook to connect and share with friends, family, and people you know."
+      },
+      {
+        "title": "Facebook",
+        "url": "https://l.facebook.com/facebook/",
+        "snippet": "On Forum, Facebook’s app for groups, it’s easier to find local recommendations, discover things to do and see what’s happening nearby - all through real conversations in groups like this one."
+      },
+      {
+        "title": "Facebook",
+        "url": "https://l.facebook.com/r.php/?display=page",
+        "snippet": "Get started on Facebook with a Meta Account A Meta Account lets you access multiple Meta technologies, like Facebook, easily and securely."
+      },
+      {
+        "title": "Log Into Facebook",
+        "url": "https://secure.facebook.com/login/",
+        "snippet": "Log into Facebook to start sharing and connecting with your friends, family, and people you know."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"214 Limited T/A Chai Naasto\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "21Hundred",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:55:33+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Women's Basketball - Kansas State University Athletics",
+        "url": "https://www.kstatesports.com/sports/womens-basketball",
+        "snippet": "The official Women's Basketball page for the Kansas State University Wildcats"
+      },
+      {
+        "title": "Football Tickets - Kansas State University Athletics",
+        "url": "https://www.kstatesports.com/sports/2015/6/11/footballtickets",
+        "snippet": "Contact Us K-State Athletics Ticket Office Phone: 1-800-221-CATS Email: tickets@kstatesports.com Address 1800 College Ave Ste. 146 Manhattan, KS 66502 Hours Monday-Friday 8:30 am - 5:00 pm"
+      },
+      {
+        "title": "Shop K-State Wildcats Home Decor | Official Kansas State Wildcats ...",
+        "url": "https://shop.kstatesports.com/home-decor-office",
+        "snippet": "Transform your space with home decor from the official Kansas State Wildcats Online Team Store. Explore a variety of stylish items, including wall art, throw pillows, and more, to showcase your team spirit."
+      },
+      {
+        "title": "Shop K-State Wildcats Womens Gear | Wildcats Womens Gear | Official ...",
+        "url": "https://shop.kstatesports.com/womens",
+        "snippet": "Explore the Kansas State Wildcats Online Team Store for a great selection of womens gear! Shop jerseys, t-shirts, hoodies, and more to showcase your pride. Perfect for game day or everyday wear!"
+      },
+      {
+        "title": "Project Detail - Kansas State Wildcats",
+        "url": "https://static.kstatesports.com/custompages/masterplan/vanierfootballcomplex/",
+        "snippet": "The Kansas State Official Athletic Site, partner of Sidearm Sports. The most comprehensive coverage of Kansas State Athletics on the web."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"21Hundred\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "21ST AMENDMENT LTD",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:55:35+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Make Chrome your default browser",
+        "url": "https://support.google.com/chrome/answer/95417?hl=en&co=GENIE.Platform%3DDesktop",
+        "snippet": "Set Chrome as your default web browser Important: If you don't have Google Chrome on your computer yet, first download and install Chrome."
+      },
+      {
+        "title": "Stop the default browser prompt on MacOS - Google Help",
+        "url": "https://support.google.com/chrome/thread/12734815/stop-the-default-browser-prompt-on-macos?hl=en",
+        "snippet": "Stop the default browser prompt on MacOS - Google Chrome Community Community Google Chrome false"
+      },
+      {
+        "title": "vscode 如何用open in browse？ - 知乎",
+        "url": "https://www.zhihu.com/question/2035986983",
+        "snippet": "Open in Browser 是个第三方扩展，所以，你应该首先检查自己的设置。 去 Setting - Extensions 里找对应的配置项，然后看看有没有指定 default browser。 如果在 vscode 里指定了，仍然不行，你需要找到该扩展的安装目录，然后看看该扩展的 config 文件："
+      },
+      {
+        "title": "空调睡眠模式1234是什么意思? - 知乎",
+        "url": "https://www.zhihu.com/question/325447202",
+        "snippet": "空调是大家的在冬夏都离不开的一个家用电器。它的存在对我们来说非常的重要，空调极大的方便了我们的生活。它在冬天为我们提供温暖，在夏天为我们提供凉爽。给了我们舒适的休息和工作空间。在解答完格力空调睡眠1234是什么意思之后，再来看看有关空调的其他知识吧。"
+      },
+      {
+        "title": "How do I select a default profile? - Google Chrome Community",
+        "url": "https://support.google.com/chrome/thread/122942395/how-do-i-select-a-default-profile?hl=en",
+        "snippet": "Learn how to set a default profile in Google Chrome and make it your primary profile for seamless browsing."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"21ST AMENDMENT LTD\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "22one Technologies Limited",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:55:39+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Green Day – ¡Viva la Gloria! Lyrics | Genius Lyrics",
+        "url": "https://genius.com/Green-day-viva-la-gloria-lyrics",
+        "snippet": "Being the fourth song on the album, “¡Viva La Gloria!” is where the album’s story between the two protagonists Christian and Gloria truly kicks in. Although “21st Century Breakdown” was..."
+      },
+      {
+        "title": "Green Day – ¿Viva la Gloria? (Little Girl) Lyrics - Genius",
+        "url": "https://genius.com/Green-day-viva-la-gloria-little-girl-lyrics",
+        "snippet": "¿Viva la Gloria? (Little Girl) Lyrics “¿Viva la Gloria? (Little Girl)” serves as a reprise to 21st Century Breakdown’s fourth track, “¡Viva la Gloria!”."
+      },
+      {
+        "title": "Green Day - ¡Viva la Gloria! [Music Video] - YouTube",
+        "url": "https://www.youtube.com/watch?v=XOy117gURtA",
+        "snippet": "by Green Day from '21st Century Breakdown,' available now. Edited by The Renegade Station. [TRS does not claim ownership of anything presented in this video. This project is entirely..."
+      },
+      {
+        "title": "¡Viva La Gloria! - YouTube",
+        "url": "https://www.youtube.com/watch?v=0OjISWlmM9k",
+        "snippet": "Provided to YouTube by Reprise ¡Viva La Gloria!"
+      },
+      {
+        "title": "Green Day - ¿Viva La Gloria? (Little Girl) Lyrics | AZLyrics.com",
+        "url": "https://www.azlyrics.com/lyrics/greenday/vivalaglorialittlegirl.html",
+        "snippet": "Green Day Lyrics \"¿Viva La Gloria? (Little Girl)\" Little girl, little girl, why are you cryin'? Inside your restless soul, your heart is dyin' Little one, little one, your soul is purgin' Of love and razor blades, your blood is surgin' Run away from the river to the street And find yourself with your face in the gutter You're a stray for the ..."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"22one Technologies Limited\" official company website careers jobs",
+    "search_provider": "Bing RSS (public, no API key)"
+  },
+  {
+    "sponsor_name": "23 Architecture and Interiors Ltd",
+    "status": "not_found",
+    "last_checked": "2026-12-02T21:55:41+00:00",
+    "candidate": null,
+    "alternatives": [],
+    "search_results": [
+      {
+        "title": "Transfer of a residence permit to a new passport - Service Berlin",
+        "url": "https://service.berlin.de/dienstleistung/121874/en/",
+        "snippet": "Transfer in the Berlin Immigration Office If one of the above mentioned requirements for making the transfer at the Citizens Registration Office (Bürgeramt) is not met (e.g. old passport is no longer present, the residence permit was not issued in Berlin) the Berlin Immigration Office is responsible for the transfer."
+      },
+      {
+        "title": "Berlin - Offizielles Stadtportal der Hauptstadt Deutschlands",
+        "url": "https://www.berlin.de/",
+        "snippet": "Die offizielle Website der Stadt Berlin. Interessante Informationen für alle Berlinerinnen, Berliner und Touristen."
+      },
+      {
+        "title": "Kontakte und Zuständigkeiten der Referendarabteilung - Berlin.de",
+        "url": "https://www.berlin.de/gerichte/kammergericht/karriere/rechtsreferendariat/kontakt/",
+        "snippet": "Fragen rund um die Stationsausbildung bei der Staatsanwaltschaft Berlin (Pflichtstation Strafsachen und/oder Wahlstation) richten Sie bitte an: sta-sitzungsdienst-referendariat@sta.berlin.de ..."
+      },
+      {
+        "title": "Gigabit-Portal Berlin",
+        "url": "https://gigabit.berlin.de/",
+        "snippet": "\"Gigabit-Hauptstadt Berlin\" in Zahlen Gigabit-Monitor Der Gigabit-Monitor ist das Monitoring-Tool des Landes Berlin, mit dem die aktuelle Glasfaserversorgung sowie die Verfügbarkeit weiterer gigabitfähiger Technologien in der Hauptstadt transparent dargestellt werden. Aktuell verfügt Berlin über eine Glasfaserversorgung von 59,5 %."
+      },
+      {
+        "title": "EurekaPlus 2.0 v4.47.4369.2.8c22f61f @ ibklzap314 - 29.11.2026 ... - Berlin",
+        "url": "https://eurekaplus.berlin.de/EurekaPlus20/login.xhtml",
+        "snippet": "Diese Seite ist derzeit aufgrund von Wartungsarbeiten nicht verfügbar."
+      }
+    ],
+    "verification_status": "needs_human_review",
+    "search_query": "\"23 Architecture and Interiors Ltd\" official company website careers jobs",
     "search_provider": "Bing RSS (public, no API key)"
   },
   {
