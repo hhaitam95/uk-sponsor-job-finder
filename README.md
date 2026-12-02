@@ -87,7 +87,9 @@ sponsor-jobs scan-jobs \
 
 The scanner currently supports public feeds for Greenhouse, Lever (global and EU), Ashby, and SmartRecruiters. It also supports a careers-page URL with publicly embedded Schema.org `JobPosting` JSON-LD. Workday, iCIMS, custom portals, and other systems may need additional adapters or manual review.
 
-Starter mappings currently cover WRITER, OpenAI and Sony Interactive Entertainment. Each mapping includes a warning to verify the legal employing entity on the specific vacancy. The matching profile also screens out roles whose descriptions clearly require electronics repair / circuit-board work, which is not the same as your enterprise-software support background.
+Starter mappings currently cover WRITER, OpenAI and Sony Interactive Entertainment. Each mapping includes a warning to verify the legal employing entity on the specific vacancy. The matching profile screens out roles whose descriptions clearly require electronics repair / circuit-board work, which is not the same as your enterprise-software support background.
+
+A one-time, manually verified London vacancy shortlist from the initial research is stored in `data/manual_job_leads_2026-12-02.csv`. It includes roles discovered outside the three currently mapped feeds as well; those manual entries are not yet refreshed automatically.
 
 ### Location handling
 
