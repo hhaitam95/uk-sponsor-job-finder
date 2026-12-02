@@ -7,7 +7,12 @@
       "board": "WRITER",
       "careers_url": "https://jobs.ashbyhq.com/WRITER",
       "official_domain": "writer.com",
-      "relationship_note": "Board URL was supplied during setup. Confirm that each vacancy is employed by the UK sponsor entity before treating it as a sponsorship lead."
+      "relationship_note": "Board URL was supplied during setup. Confirm that each vacancy is employed by the UK sponsor entity before treating it as a sponsorship lead.",
+      "register_location": "London",
+      "register_type_rating": "Worker (A rating)",
+      "register_route": "Skilled Worker",
+      "register_date": "2026-12-02",
+      "sponsorship_caveat": "Listed as an A-rated Skilled Worker sponsor in the register snapshot; this does not confirm sponsorship for this vacancy."
     },
     {
       "sponsor_name": "OpenAI UK Ltd",
@@ -16,7 +21,12 @@
       "board": "openai",
       "careers_url": "https://openai.com/careers/search/?q=London",
       "official_domain": "openai.com",
-      "relationship_note": "The official OpenAI careers page links to the public Ashby board. The register contains OpenAI UK Ltd in London; confirm the employing legal entity on the vacancy and offer documents."
+      "relationship_note": "The official OpenAI careers page links to the public Ashby board. The register contains OpenAI UK Ltd in London; confirm the employing legal entity on the vacancy and offer documents.",
+      "register_location": "London",
+      "register_type_rating": "Worker (A rating)",
+      "register_route": "Skilled Worker",
+      "register_date": "2026-12-02",
+      "sponsorship_caveat": "Listed as an A-rated Skilled Worker sponsor in the register snapshot; this does not confirm sponsorship for this vacancy."
     },
     {
       "sponsor_name": "Sony Interactive Entertainment Europe Limited",
@@ -25,7 +35,12 @@
       "board": "sonyinteractiveentertainmentglobal",
       "careers_url": "https://careers.playstation.com/locations/london",
       "official_domain": "playstation.com",
-      "relationship_note": "The official PlayStation vacancy application links to this Greenhouse board. Exclude hardware-repair-heavy roles unless the candidate profile changes; verify employing entity on each vacancy."
+      "relationship_note": "The official PlayStation vacancy application links to this Greenhouse board. Exclude hardware-repair-heavy roles unless the candidate profile changes; verify employing entity on each vacancy.",
+      "register_location": "London",
+      "register_type_rating": "Worker (A rating)",
+      "register_route": "Skilled Worker",
+      "register_date": "2026-12-02",
+      "sponsorship_caveat": "Listed as an A-rated Skilled Worker sponsor in the register snapshot; this does not confirm sponsorship for this vacancy."
     }
   ],
   "schema_version": 1,
