@@ -89,7 +89,11 @@ def free_search(query: str) -> list[dict[str, str]]:
     )
     with urlopen(request, timeout=30) as response:
         payload = response.read()
+    return parse_rss_results(payload)
 
+
+def parse_rss_results(payload: bytes) -> list[dict[str, str]]:
+    """Parse RSS result items from a search-engine response."""
     root = ET.fromstring(payload)
     results = []
     for item in root.findall(".//item"):
@@ -98,11 +102,7 @@ def free_search(query: str) -> list[dict[str, str]]:
             "url": item.findtext("link", default="").strip(),
             "snippet": item.findtext("description", default="").strip(),
         })
-    return parse_rss_results(payload)
-
-
-def parse_rss_results(payload: bytes) -> list[dict[str, str]]:
-    """Parse RSS result items from a search-engine response."""
+    return [item for item in results if item["url"]]
 
 
 def detect_ats(url: str) -> tuple[str, str]:
