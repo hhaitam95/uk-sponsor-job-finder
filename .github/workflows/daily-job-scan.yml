@@ -91,12 +91,21 @@ jobs:
               --limit "$DISCOVERY_LIMIT"
           fi
 
+      - name: Scan discovered ATS boards as unverified leads
+        continue-on-error: true
+        run: |
+          python scripts/scan_discoveries.py \
+            --candidates docs/data/discovery-candidates.json \
+            --profile config/job_profile.json \
+            --out docs/data/discovery-jobs.json
+
       - name: Build dashboard data
         run: |
           python scripts/build_dashboard.py \
             --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
             --sources data/career_sources.json \
             --jobs docs/data/matching-jobs.json \
+            --discovery-jobs docs/data/discovery-jobs.json \
             --manual-leads data/manual_job_leads_2026-12-02.csv \
             --discoveries docs/data/discovery-candidates.json \
             --out docs/data/dashboard.json
