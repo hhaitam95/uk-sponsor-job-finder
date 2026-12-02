@@ -8,6 +8,7 @@ PROFILE = {
     "strong_signal_keywords": ["troubleshooting", "incident"],
     "seniority_penalty_keywords": ["principal", "director"],
     "sales_penalty_keywords": ["account executive"],
+    "exclude_job_keywords": ["circuit board level", "electronic manufacturing environment"],
 }
 
 
@@ -28,6 +29,20 @@ def test_relevant_support_role_scores_well():
     score, evidence = score_job(job, PROFILE)
     assert score >= 65
     assert any("api" in item for item in evidence)
+
+
+def test_hardware_repair_role_is_not_mistaken_for_software_support():
+    job = {
+        "title": "Technical Product Support Engineer",
+        "description": (
+            "Support repair centre operations. Experience in electronic manufacturing "
+            "and diagnosing hardware faults at circuit board level."
+        ),
+        "location": "London",
+    }
+    score, evidence = score_job(job, PROFILE)
+    assert score == 0
+    assert any("excluded:" in item for item in evidence)
 
 
 def test_rank_jobs_excludes_non_london_and_low_relevance_roles():
