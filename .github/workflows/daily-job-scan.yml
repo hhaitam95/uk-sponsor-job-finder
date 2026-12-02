@@ -1,6 +1,14 @@
 name: London Sponsor Job Finder
 
 on:
+  push:
+    branches: [main]
+    # The workflow commits generated JSON itself. Ignore those paths to avoid
+    # a deployment loop while still deploying after source/site changes.
+    paths-ignore:
+      - "docs/data/**"
+      - "data/discovery_state.json"
+      - "reports/**"
   schedule:
     - cron: "25 7 * * 1-5"
   workflow_dispatch:
