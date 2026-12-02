@@ -124,6 +124,10 @@ def rank_jobs(
             continue
         result = dict(job)
         result["location_match"] = location_label
+        title = _normalise(job.get("title", ""))
+        primary_hits = [term for term in profile.get("primary_title_keywords", []) if _normalise(term) in title]
+        adjacent_hits = [term for term in profile.get("adjacent_title_keywords", []) if _normalise(term) in title]
+        result["role_match_type"] = "primary" if primary_hits else "adjacent"
         result["match_score"] = score
         result["match_evidence"] = evidence
         ranked.append(result)
