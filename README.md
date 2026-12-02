@@ -15,26 +15,20 @@ Put the dated Home Office CSV in the repository root. The current source file is
 
 `SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv`
 
-The parser expects these actual column names:
+The parser expects these actual column names: `Organisation Name`, `Town/City`, `County`, `Type & Rating`, and `Route`.
 
-- `Organisation Name`
-- `Town/City`
-- `County`
-- `Type & Rating`
-- `Route`
+The filter distinguishes `Worker (A rating)` from `Temporary Worker (A rating)`, and accepts only the `Skilled Worker` route. It excludes B-rated and provisional entries.
 
-The filter deliberately distinguishes `Worker (A rating)` from `Temporary Worker (A rating)`, and accepts only the `Skilled Worker` route. It excludes B-rated and provisional entries.
-
-London matching uses explicit London / Greater London values, London boroughs, and a reviewed set of localities within Greater London. It avoids naive substring matching (for example, "Londonderry" is not London). The matcher is conservative; review the exported location fields before relying on a result.
+London matching uses explicit London / Greater London values, London boroughs, and a reviewed set of localities within Greater London. It avoids naive substring matching (for example, "Londonderry" is not London). Some register locations are inconsistent or ambiguous, so inspect the exported town/county before relying on a result.
 
 ## Install
 
-Python 3.10 or later. The project uses only the Python standard library.
+Python 3.10 or later. Runtime code uses only the Python standard library.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\\Scripts\\activate
-pip install -e .
+pip install -e ".[test]"
 ```
 
 ## Commands
@@ -57,11 +51,11 @@ sponsor-jobs build-queue \
   --out reports/london-sponsor-careers-queue.csv
 ```
 
-The queue contains one row per distinct organisation/location record. Careers URLs and ATS identifiers are intentionally blank until verified. A sponsor register contains legal entity names, not necessarily the public-facing brand name.
+The queue contains one row per distinct organisation/location record. Careers URLs and ATS identifiers are blank until verified. A sponsor register contains legal entity names, not necessarily the public-facing brand name.
 
 ### 3. Scan mapped careers sources
 
-Edit `data/career_sources.json` and add a verified public job-board source for each company. Example schema:
+Edit `data/career_sources.json` and add a verified public job-board source for each company. Example:
 
 ```json
 {
@@ -89,20 +83,13 @@ sponsor-jobs scan-jobs \
   --csv reports/matching-jobs.csv
 ```
 
-The scanner currently supports public feeds for:
+The scanner currently supports public feeds for Greenhouse, Lever (global and EU), Ashby, and SmartRecruiters. It also supports a careers-page URL with publicly embedded Schema.org `JobPosting` JSON-LD. Workday, iCIMS, custom portals, and other systems may need additional adapters or manual review.
 
-- **Greenhouse** — public Job Board API
-- **Lever** — public Postings API (global and EU)
-- **Ashby** — public Job Postings API
-- **SmartRecruiters** — public Posting API
-
-It also supports a careers-page URL with publicly embedded Schema.org `JobPosting` JSON-LD. Workday, iCIMS, custom portals, and other systems may require additional adapters or a manually reviewed source.
-
-A source entry is a human-verified mapping, not proof that the listed sponsor entity employs every job on the board. The current example entry is WRITER, based on the WRITER careers board supplied during setup; confirm the legal employing entity in the vacancy before applying.
+A source entry is a human-verified mapping, not proof that the listed sponsor entity employs every job on the board. The current WRITER example uses its public Ashby board URL, supplied during setup; confirm the legal employing entity on each vacancy before treating it as a sponsorship lead.
 
 ### Location handling
 
-By default, the scan keeps London / Greater London vacancies. Use `--include-uk-remote` to also include explicitly UK-remote roles; remote roles are labelled separately in the output and should not be assumed to provide relocation.
+By default, the scan keeps London / Greater London vacancies. Use `--include-uk-remote` to also include explicitly UK-remote roles; remote roles are labelled separately and should not be assumed to provide relocation.
 
 ### Matching
 
@@ -112,15 +99,7 @@ Tune `config/job_profile.json` as your experience and target roles evolve.
 
 ## Outputs
 
-The vacancy report includes:
-- Employer and job title
-- Location and work arrangement where exposed by the ATS
-- Salary information where exposed by the ATS
-- Published / updated date where available
-- Official job and application URLs
-- Match score and matching evidence
-- Source careers page and ATS
-- Sponsor name supplied in the source mapping, with an explicit reminder to verify the legal employing entity
+Vacancy reports include employer and job title, location, salary and date where exposed by the ATS, official job/application links, match score and evidence, source careers page, ATS, and the sponsor legal-entity name supplied in the source mapping.
 
 The scanner does not infer a SOC code or determine immigration eligibility. That requires reviewing the actual role and the current UK immigration rules.
 
@@ -134,11 +113,11 @@ The scanner does not infer a SOC code or determine immigration eligibility. That
 
 ## Current limitation / next step
 
-The Home Office register contains a large number of legal entities and does not provide their official domains or careers URLs. Automatically guessing those links risks matching the wrong company, particularly where a corporate group has several UK subsidiaries. The intended workflow is therefore:
+The Home Office register contains many legal entities but does not provide their official domains or careers URLs. Guessing those links risks matching the wrong company, particularly where a corporate group has several UK subsidiaries. The intended workflow is:
 
 1. Generate the London sponsor queue.
-2. Research and verify the most promising employers and their official careers platform.
+2. Research and verify promising employers and their official careers platform.
 3. Add confirmed mappings to `data/career_sources.json`.
 4. Scan those feeds and review the ranked vacancies.
 
-This keeps the results traceable and avoids treating a guessed careers URL or a sponsor licence as a guarantee.
+This keeps results traceable and avoids treating a guessed careers URL or a sponsor licence as a guarantee.
