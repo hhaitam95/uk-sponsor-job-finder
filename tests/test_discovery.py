@@ -44,7 +44,7 @@ def test_unrelated_company_results_do_not_become_candidates():
     results = [
         {
             "title": "Careers at Another Company",
-            "url": "https://another-company.example/careers",
+            "url": "https://another-company.test/careers",
             "snippet": "Open roles",
         }
     ]
