@@ -2,11 +2,11 @@ sponsor_name,town_city,sector_hint,priority,careers_url,ats,ats_board,notes
 Accenture (UK) Limited,London,IT consulting and enterprise technology,medium,,,,
 Akamai Technologies Limited,London,Cloud networking and security,high,,,,
 Amazon UK Services Ltd,London,Cloud and large-scale platforms,high,,,,
-Anthropic Limited,London,Enterprise AI,high,,,,
+Anthropic Limited,London,Enterprise AI,high,https://www.anthropic.com/careers/jobs,greenhouse,anthropic,Official Anthropic careers page links to public Greenhouse board; verify UK entity per vacancy
 Bloomberg LP,London,Enterprise software and financial data,high,,,,
-Canonical UK Limited,London,Linux and cloud software,high,,,,
+Canonical UK Limited,London,Linux and cloud software,high,https://canonical.com/careers/all,greenhouse,canonical,Canonical public Greenhouse board; also check official Canonical careers site
 Capgemini UK PLC,London,IT consulting and enterprise technology,medium,,,,
-Cloudflare Limited,London,Networking and application security,high,,,,
+Cloudflare Limited,London,Networking and application security,high,https://www.cloudflare.com/careers/jobs/,greenhouse,cloudflare,Official Cloudflare careers listings link to its public Greenhouse board; verify UK entity per vacancy
 Datadog Ireland Limited,London,Monitoring and observability SaaS,high,,,,
 Elasticsearch Limited,London,Search and observability software,high,,,,
 Epic Games UK Ltd,London,Game technology and developer platforms,high,,,,
@@ -19,7 +19,7 @@ Revolut Ltd,London,Financial technology,medium,,,,
 Riot Games Services Limited,London,Game technology and online services,high,,,,
 Salesforce UK Limited,London,Enterprise SaaS and CRM,high,,,,
 SAP UK Limited,Feltham,Enterprise SaaS and business applications,high,,,,
-Scale AI Limited,London,Enterprise AI platform,high,,,,
+Scale AI Limited,London,Enterprise AI platform,high,https://scale.com/careers,greenhouse,scaleai,Official Scale AI careers site and public Greenhouse board; verify UK entity per vacancy
 Snowflake Computing U.K. Limited,London,Data platform and cloud software,high,,,,
 Sony Interactive Entertainment Europe Limited,London,Gaming and platform technology,high,https://careers.playstation.com/locations/london,greenhouse,sonyinteractiveentertainmentglobal,Current Technical Product Support vacancy is hardware/repair-heavy
 Spotify Limited,London,Digital platform and media technology,medium,,,,
