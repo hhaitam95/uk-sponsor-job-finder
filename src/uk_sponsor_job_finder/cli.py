@@ -59,7 +59,9 @@ def _write_jobs_csv(path: str | Path, rows: list[dict]) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     fields = [
-        "company", "sponsor_name", "relationship_note", "title", "location",
+        "company", "sponsor_name", "relationship_note", "sponsor_register_location",
+        "sponsor_register_type_rating", "sponsor_register_route", "sponsor_register_date",
+        "sponsorship_caveat", "title", "role_match_type", "location",
         "location_match", "salary", "employment_type", "date_posted",
         "match_score", "url", "careers_source", "official_domain", "ats",
         "match_evidence",
@@ -112,6 +114,11 @@ def command_scan(args: argparse.Namespace) -> int:
                 job["sponsor_name"] = source.get("sponsor_name", "")
                 job["relationship_note"] = source.get("relationship_note", "")
                 job["official_domain"] = source.get("official_domain", "")
+                job["sponsor_register_location"] = source.get("register_location", "")
+                job["sponsor_register_type_rating"] = source.get("register_type_rating", "")
+                job["sponsor_register_route"] = source.get("register_route", "")
+                job["sponsor_register_date"] = source.get("register_date", "")
+                job["sponsorship_caveat"] = source.get("sponsorship_caveat", "")
             all_jobs.extend(jobs)
         except Exception as exc:  # Network/source failures should not stop other boards.
             errors += 1
