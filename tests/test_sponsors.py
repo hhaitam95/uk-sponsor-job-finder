@@ -1,0 +1,40 @@
+from uk_sponsor_job_finder.sponsors import (
+    filter_sponsor_rows,
+    is_a_rated_skilled_worker,
+    is_london_area,
+)
+
+
+def row(**overrides):
+    base = {
+        "Organisation Name": "Example Ltd",
+        "Town/City": "London",
+        "County": "",
+        "Type & Rating": "Worker (A rating)",
+        "Route": "Skilled Worker",
+    }
+    return {**base, **overrides}
+
+
+def test_only_a_rated_skilled_worker_is_accepted():
+    assert is_a_rated_skilled_worker(row())
+    assert not is_a_rated_skilled_worker(row(**{"Type & Rating": "Worker (B rating)"}))
+    assert not is_a_rated_skilled_worker(row(**{"Type & Rating": "Temporary Worker (A rating)"}))
+    assert not is_a_rated_skilled_worker(row(**{"Route": "Global Business Mobility: Senior or Specialist Worker"}))
+
+
+def test_london_matcher_uses_location_not_name():
+    assert is_london_area(row(**{"Town/City": "Hounslow"}))
+    assert is_london_area(row(**{"Town/City": "Kingston upon Thames"}))
+    assert is_london_area(row(**{"Town/City": "Greenford", "County": "Middlesex"}))
+    assert is_london_area(row(**{"Town/City": "London Colney", "County": "London"}))
+    assert not is_london_area(row(**{"Town/City": "Londonderry", "County": "County Londonderry"}))
+    assert not is_london_area(row(**{"Town/City": "Sutton Coldfield", "County": "West Midlands"}))
+    assert not is_london_area(row(**{"Town/City": "Brentwood", "County": "Essex"}))
+
+
+def test_filter_deduplicates_same_entity_and_location():
+    rows = [row(), row(), row(**{"Organisation Name": "Another Ltd", "Town/City": "Hayes"})]
+    result = filter_sponsor_rows(rows)
+    assert len(result) == 2
+    assert {item["Organisation Name"] for item in result} == {"Example Ltd", "Another Ltd"}
