@@ -27,5 +27,7 @@
       "official_domain": "playstation.com",
       "relationship_note": "The official PlayStation vacancy application links to this Greenhouse board. Exclude hardware-repair-heavy roles unless the candidate profile changes; verify employing entity on each vacancy."
     }
-  ]
+  ],
+  "schema_version": 1,
+  "sources_checked_against_register": "2026-12-02"
 }
