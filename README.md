@@ -21,6 +21,8 @@ The filter distinguishes `Worker (A rating)` from `Temporary Worker (A rating)`,
 
 London matching uses explicit London / Greater London values, London boroughs, and a reviewed set of localities within Greater London. It avoids naive substring matching (for example, "Londonderry" is not London). Some register locations are inconsistent or ambiguous, so inspect the exported town/county before relying on a result.
 
+A hand-reviewed starter shortlist of technology, SaaS, AI, gaming, fintech, and enterprise-software employers found in this register snapshot is in `data/priority_sponsors.csv`. It is a research aid, not a complete list or a statement that every listed group company is the employing entity for every job.
+
 ## Install
 
 Python 3.10 or later. Runtime code uses only the Python standard library.
@@ -85,7 +87,7 @@ sponsor-jobs scan-jobs \
 
 The scanner currently supports public feeds for Greenhouse, Lever (global and EU), Ashby, and SmartRecruiters. It also supports a careers-page URL with publicly embedded Schema.org `JobPosting` JSON-LD. Workday, iCIMS, custom portals, and other systems may need additional adapters or manual review.
 
-A source entry is a human-verified mapping, not proof that the listed sponsor entity employs every job on the board. The current WRITER example uses its public Ashby board URL, supplied during setup; confirm the legal employing entity on each vacancy before treating it as a sponsorship lead.
+Starter mappings currently cover WRITER, OpenAI and Sony Interactive Entertainment. Each mapping includes a warning to verify the legal employing entity on the specific vacancy. The matching profile also screens out roles whose descriptions clearly require electronics repair / circuit-board work, which is not the same as your enterprise-software support background.
 
 ### Location handling
 
@@ -93,9 +95,19 @@ By default, the scan keeps London / Greater London vacancies. Use `--include-uk-
 
 ### Matching
 
-The score is a prioritisation aid, not a probability of getting an interview. It rewards relevant titles and evidence in the job description (support engineering, APIs, integrations, SQL, SSO, Linux, Python, logs, incidents, SaaS, cloud, and monitoring). It applies a modest penalty to roles that look substantially more senior or are clearly sales-led.
+The score is a prioritisation aid, not a probability of getting an interview. It rewards relevant titles and evidence in the job description (support engineering, APIs, integrations, SQL, SSO, Linux, Python, logs, incidents, SaaS, cloud, and monitoring). It applies a modest penalty to roles that look substantially more senior or are clearly sales-led. Configurable exclusions can remove obvious false positives.
 
 Tune `config/job_profile.json` as your experience and target roles evolve.
+
+## Scheduled scan
+
+The `Daily Sponsor Job Scan` GitHub Actions workflow runs on weekdays and can also be started manually from the Actions tab. It:
+1. Builds the London A-rated Skilled Worker sponsor export.
+2. Builds the employer/careers research queue.
+3. Scans the mapped public career feeds.
+4. Uploads the CSV and JSON reports as a downloadable workflow artifact.
+
+If one career feed is temporarily unavailable, the workflow still uploads any partial report and marks the scan step as incomplete.
 
 ## Outputs
 
@@ -113,7 +125,7 @@ The scanner does not infer a SOC code or determine immigration eligibility. That
 
 ## Current limitation / next step
 
-The Home Office register contains many legal entities but does not provide their official domains or careers URLs. Guessing those links risks matching the wrong company, particularly where a corporate group has several UK subsidiaries. The intended workflow is:
+The Home Office register contains many legal entities but does not provide their official domains or careers URLs. Guessing those links risks matching the wrong company, particularly where a corporate group has several UK subsidiaries. The intended workflow is therefore:
 
 1. Generate the London sponsor queue.
 2. Research and verify promising employers and their official careers platform.
