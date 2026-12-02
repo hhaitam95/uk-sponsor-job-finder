@@ -9,7 +9,15 @@
     "platform support engineer",
     "support engineer",
     "api support engineer",
-    "integration support engineer"
+    "integration support engineer",
+    "application support specialist",
+    "product support specialist",
+    "technical support specialist",
+    "technical support consultant",
+    "developer support engineer",
+    "saas support engineer",
+    "cloud support engineer",
+    "support analyst"
   ],
   "adjacent_title_keywords": [
     "technical operations engineer",
@@ -22,7 +30,13 @@
     "technical support specialist",
     "integration engineer",
     "platform operations engineer",
-    "technical account manager"
+    "technical account manager",
+    "developer support specialist",
+    "customer success engineer",
+    "customer engineer",
+    "technical solutions consultant",
+    "integration support specialist",
+    "technical account engineer"
   ],
   "skill_keywords": [
     "saas",
@@ -72,7 +86,17 @@
     "integration",
     "incident",
     "troubleshooting",
-    "root cause"
+    "root cause",
+    "rest api",
+    "saml",
+    "sso",
+    "log analysis",
+    "application logs",
+    "root cause analysis",
+    "incident response",
+    "debugging",
+    "technical troubleshooting",
+    "customer escalation"
   ],
   "seniority_penalty_keywords": [
     "director",
@@ -96,7 +120,14 @@
     "circuit board level",
     "electronic hardware at component level",
     "electronic hardware products at component level",
-    "repair centre operations"
+    "repair centre operations",
+    "call centre agent",
+    "call center agent",
+    "contact centre agent",
+    "customer service representative",
+    "customer service agent",
+    "retail customer service",
+    "hardware repair technician"
   ],
   "location_keywords": [
     "london",

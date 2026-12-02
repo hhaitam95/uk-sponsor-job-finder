@@ -16,7 +16,7 @@ on:
       search_limit:
         description: "Maximum free public-search queries to run in this refresh"
         required: false
-        default: "20"
+        default: "35"
         type: string
       refresh_discovery:
         description: "Recheck sponsors already searched"
@@ -40,7 +40,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     env:
-      DISCOVERY_LIMIT: ${{ inputs.search_limit || '20' }}
+      DISCOVERY_LIMIT: ${{ inputs.search_limit || '35' }}
       DISCOVERY_REFRESH: ${{ inputs.refresh_discovery || false }}
     steps:
       - name: Check out repository
