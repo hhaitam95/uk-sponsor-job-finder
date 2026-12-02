@@ -1,42 +1,144 @@
-name: Daily Sponsor Job Scan
+name: London Sponsor Job Finder
 
 on:
   schedule:
     - cron: "25 7 * * 1-5"
   workflow_dispatch:
+    inputs:
+      search_limit:
+        description: "Maximum free public-search queries to run in this refresh"
+        required: false
+        default: "20"
+        type: string
+      refresh_discovery:
+        description: "Recheck sponsors already searched"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
-  contents: read
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: london-sponsor-job-finder-pages
+  cancel-in-progress: false
 
 jobs:
-  scan:
+  build-and-deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      DISCOVERY_LIMIT: ${{ inputs.search_limit || '20' }}
+      DISCOVERY_REFRESH: ${{ inputs.refresh_discovery || false }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install package
-        run: python -m pip install -e .
+
+      - name: Install package and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[test]"
+
+      - name: Run tests
+        run: python -m pytest -q
+
       - name: Export London sponsor register
         run: |
+          mkdir -p reports docs/data
           sponsor-jobs filter-sponsors \
             --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
             --out reports/london-skilled-worker-a-sponsors.csv
+          sponsor-jobs filter-sponsors \
+            --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
+            --format json \
+            --out docs/data/london-sponsors.json
           sponsor-jobs build-queue \
             --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
             --out reports/london-sponsor-careers-queue.csv
-      - name: Scan mapped careers feeds
+
+      - name: Scan configured careers feeds
         continue-on-error: true
         run: |
           sponsor-jobs scan-jobs \
             --sources data/career_sources.json \
             --profile config/job_profile.json \
-            --out reports/matching-jobs.json \
+            --out docs/data/matching-jobs.json \
             --csv reports/matching-jobs.csv
-      - name: Upload reports
+
+      - name: Discover company websites and careers pages
+        run: |
+          if [ "$DISCOVERY_REFRESH" = "true" ]; then
+            python -m uk_sponsor_job_finder.discovery \
+              --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
+              --state data/discovery_state.json \
+              --out docs/data/discovery-candidates.json \
+              --limit "$DISCOVERY_LIMIT" \
+              --refresh
+          else
+            python -m uk_sponsor_job_finder.discovery \
+              --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
+              --state data/discovery_state.json \
+              --out docs/data/discovery-candidates.json \
+              --limit "$DISCOVERY_LIMIT"
+          fi
+
+      - name: Scan discovered ATS boards as unverified leads
+        continue-on-error: true
+        run: |
+          python scripts/scan_discoveries.py \
+            --candidates docs/data/discovery-candidates.json \
+            --profile config/job_profile.json \
+            --out docs/data/discovery-jobs.json
+
+      - name: Build dashboard data
+        run: |
+          python scripts/build_dashboard.py \
+            --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
+            --sources data/career_sources.json \
+            --jobs docs/data/matching-jobs.json \
+            --discovery-jobs docs/data/discovery-jobs.json \
+            --manual-leads data/manual_job_leads_2026-12-02.csv \
+            --discoveries docs/data/discovery-candidates.json \
+            --out docs/data/dashboard.json
+
+      - name: Commit refreshed dashboard and discovery data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/discovery_state.json docs/data/
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh London sponsor dashboard data"
+            git push
+          else
+            echo "No generated data changes to commit."
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Upload downloadable reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
