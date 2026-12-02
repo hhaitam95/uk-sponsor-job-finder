@@ -122,7 +122,8 @@
       if (job.sponsor_name) employer.append(make("div", job.sponsor_name, "small text-secondary"));
       const position = make("td");
       position.append(make("div", job.title, "fw-semibold"));
-      position.append(make("span", job.source_type === "manual" ? "Manually researched" : "Automated feed", "small text-secondary"));
+      const sourceLabel = job.source_type === "manual" ? "Manually researched" : job.source_type === "discovery" ? "Discovered feed · unverified" : "Configured careers feed";
+      position.append(make("span", sourceLabel, "small text-secondary"));
       const location = make("td", job.location || "Not specified", "small text-secondary");
       const match = make("td");
       if (job.match_score !== null && job.match_score !== undefined) {
