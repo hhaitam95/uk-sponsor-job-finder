@@ -60,7 +60,7 @@
     "sponsorship_caveat": "Listed as an A-rated Skilled Worker sponsor in the register snapshot; this does not confirm sponsorship for this vacancy.",
     "location_match": "London / Greater London",
     "role_match_type": "primary",
-    "match_score": 87,
+    "match_score": 93,
     "match_evidence": [
       "title: support engineer",
       "skill: saas",
@@ -72,7 +72,9 @@
       "skill: automation",
       "role signal: technical support",
       "role signal: api",
-      "role signal: integration"
+      "role signal: integration",
+      "role signal: sso",
+      "role signal: debugging"
     ]
   },
   {
@@ -96,11 +98,12 @@
     "sponsorship_caveat": "Listed as an A-rated Skilled Worker sponsor in the register snapshot; this does not confirm sponsorship for this vacancy.",
     "location_match": "London / Greater London",
     "role_match_type": "adjacent",
-    "match_score": 42,
+    "match_score": 45,
     "match_evidence": [
       "adjacent title: technical account manager",
       "skill: sso",
-      "role signal: integration"
+      "role signal: integration",
+      "role signal: sso"
     ]
   }
 ]
