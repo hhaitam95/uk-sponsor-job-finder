@@ -1,4 +1,1156 @@
 {
-  "updated_at": null,
-  "checked": {}
+  "updated_at": "2026-12-02T21:02:38+00:00",
+  "checked": {
+    "akamai technologies limited": {
+      "sponsor_name": "Akamai Technologies Limited",
+      "status": "not_found",
+      "last_checked": "2026-12-02T21:01:56+00:00",
+      "candidate": null,
+      "alternatives": [],
+      "search_results": [
+        {
+          "title": "Kyle Parker | 2026 | Football | Ohio State",
+          "url": "https://ohiostatebuckeyes.com/sports/football/roster/kyle-parker/13350",
+          "snippet": "Consensus 4-star receiver in high school and one of the top players in the state of Texas. As a senior, caught 72 passes for 1,091 yards and 13 touchdowns. Also had 251 return yards on punts and kickoffs, 172 rushing yards on offense with 1,514 all-purpose yards with 19 total touchdowns."
+        },
+        {
+          "title": "Kyle Parker - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kyle_Parker",
+          "snippet": "Kyle James Parker (born September 30, 1989) is an American former professional baseball left fielder. Parker was highly regarded during his prep career as both a baseball and football player and chose to attend Clemson University to play both sports."
+        },
+        {
+          "title": "Kyle Parker - Ohio State Buckeyes Wide Receiver - ESPN",
+          "url": "https://www.espn.com/college-football/player/_/id/4900640/kyle-parker",
+          "snippet": "View the profile of Ohio State Buckeyes Wide Receiver Kyle Parker on ESPN. Get the latest news, live stats and game highlights."
+        },
+        {
+          "title": "Kyle Parker | The Magnitsky Human Rights Awards",
+          "url": "https://www.magnitskyawards.com/bios/kyle-parker/",
+          "snippet": "He is one of the US government’s leading experts on Ukraine, Russia, international human rights, and sanctions law. Kyle has worked in the non-profit sector and for both chambers of Congress, serving Democratic and Republican congressional leaders."
+        },
+        {
+          "title": "Kyle Parker | Commission on security and cooperation in europe",
+          "url": "https://www.csce.gov/who-we-are/staff/kyle-parker",
+          "snippet": "For over 20 years, Kyle Parker has helped shape U.S. foreign policy, from pioneering human rights and anticorruption legislation to guiding congressional responses to Russia's war against Ukraine."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Akamai Technologies Limited\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Cloud networking and security"
+    },
+    "amazon uk services ltd": {
+      "sponsor_name": "Amazon UK Services Ltd",
+      "status": "candidate_found",
+      "last_checked": "2026-12-02T21:01:58+00:00",
+      "candidate": {
+        "candidate_url": "https://r.amazon.co.uk",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "r.amazon.co.uk",
+        "result_title": "Amazon.co.uk: Low Prices in Electronics, Books, Sports Equipment & more",
+        "result_url": "https://r.amazon.co.uk",
+        "snippet": "Sign up to Amazon Prime for unlimited free delivery. Low prices at Amazon on digital cameras, MP3, sports, books, music, DVDs, video games, home & garden and much more.",
+        "confidence": "low",
+        "confidence_score": 50,
+        "reasons": [
+          "company-name match: amazon",
+          "company token in host: amazon"
+        ]
+      },
+      "alternatives": [
+        {
+          "candidate_url": "https://www.amazon.co.uk/stores/node/3957811031",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "amazon.co.uk",
+          "result_title": "Amazon.co.uk:",
+          "result_url": "https://www.amazon.co.uk/stores/node/3957811031",
+          "snippet": "Kill Bill: The Whole Bloody Affair [4K Ultra HD] [Blu-ray] [Region B] New on Amazon in past month 4K",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: amazon",
+            "company token in host: amazon"
+          ]
+        },
+        {
+          "candidate_url": "https://www.amazon.co.uk/gp/css/homepage.html",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "amazon.co.uk",
+          "result_title": "Your Account - Amazon.co.uk",
+          "result_url": "https://www.amazon.co.uk/gp/css/homepage.html",
+          "snippet": "More ways to pay Your purchase preferences Amazon Pay Amazon Coins Vouchers Shop with Points Product vouchers Amazon Business Amex Card",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: amazon",
+            "company token in host: amazon"
+          ]
+        },
+        {
+          "candidate_url": "https://www.amazon.com",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "amazon.com",
+          "result_title": "Amazon.com. Spend less. Smile more.",
+          "result_url": "https://www.amazon.com",
+          "snippet": "Free shipping on millions of items. Get the best of Shopping and Entertainment with Prime. Enjoy low prices and great deals on the largest selection of everyday essentials and other products, including fashion, home, beauty, electronics, Alexa Devices, sporting goods, toys, automotive, pets, baby, books, video games, musical instruments, office supplies, and more.",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: amazon",
+            "company token in host: amazon"
+          ]
+        }
+      ],
+      "search_results": [
+        {
+          "title": "Amazon.co.uk: Low Prices in Electronics, Books, Sports Equipment & more",
+          "url": "https://r.amazon.co.uk/",
+          "snippet": "Sign up to Amazon Prime for unlimited free delivery. Low prices at Amazon on digital cameras, MP3, sports, books, music, DVDs, video games, home & garden and much more."
+        },
+        {
+          "title": "Amazon.co.uk:",
+          "url": "https://www.amazon.co.uk/stores/node/3957811031",
+          "snippet": "Kill Bill: The Whole Bloody Affair [4K Ultra HD] [Blu-ray] [Region B] New on Amazon in past month 4K"
+        },
+        {
+          "title": "Your Account - Amazon.co.uk",
+          "url": "https://www.amazon.co.uk/gp/css/homepage.html",
+          "snippet": "More ways to pay Your purchase preferences Amazon Pay Amazon Coins Vouchers Shop with Points Product vouchers Amazon Business Amex Card"
+        },
+        {
+          "title": "Amazon.com. Spend less. Smile more.",
+          "url": "https://www.amazon.com/",
+          "snippet": "Free shipping on millions of items. Get the best of Shopping and Entertainment with Prime. Enjoy low prices and great deals on the largest selection of everyday essentials and other products, including fashion, home, beauty, electronics, Alexa Devices, sporting goods, toys, automotive, pets, baby, books, video games, musical instruments, office supplies, and more."
+        },
+        {
+          "title": "Amazon.com",
+          "url": "https://www.amazon.com/gp/css/homepage.html",
+          "snippet": "Amazon.com"
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Amazon UK Services Ltd\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Cloud and large-scale platforms"
+    },
+    "anthropic limited": {
+      "sponsor_name": "Anthropic Limited",
+      "status": "candidate_found",
+      "last_checked": "2026-12-02T21:02:00+00:00",
+      "candidate": {
+        "candidate_url": "https://www.anthropic.com",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "anthropic.com",
+        "result_title": "Home \\ Anthropic",
+        "result_url": "https://www.anthropic.com",
+        "snippet": "Anthropic is a Public Benefit Corporation. Our mission is the responsible development and maintenance of advanced AI for the long-term benefit of humanity.",
+        "confidence": "low",
+        "confidence_score": 50,
+        "reasons": [
+          "company-name match: anthropic",
+          "company token in host: anthropic"
+        ]
+      },
+      "alternatives": [
+        {
+          "candidate_url": "https://www.anthropic.com/news",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "anthropic.com",
+          "result_title": "Newsroom \\ Anthropic",
+          "result_url": "https://www.anthropic.com/news",
+          "snippet": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems.",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: anthropic",
+            "company token in host: anthropic"
+          ]
+        },
+        {
+          "candidate_url": "https://investor.anthropic.com/overview/default.aspx",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "investor.anthropic.com",
+          "result_title": "Anthropic - Investor Relations",
+          "result_url": "https://investor.anthropic.com/overview/default.aspx",
+          "snippet": "Anthropic is an AI safety and research company building reliable, interpretable, and steerable AI systems. Find investor news, filings, and events.",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: anthropic",
+            "company token in host: anthropic"
+          ]
+        },
+        {
+          "candidate_url": "https://en.wikipedia.org/wiki/Anthropic",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "en.wikipedia.org",
+          "result_title": "Anthropic - Wikipedia",
+          "result_url": "https://en.wikipedia.org/wiki/Anthropic",
+          "snippet": "Anthropic, PBC (stylized as ANTHROP\\C and A\\) is an American artificial intelligence (AI) public benefit corporation headquartered in San Francisco, California. [11][12][13] Its flagship product is Claude, a series of proprietary large language models (LLMs).",
+          "confidence": "low",
+          "confidence_score": 35,
+          "reasons": [
+            "company-name match: anthropic"
+          ]
+        }
+      ],
+      "search_results": [
+        {
+          "title": "Home \\ Anthropic",
+          "url": "https://www.anthropic.com/",
+          "snippet": "Anthropic is a Public Benefit Corporation. Our mission is the responsible development and maintenance of advanced AI for the long-term benefit of humanity."
+        },
+        {
+          "title": "Anthropic - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Anthropic",
+          "snippet": "Anthropic, PBC (stylized as ANTHROP\\C and A\\) is an American artificial intelligence (AI) public benefit corporation headquartered in San Francisco, California. [11][12][13] Its flagship product is Claude, a series of proprietary large language models (LLMs)."
+        },
+        {
+          "title": "Claude by Anthropic | The AI for problem solvers",
+          "url": "https://claude.com/",
+          "snippet": "Claude is an artificial intelligence, trained by Anthropic using Constitutional AI to be safe, accurate, and secure — the trusted assistant for you to do your best work. You can use Claude for your own personal use or create a Team account to collaborate with your teammates. Learn more about Claude. What should I use Claude for?"
+        },
+        {
+          "title": "Newsroom \\ Anthropic",
+          "url": "https://www.anthropic.com/news",
+          "snippet": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems."
+        },
+        {
+          "title": "Anthropic, PBC Class A Common Stock (ANT) - Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/ANTH.PVT/",
+          "snippet": "Find the latest Anthropic, PBC Class A Common Stock (ANT) stock quote, history, news and other vital information to help you with your stock trading and investing."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Anthropic Limited\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Enterprise AI"
+    },
+    "bloomberg lp": {
+      "sponsor_name": "Bloomberg LP",
+      "status": "not_found",
+      "last_checked": "2026-12-02T21:02:02+00:00",
+      "candidate": null,
+      "alternatives": [],
+      "search_results": [
+        {
+          "title": "Blue Badge Requirement in ASDA Car Park - MoneySavingExpert Forum",
+          "url": "https://forums.moneysavingexpert.com/discussion/5012337/blue-badge-requirement-in-asda-car-park",
+          "snippet": "Hi All, Im looking for some advice for my sister regarding a parking notice she recently recieved in the ASDA car park in BOLDON."
+        },
+        {
+          "title": "How do I contact CEO of Asda? - MoneySavingExpert Forum",
+          "url": "https://forums.moneysavingexpert.com/discussion/5081674/how-do-i-contact-ceo-of-asda",
+          "snippet": "I have a complaint which is going nowhere with ASDA home shopping. Any ideas on the email ddress for the top man?"
+        },
+        {
+          "title": "What advert is this song in? — Digital Spy",
+          "url": "https://forums.digitalspy.com/discussion/498915/what-advert-is-this-song-in",
+          "snippet": "What advert is it that uses the sond ' what ever u want, what ever u need what ever u bla bla bla bla bla bla bla ' its really annoying me but i think it…"
+        },
+        {
+          "title": "Supermarket in store radio — Digital Spy",
+          "url": "https://forums.digitalspy.com/discussion/2468195/supermarket-in-store-radio",
+          "snippet": "Asda’s radio station was, in years gone by, a surprisingly influential force in music broadcasting. Launched in 1991, it was previously called Asda FM and played chart hits. It was rebranded in 2019 to become Asda Radio. An Asda spokesman said: “We made this change in February to align with our other sites including depots and in-store cafes. “We appreciate that colleagues have different ..."
+        },
+        {
+          "title": "ASDA cancelled my order... After having delivered it",
+          "url": "https://forums.moneysavingexpert.com/discussion/5209170/asda-cancelled-my-order-after-having-delivered-it",
+          "snippet": "What's more puzzling, now ASDA's website says the order was cancelled. Now I find myself with having received some groceries (but not all of them), a cancelled order on their website and a credit card charge that's not happened, yet. They haven't got in touch with me, so I was thinking of doing nohing and see how the situation evolves."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Bloomberg LP\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Enterprise software and financial data"
+    },
+    "canonical uk limited": {
+      "sponsor_name": "Canonical UK Limited",
+      "status": "not_found",
+      "last_checked": "2026-12-02T21:02:04+00:00",
+      "candidate": null,
+      "alternatives": [],
+      "search_results": [
+        {
+          "title": "Luke Raley - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Luke_Raley",
+          "snippet": "Lucas John Raley (born September 19, 1994) is an American professional baseball outfielder and first baseman for the Texas Rangers of Major League Baseball (MLB)."
+        },
+        {
+          "title": "Luke Raley Stats, Height, Weight, Position, Rookie Status ...",
+          "url": "https://www.baseball-reference.com/players/r/raleylu01.shtml",
+          "snippet": "Check out the latest Stats, Height, Weight, Position, Rookie Status & More of Luke Raley. Get info about his position, age, height, weight, draft status, bats, throws, school and more on Baseball-reference.com"
+        },
+        {
+          "title": "Luke Raley Stats, Age, Position, Height, Weight, Fantasy ...",
+          "url": "https://www.mlb.com/player/luke-raley-670042",
+          "snippet": "Seattle Mariners activated RF Luke Raley from the 10-day injured list."
+        },
+        {
+          "title": "Luke Raley Could Be the Odd Man Out in Mariners' 2027 Roster ...",
+          "url": "https://sports.yahoo.com/articles/luke-raley-could-odd-man-021500536.html",
+          "snippet": "Luke Raley still offers left-handed power, but injuries, younger hitters and a shrinking role could make him a Mariners non-tender candidate."
+        },
+        {
+          "title": "Luke Raley Stats, WAR, Projections - OF | FanGraphs",
+          "url": "https://www.fangraphs.com/players/luke-raley/19354/stats/batting",
+          "snippet": "Luke Raley career batting: 4.8 WAR, .230/.313/.428, 63 HR, 113 wRC+. Batting stats, splits, game logs, contract and more on FanGraphs."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Canonical UK Limited\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Linux and cloud software"
+    },
+    "cloudflare limited": {
+      "sponsor_name": "Cloudflare Limited",
+      "status": "not_found",
+      "last_checked": "2026-12-02T21:02:06+00:00",
+      "candidate": null,
+      "alternatives": [],
+      "search_results": [
+        {
+          "title": "Convert acres to square feet - Unit Converter",
+          "url": "https://www.unitconverters.net/area/acres-to-square-feet.htm",
+          "snippet": "Instant free online tool for acre to square foot conversion or vice versa. The acre [ac] to square foot [ft^2] conversion table and conversion steps are also listed."
+        },
+        {
+          "title": "Acre - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Acre",
+          "snippet": "A square enclosing one acre is approximately 69.57 yards, or 208 feet 9 inches (63.61 metres), on a side. As a unit of measure, an acre has no prescribed shape; any area of 43,560 square feet is an acre."
+        },
+        {
+          "title": "How Many Square Feet in an Acre? - GeeksforGeeks",
+          "url": "https://www.geeksforgeeks.org/maths/how-many-square-feet-in-an-acre/",
+          "snippet": "There are 43,560 square feet in one acre. What Is an Acre? An acre is a unit of area measurement commonly used in the United States, the United Kingdom, and other countries that adhere to the Imperial system of measurement."
+        },
+        {
+          "title": "Acres to Square Feet - The Calculator Site",
+          "url": "https://www.thecalculatorsite.com/conversions/common/acres-square-feet.php",
+          "snippet": "1 acre = 43,560 square feet. As an example, your land could have a length of 208 feet and a width of 209 feet, giving a total area of 43,472 square feet, which would be just under 1 acre."
+        },
+        {
+          "title": "How Many Square Feet in an Acre? - unitexplained.com",
+          "url": "https://unitexplained.com/how-many-square-feet-in-an-acre/",
+          "snippet": "Understanding how many square feet in an acre is essential for anyone buying land, planning a construction project, or managing a property. The conversion is simple: 1 acre equals exactly 43,560 square feet."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Cloudflare Limited\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Networking and application security"
+    },
+    "datadog ireland limited": {
+      "sponsor_name": "Datadog Ireland Limited",
+      "status": "not_found",
+      "last_checked": "2026-12-02T21:02:09+00:00",
+      "candidate": null,
+      "alternatives": [],
+      "search_results": [
+        {
+          "title": "Tesco Pre Lit Green Christmas Tree 3ft - Tesco Groceries",
+          "url": "https://www.tesco.com/shop/en-GB/products/321368915",
+          "snippet": "Tesco Pre Lit Green Christmas Tree 3ft. Regular price £10, Clubcard price is £6.6 available until 2026-12-10, only available with Clubcard or Tesco app."
+        },
+        {
+          "title": "Tesco 6FT Pop Up Traditional Pre Lit Christmas Tree",
+          "url": "https://www.tesco.com/shop/en-GB/products/314239186",
+          "snippet": "T. 6FT POP UP PRE LIT LED GREEN TREE Get into the holiday spirit with our hassle-free Pop-Up Christmas trees! Simply unfold and set up - they're pre-lit and beautifully decorated! For indoor use only. Store in dry place Keep Away from Fire."
+        },
+        {
+          "title": "Artificial Christmas Trees - Tesco Groceries",
+          "url": "https://www.tesco.com/shop/en-GB/browse/parties-and-seasonal/seasonal-occasions-and-celebrations/christmas-and-new-year/artificial-christmas-trees",
+          "snippet": "My Christmas 4ft Slim Pre-Lit Christmas Tree with 120 LED Lights - Green FREE Courier Delivery by Mon 7 Dec. Sold by Marketplace seller. Triple Clubcard points More like this £39.99 £39.99/each"
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Datadog Ireland Limited\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Monitoring and observability SaaS"
+    },
+    "elasticsearch limited": {
+      "sponsor_name": "Elasticsearch Limited",
+      "status": "not_found",
+      "last_checked": "2026-12-02T21:02:11+00:00",
+      "candidate": null,
+      "alternatives": [],
+      "search_results": [
+        {
+          "title": "Dubai - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Dubai",
+          "snippet": "Dubai also hosts both the annual Dubai Tennis Championships and The Legends Rock Dubai tennis tournaments, as well as the Dubai Desert Classic golf tournament and the DP World Tour Championship, all of which attract sports stars from around the world."
+        },
+        {
+          "title": "Visit Dubai | Dubai Holidays 2026 / 2027 | Emirates Holidays",
+          "url": "https://www.emiratesholidays.com/gb_en/destination/middle-east/dubai",
+          "snippet": "From beaches that fringe the warm waters of the Arabian Gulf bathed in year-round sunshine, to the architectural marvels that punctuate the skyline and define the destination, Dubai is irresistibly dynamic, with some of the world’s most unique and modern attractions."
+        },
+        {
+          "title": "Visit Dubai – Official Tourism Guide to Dubai’s Attractions, Events ...",
+          "url": "https://www.visitdubai.com/",
+          "snippet": "Explore Dubai’s iconic landmarks, vibrant neighbourhoods, world-class shopping and rich cultural experiences. Plan your unforgettable journey with our comprehensive travel guide."
+        },
+        {
+          "title": "Dubai (city) | Geography, Country, Map, Airport, & History | Britannica",
+          "url": "https://www.britannica.com/place/Dubai-United-Arab-Emirates",
+          "snippet": "Dubai is a city in the United Arab Emirates and the capital of Dubai emirate, often regarded as the Middle East’s premier entrepot. It is a commercial hub with a large expatriate population."
+        },
+        {
+          "title": "United Arab Emirates travel advice - GOV.UK",
+          "url": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates",
+          "snippet": "FCDO travel advice for United Arab Emirates. Includes safety and security, insurance, entry requirements and legal differences."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Elasticsearch Limited\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Search and observability software"
+    },
+    "epic games uk ltd": {
+      "sponsor_name": "Epic Games UK Ltd",
+      "status": "candidate_found",
+      "last_checked": "2026-12-02T21:02:13+00:00",
+      "candidate": {
+        "candidate_url": "https://www.epicgames.com/site/home",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "epicgames.com",
+        "result_title": "Home - Epic Games",
+        "result_url": "https://www.epicgames.com/site/home",
+        "snippet": "We develop cutting-edge games and cross-platform game engine technology!",
+        "confidence": "low",
+        "confidence_score": 50,
+        "reasons": [
+          "company-name match: epic, games"
+        ]
+      },
+      "alternatives": [
+        {
+          "candidate_url": "https://store.epicgames.com/download",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "store.epicgames.com",
+          "result_title": "Download the Epic Games Launcher - Epic Games Store",
+          "result_url": "https://store.epicgames.com/download",
+          "snippet": "Download the Epic Games Launcher for PC, macOS, iPhone, and Android. Streamline your gaming experience with Epic Games today.",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: epic, games"
+          ]
+        },
+        {
+          "candidate_url": "https://www.epic.com",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "epic.com",
+          "result_title": "Epic | ...With the patient at the heart",
+          "result_url": "https://www.epic.com",
+          "snippet": "Founded in a basement in 1979, Epic develops software to help people get well, help people stay well, and help future generations be healthier.",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: epic",
+            "company token in host: epic"
+          ]
+        },
+        {
+          "candidate_url": "https://www.epicgames.com/site/home",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "epicgames.com",
+          "result_title": "Accueil - Epic Games",
+          "result_url": "https://www.epicgames.com/site/home",
+          "snippet": "We develop cutting-edge games and cross-platform game engine technology!",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: epic, games"
+          ]
+        }
+      ],
+      "search_results": [
+        {
+          "title": "Home - Epic Games",
+          "url": "https://www.epicgames.com/site/home",
+          "snippet": "We develop cutting-edge games and cross-platform game engine technology!"
+        },
+        {
+          "title": "Epic Login",
+          "url": "https://www.getepic.com/sign-in",
+          "snippet": "Epic is the leading digital reading platform—built on a collection of 40,000+ popular, high-quality books from 250+ of the world’s best publishers—that safely fuels curiosity and reading confidence for kids 12 and under."
+        },
+        {
+          "title": "Download the Epic Games Launcher - Epic Games Store",
+          "url": "https://store.epicgames.com/download?lang=en-US",
+          "snippet": "Download the Epic Games Launcher for PC, macOS, iPhone, and Android. Streamline your gaming experience with Epic Games today."
+        },
+        {
+          "title": "Epic | ...With the patient at the heart",
+          "url": "https://www.epic.com/",
+          "snippet": "Founded in a basement in 1979, Epic develops software to help people get well, help people stay well, and help future generations be healthier."
+        },
+        {
+          "title": "Accueil - Epic Games",
+          "url": "https://www.epicgames.com/site/home?lang=fr",
+          "snippet": "We develop cutting-edge games and cross-platform game engine technology!"
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Epic Games UK Ltd\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Game technology and developer platforms"
+    },
+    "okta uk ltd": {
+      "sponsor_name": "Okta UK Ltd",
+      "status": "not_found",
+      "last_checked": "2026-12-02T21:02:15+00:00",
+      "candidate": null,
+      "alternatives": [],
+      "search_results": [
+        {
+          "title": "Tesco Express stores - Tesco Groceries",
+          "url": "https://www.tesco.com/shop/en-GB/zone/express-stores",
+          "snippet": "Need some last-minute essentials? Your local Tesco Express is at hand. Just pop in for food, drinks, snacks, treats, and more. Find out what we’ve got in-store."
+        },
+        {
+          "title": "Beer - Lager - Tesco Groceries",
+          "url": "https://www.tesco.com/shop/en-GB/browse/groceries-and-essentials/drinks/beer-and-cider/beer-lager",
+          "snippet": "Offer valid for delivery from 03/11/2026 until 31/12/2026"
+        },
+        {
+          "title": "Hartshill Esso Express - Supermarket in Stoke-on-Trent | Tesco",
+          "url": "https://www.tesco.com/store-locator/stoke-on-trent/tesco-express-ba8b54a9-9d44-4962-9a4c-10bd951459f6",
+          "snippet": "About Tesco Hartshill Esso Express Need a quick bite for lunch or last-minute ingredients for dinner? Head to your local Tesco Express in Stoke-on-Trent, where you'll find fresh and frozen food, drinks, household essentials and more. So shop in-store and collect Clubcard points today."
+        },
+        {
+          "title": "Bakery - Tesco Groceries",
+          "url": "https://www.tesco.com/shop/en-GB/browse/groceries-and-essentials/bakery/all",
+          "snippet": "Tesco Bake at Home Part Baked Mini White Rolls 6 Pack 4.6 (197) More like this Any 2 for £2 Clubcard Price - Tesco Baguettes Or Petit Pain 2 Or 6 Pack Offer valid for delivery from 21/07/2026 until 21/07/2027 £1.35 £4.50/kg Add"
+        },
+        {
+          "title": "Londonderry Superstore | Tesco",
+          "url": "https://www.tesco.com/store-locator/londonderry/lisnagelvin-shopping-centre",
+          "snippet": "About Tesco Londonderry Lisnagelvin Superstore Looking for great-value groceries and household essentials? Head to your local Tesco Superstore in Londonderry, where you'll find a wide range of food and drinks, homeware and more. So shop in-store and collect Clubcard points today."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Okta UK Ltd\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Identity and access management SaaS"
+    },
+    "palo alto networks uk limited": {
+      "sponsor_name": "PALO ALTO NETWORKS (UK) LIMITED",
+      "status": "not_found",
+      "last_checked": "2026-12-02T21:02:17+00:00",
+      "candidate": null,
+      "alternatives": [],
+      "search_results": [
+        {
+          "title": "Daylyn Upshaw - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Daylyn_Upshaw",
+          "snippet": "Daylyn Upshaw ... Daylyn Upshaw is an American football wide receiver for the Miami Hurricanes."
+        },
+        {
+          "title": "Daylyn Upshaw - Football 2026-27 - Miami Hurricanes",
+          "url": "https://miamihurricanes.com/sports/football/roster/player/daylyn-upshaw",
+          "snippet": "After the workout, wide receivers coach Kevin Beard and wide receivers Vandrevius Jacobs and Daylyn Upshaw, along with defensive backs Dylan Day and Omar Thornton, shared their thoughts on the day."
+        },
+        {
+          "title": "Daylyn Upshaw, Miami, Wide Receiver - 247Sports",
+          "url": "https://247sports.com/player/daylyn-upshaw-46138504/",
+          "snippet": "2023: Second-leading receiver for a Phenix City Central squad that went 13-0 and won an Alabama 7A title. Played opposite of Auburn signee Cam Coleman and caught 59 passes for 1,185 yards (20.1..."
+        },
+        {
+          "title": "Daylyn Upshaw - Miami Hurricanes Wide Receiver - ESPN",
+          "url": "https://www.espn.com/college-football/player/_/id/5164365/daylyn-upshaw",
+          "snippet": "View the profile of Miami Hurricanes Wide Receiver Daylyn Upshaw on ESPN. Get the latest news, live stats and game highlights."
+        },
+        {
+          "title": "Daylyn Upshaw - Miami Hurricanes - Wide Receiver - On3.com",
+          "url": "https://www.on3.com/rivals/daylyn-upshaw-176252/",
+          "snippet": "Daylyn Upshaw is a Wide Receiver for the Miami Hurricanes. A former 3-star 2025 recruit. View stats, bio, NIL valuation, offers and news on On3."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"PALO ALTO NETWORKS (UK) LIMITED\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Cybersecurity software"
+    },
+    "red hat uk ltd": {
+      "sponsor_name": "Red Hat UK Ltd",
+      "status": "not_found",
+      "last_checked": "2026-12-02T21:02:19+00:00",
+      "candidate": null,
+      "alternatives": [],
+      "search_results": [
+        {
+          "title": "Forum Diabète - Symptômes et maladies courantes",
+          "url": "https://sante-medecine.journaldesfemmes.fr/forum/diabete-15",
+          "snippet": "Forum sur le diabète de type 1 et 2 : glycémie, insuline, régime alimentaire, complications, technologie (capteurs, pompes à insuline) et vie quotidienne avec le diabète. Entraide et partage d'expériences."
+        },
+        {
+          "title": "Témoignage appareil dentaire amovible - Journal des Femmes Santé",
+          "url": "https://sante-medecine.journaldesfemmes.fr/forum/affich-2277923-temoignage-appareil-dentaire-amovible",
+          "snippet": "Bonjour, Le but du forum est d'apporter des réponses simples et si possibles pratiques aux questions relatives à des problèmes de santé, mais ce n'est pas la vocation de Santé-Médecine d'offrir des espaces de type blog, témoignages, partage d'expériences etc.... Chaque cas étant particulier, tu risques en plus d'avoir des réponses complètement erronées. Avant de paniquer vois d ..."
+        },
+        {
+          "title": "Comment faire un malaise volontairement - Journal des Femmes Santé",
+          "url": "https://sante-medecine.journaldesfemmes.fr/forum/affich-1760907-comment-faire-un-malaise-volontairement",
+          "snippet": "Bonjour, je voulait savoir comment fais ton pour faire un malaise volontairement ?"
+        },
+        {
+          "title": "Forum Mariage - Journal des Femmes Santé",
+          "url": "https://sante-medecine.journaldesfemmes.fr/forum/mariage/forum-mariage-2000",
+          "snippet": "Forum Mariage Suivre Bienvenue sur le Forum Mariage : votre espace de partage et d'entraide pour préparer le plus beau jour de votre vie. Organisation, déco, robe, formalités administratives, relations familiales… Échangez avec d'autres futurs mariés, partagez vos idées et trouvez les conseils de la communauté pour organiser un mariage qui vous ressemble, sans stress et dans la joie ..."
+        },
+        {
+          "title": "Forum Famille - Journal des Femmes Santé",
+          "url": "https://sante-medecine.journaldesfemmes.fr/forum/maman/forum-famille-3000",
+          "snippet": "Bienvenue sur le Forum Famille : un espace chaleureux et bienveillant pour partager les joies, les doutes et les défis du quotidien en famille. Grossesse, bébé, enfance, adolescence, relations familiales, école… Que vous soyez parent, grand-parent ou futur parent, trouvez ici les conseils et le soutien d'une communauté qui vit les mêmes réalités que vous."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Red Hat UK Ltd\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Linux and cloud software"
+    },
+    "riot games services limited": {
+      "sponsor_name": "Riot Games Services Limited",
+      "status": "not_found",
+      "last_checked": "2026-12-02T21:02:21+00:00",
+      "candidate": null,
+      "alternatives": [],
+      "search_results": [
+        {
+          "title": "The Best Texas Hotels – Where To Stay in and around Texas, United States",
+          "url": "https://www.booking.com/region/us/texas.html",
+          "snippet": "Get great deals on hotels in Texas, United States. Book online, pay at the hotel. Read hotel reviews and choose the best hotel deal for your stay."
+        },
+        {
+          "title": "Hotels in Texas — Best Prices and Free Cancellation",
+          "url": "https://www.allhotelstexas.com/en/",
+          "snippet": "Top-rated hotels, great locations, and flexible options for every kind of trip. Experience the heart of the Lone Star State in Texas, where the big skies meet rugged landscapes and southern hospitality."
+        },
+        {
+          "title": "Texas Hotels: Compare Hotels in Texas from £15/night on KAYAK",
+          "url": "https://www.kayak.co.uk/Texas-United-States-Hotels.161.dr.html",
+          "snippet": "Looking for a hotel in Texas? Latest prices: Houston hotels from £15, San Antonio hotels from £27 and Austin hotels from £26. 2-star hotels from £15, 3 stars from £26 and 4 stars + from £43. Compare prices, reviews & photos of 71,193 hotels in Texas on KAYAK now."
+        },
+        {
+          "title": "10 Best Houston Hotels, United States (From $53) - Booking.com",
+          "url": "https://www.booking.com/city/us/houston.html",
+          "snippet": "Great savings on hotels in Houston, United States online. Good availability and great rates. Read hotel reviews and choose the best hotel deal for your stay."
+        },
+        {
+          "title": "THE 10 BEST Hotels in Texas 2026 (with Prices) - Tripadvisor",
+          "url": "https://www.tripadvisor.com/Hotels-g28964-Texas-Hotels.html",
+          "snippet": "View deals, see photos and read reviews for the best Texas hotels from travelers like you - then compare today's prices from up to 200 sites on Tripadvisor."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Riot Games Services Limited\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Game technology and online services"
+    },
+    "salesforce uk limited": {
+      "sponsor_name": "Salesforce UK Limited",
+      "status": "not_found",
+      "last_checked": "2026-12-02T21:02:24+00:00",
+      "candidate": null,
+      "alternatives": [],
+      "search_results": [
+        {
+          "title": "Book a free brakes check in Dartford | Fixter",
+          "url": "https://www.fixter.co.uk/brakes-check/dartford",
+          "snippet": "With Fixter, you can book your brakes check online and have your car picked up from your doorstep in Dartford, saving you time and hassle. We understand the importance of safe and efficient brakes, especially when navigating the busy streets of Dartford."
+        },
+        {
+          "title": "Free Brake Check - Halfords UK",
+          "url": "https://www.halfords.com/car-repairs/car-checks/free-brake-check-PRODUCTBRAKECHECK.html",
+          "snippet": "Why should brakes be checked regularly? Your brakes are the most important safety system of your car. They allow you to control the speed of your vehicle, bring it safely to a halt, and the brake pedal is the first pedal you will hit in an emergency. To put it simply - they are vital."
+        },
+        {
+          "title": "Free Car Checks - Halfords",
+          "url": "https://www.halfords.com/free-car-checks.html",
+          "snippet": "Free Brake Check A thorough check of all aspects of your braking system, including your brake pads, callipers, and more, carried out by our experts at your local Halfords garage."
+        },
+        {
+          "title": "Car Brakes | Free Brake Check | Formula One Autocentres",
+          "url": "https://www.f1autocentres.co.uk/car-brakes",
+          "snippet": "Got a problem with your car brakes and want it fixed fast? Call us! If you are experiencing any problems or have any concerns with your car brakes, our fully trained brake specialists will be happy to carry out a comprehensive brake inspection - completely free of charge!"
+        },
+        {
+          "title": "Book a free vehicle brake check online - same day ... - Protyre",
+          "url": "https://www.protyre.co.uk/garage-services/free-brake-check",
+          "snippet": "If you're unsure about the state of your brakes, book a free brake check today. Our friendly, expert technicians will check all aspects of your braking system to identify any issues and help you stay safe on the road."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Salesforce UK Limited\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Enterprise SaaS and CRM"
+    },
+    "sap uk limited": {
+      "sponsor_name": "SAP UK Limited",
+      "status": "candidate_found",
+      "last_checked": "2026-12-02T21:02:26+00:00",
+      "candidate": {
+        "candidate_url": "https://www.sap.com/index.html",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "sap.com",
+        "result_title": "SAP Software Solutions | Business Applications and Technology",
+        "result_url": "https://www.sap.com/index.html",
+        "snippet": "Explore market-leading software and technology from SAP. Become an intelligent, sustainable enterprise with the best in cloud, platform, and sustainability solutions – no matter your industry or size.",
+        "confidence": "low",
+        "confidence_score": 50,
+        "reasons": [
+          "company-name match: sap",
+          "company token in host: sap"
+        ]
+      },
+      "alternatives": [
+        {
+          "candidate_url": "https://support.sap.com/en/index.html",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "support.sap.com",
+          "result_title": "SAP Support Portal Home",
+          "result_url": "https://support.sap.com/en/index.html",
+          "snippet": "Log into SAP for Me to manage your SAP products or get support. Use the quick links below for direct access to specific tasks.",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: sap",
+            "company token in host: sap"
+          ]
+        },
+        {
+          "candidate_url": "https://www.sap.com/about/what-is-sap.html",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "sap.com",
+          "result_title": "What is SAP? Definition, Meaning, ERP, and AI",
+          "result_url": "https://www.sap.com/about/what-is-sap.html",
+          "snippet": "SAP is best known today for enterprise resource planning (ERP) software, cloud business applications, and AI-powered business solutions that help organizations make better decisions, automate work, and adapt to changing business conditions.",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: sap",
+            "company token in host: sap"
+          ]
+        },
+        {
+          "candidate_url": "https://account.sap.com/login",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "account.sap.com",
+          "result_title": "SAP Account Manager | Sign in",
+          "result_url": "https://account.sap.com/login",
+          "snippet": "© 2026 SAP SE or an SAP affiliate company. All rights reserved.",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: sap",
+            "company token in host: sap"
+          ]
+        }
+      ],
+      "search_results": [
+        {
+          "title": "SAP Software Solutions | Business Applications and Technology",
+          "url": "https://www.sap.com/index.html",
+          "snippet": "Explore market-leading software and technology from SAP. Become an intelligent, sustainable enterprise with the best in cloud, platform, and sustainability solutions – no matter your industry or size."
+        },
+        {
+          "title": "SAP Support Portal Home",
+          "url": "https://support.sap.com/en/index.html",
+          "snippet": "Log into SAP for Me to manage your SAP products or get support. Use the quick links below for direct access to specific tasks."
+        },
+        {
+          "title": "SAP - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/SAP",
+          "snippet": "Founded in 1972 by five former IBM engineers, it now has offices in 78 countries [6] and 110,000 employees. [7][8] It ranks in the top 10 of publicly traded software companies and is the largest in Europe. [9] SAP is a component of the DAX and Euro Stoxx 50 stock market indices. [10]"
+        },
+        {
+          "title": "What is SAP? Definition, Meaning, ERP, and AI",
+          "url": "https://www.sap.com/about/what-is-sap.html",
+          "snippet": "SAP is best known today for enterprise resource planning (ERP) software, cloud business applications, and AI-powered business solutions that help organizations make better decisions, automate work, and adapt to changing business conditions."
+        },
+        {
+          "title": "SAP Account Manager | Sign in",
+          "url": "https://account.sap.com/login",
+          "snippet": "© 2026 SAP SE or an SAP affiliate company. All rights reserved."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"SAP UK Limited\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Enterprise SaaS and business applications"
+    },
+    "scale ai limited": {
+      "sponsor_name": "Scale AI Limited",
+      "status": "not_found",
+      "last_checked": "2026-12-02T21:02:28+00:00",
+      "candidate": null,
+      "alternatives": [],
+      "search_results": [
+        {
+          "title": "Official Philadelphia Phillies Website | MLB.com",
+          "url": "https://www.mlb.com/phillies",
+          "snippet": "The official website of the Philadelphia Phillies with the most up-to-date information on news, tickets, schedule, stadium, roster, rumors, scores, and stats."
+        },
+        {
+          "title": "All-time Rosters | Philadelphia Phillies - MLB.com",
+          "url": "https://www.mlb.com/phillies/history/all-time-rosters",
+          "snippet": "All-time Rosters All-time Stats For every statistical category, review the all-time leaders and overall numbers for every player to wear a Phillies uniform."
+        },
+        {
+          "title": "The Official Online Auction Site of the Philadelphia Phillies ...",
+          "url": "https://phillies.auctions.mlb.com/",
+          "snippet": "Bid on or buy AUTHENTICATED, autographed Philadelphia Phillies memorabilia from the official, online auction site of the Philadelphia Phillies"
+        },
+        {
+          "title": "Philadelphia Phillies",
+          "url": "https://baseballsavant.mlb.com/team/143",
+          "snippet": "Philadelphia Phillies Statcast, Visuals & Advanced Metrics | MLB.com"
+        },
+        {
+          "title": "You and a Friend Included in the 2018 Phillies Team Photo",
+          "url": "https://auctions.mlb.com/you-and-a-friend-included-in-the-2018-phillies-team/isynmv1/aucd/168213",
+          "snippet": "Phillies Charities, Inc., the charitable arm of the Phillies organization, makes gifts to charitable organizations that serve a wide variety of needs, primarily in Pennsylvania, New Jersey and ..."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Scale AI Limited\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Enterprise AI platform"
+    },
+    "snowflake computing u k limited": {
+      "sponsor_name": "Snowflake Computing U.K. Limited",
+      "status": "not_found",
+      "last_checked": "2026-12-02T21:02:30+00:00",
+      "candidate": null,
+      "alternatives": [],
+      "search_results": [
+        {
+          "title": "United Kingdom locations - ConocoPhillips Careers",
+          "url": "https://careers.conocophillips.com/locations/united-kingdom/united-kingdom-locations/",
+          "snippet": "Teesside ConocoPhillips (UK) Teesside Operator Limited Teesside Operations Seal Sands Middlesbrough TS2 1UH UK Tel +44 1642 544 373 Our Teesside Operations work in collaboration with our offices in Norway. The facility is a crude oil reception, storage and trans-shipment installation."
+        },
+        {
+          "title": "Conoco Phillips Petroleum, Seal Sands, Middlesbrough, TS2 1UH",
+          "url": "https://www.ukpostcodecheck.com/address/26bb5ec7/conoco-phillips-petroleum_seal-sands_middlesbrough_ts2-1uh",
+          "snippet": "This address belongs to Conoco Phillips Petroleum in the street of Seal Sands in the city of Middlesbrough. The postcode for this property is TS2 1UH. Conoco Phillips Petroleum, Seal Sands is about 5m above sea level. It is situated at an approximate latitude and longitude of 54.616315, -1.170792."
+        },
+        {
+          "title": "CONOCOPHILLIPS (U.K.) TEESSIDE OPERATOR LIMITED",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/11760664",
+          "snippet": "CONOCOPHILLIPS (U.K.) TEESSIDE OPERATOR LIMITED - Free company information from Companies House including registered office address, filing history, accounts, annual return, officers,..."
+        },
+        {
+          "title": "Teesside Terminal | ConocoPhillips United Kingdom",
+          "url": "https://www.conocophillips.co.uk/our-operations/teesside-terminal/",
+          "snippet": "Crude oil and natural gas liquids from the J-Block and Greater Ekofisk Area fields are delivered to Teesside as well as third party volumes from other areas of the North Sea."
+        },
+        {
+          "title": "Our operations - ConocoPhillips United Kingdom",
+          "url": "https://www.conocophillips.co.uk/our-operations/",
+          "snippet": "In the UK ConocoPhillips has an office at Angel Court in London and is operator of the Teesside Terminal at Seal Sands in Middlesbrough."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Snowflake Computing U.K. Limited\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Data platform and cloud software"
+    },
+    "stripe payments uk ltd": {
+      "sponsor_name": "Stripe Payments UK Ltd",
+      "status": "candidate_found",
+      "last_checked": "2026-12-02T21:02:32+00:00",
+      "candidate": {
+        "candidate_url": "https://dashboard.stripe.com/login",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "dashboard.stripe.com",
+        "result_title": "Stripe Login | Sign in to the Stripe Dashboard",
+        "result_url": "https://dashboard.stripe.com/login",
+        "snippet": "Sign in to the Stripe Dashboard to manage business payments and operations in your account. Manage payments and refunds, respond to disputes and more.",
+        "confidence": "medium",
+        "confidence_score": 65,
+        "reasons": [
+          "company-name match: stripe, payments",
+          "company token in host: stripe"
+        ]
+      },
+      "alternatives": [
+        {
+          "candidate_url": "https://stripe.com",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "stripe.com",
+          "result_title": "Stripe | Financial Infrastructure to Grow Your Revenue",
+          "result_url": "https://stripe.com",
+          "snippet": "Stripe is a financial services platform that helps all types of businesses accept payments, build flexible billing models, and manage money movement.",
+          "confidence": "medium",
+          "confidence_score": 65,
+          "reasons": [
+            "company-name match: stripe, payments",
+            "company token in host: stripe"
+          ]
+        },
+        {
+          "candidate_url": "https://stripe.com/gb",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "stripe.com",
+          "result_title": "Stripe | Financial Infrastructure to Grow Your Revenue",
+          "result_url": "https://stripe.com/gb",
+          "snippet": "Stripe is a financial services platform that helps all types of businesses accept payments, build flexible billing models and manage money movement.",
+          "confidence": "medium",
+          "confidence_score": 65,
+          "reasons": [
+            "company-name match: stripe, payments",
+            "company token in host: stripe"
+          ]
+        },
+        {
+          "candidate_url": "https://dashboard.stripe.com/register",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "dashboard.stripe.com",
+          "result_title": "Sign up and create a Stripe account | Stripe",
+          "result_url": "https://dashboard.stripe.com/register",
+          "snippet": "Sign up to quickly create a new Stripe account today and get started accepting payments in minutes.",
+          "confidence": "medium",
+          "confidence_score": 65,
+          "reasons": [
+            "company-name match: stripe, payments",
+            "company token in host: stripe"
+          ]
+        }
+      ],
+      "search_results": [
+        {
+          "title": "Stripe Login | Sign in to the Stripe Dashboard",
+          "url": "https://dashboard.stripe.com/login?locale=en-GB",
+          "snippet": "Sign in to the Stripe Dashboard to manage business payments and operations in your account. Manage payments and refunds, respond to disputes and more."
+        },
+        {
+          "title": "Stripe | Financial Infrastructure to Grow Your Revenue",
+          "url": "https://stripe.com/",
+          "snippet": "Stripe is a financial services platform that helps all types of businesses accept payments, build flexible billing models, and manage money movement."
+        },
+        {
+          "title": "Stripe | Financial Infrastructure to Grow Your Revenue",
+          "url": "https://stripe.com/gb",
+          "snippet": "Stripe is a financial services platform that helps all types of businesses accept payments, build flexible billing models and manage money movement."
+        },
+        {
+          "title": "Stripe, LLC - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Stripe,_Inc.",
+          "snippet": "Stripe is the largest privately owned financial technology company, with a valuation of about $159 billion and over $1.9 trillion in payment volume processed in 2025, processing transactions for 5 million businesses in that year. [6]"
+        },
+        {
+          "title": "Sign up and create a Stripe account | Stripe",
+          "url": "https://dashboard.stripe.com/register",
+          "snippet": "Sign up to quickly create a new Stripe account today and get started accepting payments in minutes."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Stripe Payments UK Ltd\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Payments APIs and financial technology"
+    },
+    "tiktok information technologies uk limited": {
+      "sponsor_name": "TikTok Information Technologies UK Limited",
+      "status": "candidate_found",
+      "last_checked": "2026-12-02T21:02:34+00:00",
+      "candidate": {
+        "candidate_url": "https://www.tiktok.com",
+        "candidate_type": "company_site",
+        "ats": "unknown",
+        "ats_board": "",
+        "official_domain": "tiktok.com",
+        "result_title": "TikTok - Make Your Day",
+        "result_url": "https://www.tiktok.com",
+        "snippet": "TikTok - trends start here. On a device or on the web, viewers can watch and discover millions of personalized short videos. Download the app to get started.",
+        "confidence": "low",
+        "confidence_score": 50,
+        "reasons": [
+          "company-name match: tiktok",
+          "company token in host: tiktok"
+        ]
+      },
+      "alternatives": [
+        {
+          "candidate_url": "https://www.tiktok.com/fr",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "tiktok.com",
+          "result_title": "TikTok - Make Your Day",
+          "result_url": "https://www.tiktok.com/fr",
+          "snippet": "TikTok - les tendances commencent ici. Sur ton appareil ou sur le Web, les spectateurs peuvent regarder et découvrir des millions de vidéos courtes personnalisées. Télécharge l'application pour démarrer.",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: tiktok",
+            "company token in host: tiktok"
+          ]
+        },
+        {
+          "candidate_url": "https://m.tiktok.com/signup/phone-or-email/phone",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "m.tiktok.com",
+          "result_title": "TikTok",
+          "result_url": "https://m.tiktok.com/signup/phone-or-email/phone",
+          "snippet": "AzərbaycanBahasa IndonesiaBahasa MelayuBasa JawaCatalàCebuanoČeštinaDanskDeutschEestiEnglish (UK)English (US)EspañolEspañol (Latinoamérica ...",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: tiktok",
+            "company token in host: tiktok"
+          ]
+        },
+        {
+          "candidate_url": "https://www.tiktok.com/login",
+          "candidate_type": "company_site",
+          "ats": "unknown",
+          "ats_board": "",
+          "official_domain": "tiktok.com",
+          "result_title": "Log in - TikTok",
+          "result_url": "https://www.tiktok.com/login",
+          "snippet": "Log in or sign up for an account on TikTok. Start watching to discover real people and real videos that will make your day.",
+          "confidence": "low",
+          "confidence_score": 50,
+          "reasons": [
+            "company-name match: tiktok",
+            "company token in host: tiktok"
+          ]
+        }
+      ],
+      "search_results": [
+        {
+          "title": "TikTok - Make Your Day",
+          "url": "https://www.tiktok.com/",
+          "snippet": "TikTok - trends start here. On a device or on the web, viewers can watch and discover millions of personalized short videos. Download the app to get started."
+        },
+        {
+          "title": "TikTok - Make Your Day",
+          "url": "https://www.tiktok.com/fr/",
+          "snippet": "TikTok - les tendances commencent ici. Sur ton appareil ou sur le Web, les spectateurs peuvent regarder et découvrir des millions de vidéos courtes personnalisées. Télécharge l'application pour démarrer."
+        },
+        {
+          "title": "TikTok: What It Is, How It Works, and Why It's Popular",
+          "url": "https://www.investopedia.com/what-is-tiktok-4588933",
+          "snippet": "TikTok’s algorithm-driven feed and short-form video format have reshaped how users discover content, making it one of the most influential platforms in social media and digital marketing."
+        },
+        {
+          "title": "TikTok - YouTube",
+          "url": "https://www.youtube.com/tiktok",
+          "snippet": "Through her warm and relatable content, Babs shares lessons and traditions drawn from her experiences as a mother, grandmother and former educator. Discover more:..."
+        },
+        {
+          "title": "TikTok",
+          "url": "https://m.tiktok.com/signup/phone-or-email/phone",
+          "snippet": "AzərbaycanBahasa IndonesiaBahasa MelayuBasa JawaCatalàCebuanoČeštinaDanskDeutschEestiEnglish (UK)English (US)EspañolEspañol (Latinoamérica ..."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"TikTok Information Technologies UK Limited\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Consumer and enterprise technology"
+    },
+    "veeva systems uk ltd": {
+      "sponsor_name": "Veeva Systems UK Ltd",
+      "status": "not_found",
+      "last_checked": "2026-12-02T21:02:36+00:00",
+      "candidate": null,
+      "alternatives": [],
+      "search_results": [
+        {
+          "title": "Visiter les environs de Bangkok, Voyage en Thaïlande",
+          "url": "https://www.routard.com/fr/guide/asie/thailande/environs-de-bangkok",
+          "snippet": "Que faire Environs de Bangkok : visitez les plus beaux endroits Environs de Bangkok, préparez votre voyage et vos vacances (hébergement, location, transport, activités)."
+        },
+        {
+          "title": "Compagnies aériennes pour Bangkok - Thaïlande - Routard.com",
+          "url": "https://www.routard.com/forums/t/compagnies-aeriennes-pour-bangkok/301906",
+          "snippet": "Bonjour, Je souhaite me rendre à Bangkok en février 2023 et c’est un vrai casse tête pour trouver un vol car les avis sont vraiment pas terribles ( vols annulés, correspondances loupées ..."
+        },
+        {
+          "title": "Sujets Récents sur Thaïlande - Forums Routard.com",
+          "url": "https://www.routard.com/forums/c/thailande/44",
+          "snippet": "Des formalités d’entrées aux plus belles plages, la communauté répond à toutes vos questions."
+        },
+        {
+          "title": "Thaïlande : quelle île choisir - Routard.com",
+          "url": "https://www.routard.com/fr/mag/dossier/a/thailande-quelle-ile-choisir",
+          "snippet": "Accessible en 3 h depuis Bangkok, cette petite île jouit d’une ambiance plutôt familiale, en dépit du développement touristique, avec une douzaine de plages de sable blanc fin et des ..."
+        },
+        {
+          "title": "Où s'arrêter sur la route entre Chiang Mai et Bangkok?",
+          "url": "https://www.routard.com/forums/t/ou-sarreter-sur-la-route-entre-chiang-mai-et-bangkok/404310",
+          "snippet": "Bonjour, je vais descendre de Chiang Mai vers Bangkok et j’aimerais savoir ce qui peut etre intéressant de visiter en + de Sukothai entre ces 2 grandes villes. Je souhaiterais me deplacer en ..."
+        }
+      ],
+      "verification_status": "needs_human_review",
+      "search_query": "\"Veeva Systems UK Ltd\" official company website careers jobs",
+      "search_provider": "Bing RSS (public, no API key)",
+      "priority": "high",
+      "sector_hint": "Enterprise SaaS"
+    }
+  },
+  "register_file": "SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv"
 }
