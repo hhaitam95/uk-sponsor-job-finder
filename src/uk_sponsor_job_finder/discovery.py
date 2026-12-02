@@ -98,7 +98,11 @@ def free_search(query: str) -> list[dict[str, str]]:
             "url": item.findtext("link", default="").strip(),
             "snippet": item.findtext("description", default="").strip(),
         })
-    return [item for item in results if item["url"]]
+    return parse_rss_results(payload)
+
+
+def parse_rss_results(payload: bytes) -> list[dict[str, str]]:
+    """Parse RSS result items from a search-engine response."""
 
 
 def detect_ats(url: str) -> tuple[str, str]:
@@ -251,7 +255,7 @@ def discover_register(
     limit: int = 25,
     recheck_days: int = 30,
     refresh: bool = False,
- ) -> tuple[int, int]:
+) -> tuple[int, int]:
     state_file = Path(state_path)
     output_file = Path(output_path)
     state = load_json(state_file, {"checked": {}})
