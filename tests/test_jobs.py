@@ -153,3 +153,7 @@ def test_jsonld_crawler_avoids_external_hosts(monkeypatch):
 
     assert jobs.fetch_jsonld_site({"company_name": "Acme", "careers_url": root_url}) == []
     assert requested == [root_url]
+
+
+def test_strip_html_collapses_whitespace():
+    assert jobs.strip_html("<p>  Support   REST APIs </p>") == "Support REST APIs"
