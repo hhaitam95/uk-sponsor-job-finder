@@ -1,0 +1,46 @@
+name: Daily Sponsor Job Scan
+
+on:
+  schedule:
+    - cron: "25 7 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install package
+        run: python -m pip install -e .
+      - name: Export London sponsor register
+        run: |
+          sponsor-jobs filter-sponsors \
+            --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
+            --out reports/london-skilled-worker-a-sponsors.csv
+          sponsor-jobs build-queue \
+            --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
+            --out reports/london-sponsor-careers-queue.csv
+      - name: Scan mapped careers feeds
+        continue-on-error: true
+        run: |
+          sponsor-jobs scan-jobs \
+            --sources data/career_sources.json \
+            --profile config/job_profile.json \
+            --out reports/matching-jobs.json \
+            --csv reports/matching-jobs.csv
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: london-sponsor-job-report-${{ github.run_id }}
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 30
