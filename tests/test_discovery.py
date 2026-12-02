@@ -75,3 +75,22 @@ def test_parses_public_rss_search_results_without_api_key():
 def test_empty_rss_feed_returns_no_results():
     payload = b"""<?xml version="1.0"?><rss version="2.0"><channel /></rss>"""
     assert parse_rss_results(payload) == []
+
+
+
+def test_detects_workable_public_career_board():
+    ats, board = detect_ats("https://apply.workable.com/example/jobs/123")
+    assert ats == "workable"
+    assert board == "example"
+
+
+def test_detects_teamtailor_career_board():
+    ats, board = detect_ats("https://example.teamtailor.com/jobs")
+    assert ats == "teamtailor"
+    assert board == "example"
+
+
+def test_detects_recruitee_career_board():
+    ats, board = detect_ats("https://example.recruitee.com/o/technical-support")
+    assert ats == "recruitee"
+    assert board == "example"
