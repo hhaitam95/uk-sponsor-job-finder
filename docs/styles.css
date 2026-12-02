@@ -1,0 +1,38 @@
+:root {
+  --ink: #172033;
+  --muted: #64748b;
+  --line: #e8edf3;
+  --surface: #ffffff;
+  --page: #f5f7fb;
+  --accent: #3156a6;
+}
+body { background: var(--page); color: var(--ink); }
+.page-shell { max-width: 1440px; }
+.navbar .page-shell { padding-left: 1.25rem; padding-right: 1.25rem; }
+.eyebrow { color: var(--accent); font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.stat-card { background: var(--surface); border: 1px solid var(--line); border-radius: .85rem; padding: 1rem 1.1rem; box-shadow: 0 2px 10px rgba(23,32,51,.035); }
+.stat-label { color: var(--muted); font-size: .78rem; font-weight: 600; }
+.stat-number { font-size: 1.75rem; font-weight: 750; line-height: 1.2; margin-top: .35rem; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.card { border-radius: .9rem; }
+.table { --bs-table-bg: transparent; }
+.table thead th { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; border-bottom-color: var(--line); }
+.table td { border-bottom-color: var(--line); }
+.directory-table { min-width: 760px; }
+.filters { min-width: min(100%, 520px); }
+.filters input { min-width: 240px; }
+.filters select { min-width: 190px; }
+.score-pill { display: inline-flex; align-items: center; padding: .3rem .55rem; background: #eaf0ff; color: #23458f; font-size: .78rem; font-weight: 700; border-radius: 999px; white-space: nowrap; }
+.job-detail-row td { padding-top: 0; border-top: 0; }
+.review-list { display: grid; gap: .75rem; }
+.review-item { display: flex; flex-direction: column; justify-content: space-between; gap: .75rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.review-item:last-child { border-bottom: 0; padding-bottom: 0; }
+a { text-decoration: none; }
+a:hover { text-decoration: underline; }
+@media (min-width: 768px) {
+  .review-item { flex-direction: row; align-items: center; }
+}
+@media (max-width: 575.98px) {
+  .navbar-text { display: none; }
+  .filters { min-width: 100%; }
+  .filters input, .filters select { min-width: 100%; }
+}
