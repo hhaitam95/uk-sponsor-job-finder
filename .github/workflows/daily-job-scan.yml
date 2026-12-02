@@ -1,9 +1,6 @@
 name: Daily Sponsor Job Scan
 
 on:
-  push:
-    paths:
-      - "data/career_sources.json"
   schedule:
     - cron: "25 7 * * 1-5"
   workflow_dispatch:
