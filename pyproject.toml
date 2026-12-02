@@ -12,6 +12,9 @@ license = { text = "MIT" }
 authors = [{ name = "Haitam Hamdan" }]
 dependencies = []
 
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
 [project.scripts]
 sponsor-jobs = "uk_sponsor_job_finder.cli:main"
 
