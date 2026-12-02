@@ -34,11 +34,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      pages_artifact_name: ${{ steps.pages_artifact_name.outputs.name }}
     env:
       DISCOVERY_LIMIT: ${{ inputs.search_limit || '35' }}
       DISCOVERY_REFRESH: ${{ inputs.refresh_discovery || false }}
@@ -144,19 +143,15 @@ jobs:
         with:
           enablement: true
 
+      - name: Set Pages artifact name
+        id: pages_artifact_name
+        run: echo "name=github-pages-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
-          # A rerun creates another artifact in the same workflow run. Use a
-          # unique name per attempt so deploy-pages never sees ambiguous files.
-          name: github-pages-${{ github.run_attempt }}
+          name: ${{ steps.pages_artifact_name.outputs.name }}
           path: docs
-
-      - name: Deploy website
-        id: deployment
-        uses: actions/deploy-pages@v4
-        with:
-          artifact_name: github-pages-${{ github.run_attempt }}
 
       - name: Upload downloadable reports
         if: always()
@@ -166,3 +161,20 @@ jobs:
           path: reports/
           if-no-files-found: warn
           retention-days: 30
+
+  deploy:
+    # Wait until the build job (including artifact finalisation) is complete.
+    # This avoids deploy-pages racing the upload in the same job. Failed
+    # deployments can now be retried without repeating the vacancy searches.
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          # Reuse the name emitted by the successful build, even on a deploy-only retry.
+          artifact_name: ${{ needs.build.outputs.pages_artifact_name }}
