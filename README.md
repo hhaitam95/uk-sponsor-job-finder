@@ -41,23 +41,13 @@ A hand-reviewed starter shortlist of technology, SaaS, AI, gaming, fintech, and 
 
 ## Careers-page discovery
 
-The Home Office register contains legal entity names, not reliable brand names or careers URLs. The discovery system therefore uses a web search provider to find likely official websites, careers pages and recruitment-board URLs.
+The Home Office register contains legal entity names, not reliable brand names or careers URLs. The discovery system uses the public RSS-formatted Bing search page to find likely official websites, careers pages and recruitment-board URLs. It requires no API key, account, subscription or paid service.
 
-### Configure web search
-
-Create a Brave Search API key and add it to the repository as an Actions secret:
-
-1. Open the repository's **Settings → Secrets and variables → Actions**.
-2. Create a repository secret named `BRAVE_SEARCH_API_KEY`.
-3. Paste the API key as its value.
-
-The discovery module calls Brave's Web Search API using the `X-Subscription-Token` header. See the [official Brave Search API documentation](https://api-dashboard.search.brave.com/documentation/services/web-search).
-
-Without this secret, the scheduled workflow still builds the dashboard and scans configured job feeds, but it skips new web searches and preserves previously discovered candidates.
+This is a best-effort use of a public search page, **not a supported search API**. Search engines may throttle automated traffic or change the feed format without notice. If that happens, the workflow keeps cached discoveries, reports the search errors and still builds the website.
 
 ### How discovery works
 
-- Each weekday run searches up to 50 London sponsor entities that do not already have a configured source and have not been searched in the previous 30 days.
+- Each weekday run searches up to 20 London sponsor entities that do not already have a configured source and have not been searched in the previous 30 days.
 - The curated high-priority technology, SaaS, AI, fintech and gaming employers in `data/priority_sponsors.csv` are researched before the rest of the register.
 - Use the manual workflow input to change the batch size or force a recheck.
 - Search results are ranked using company-name matches, careers-page signals, and known ATS domains.
@@ -128,10 +118,10 @@ sponsor-jobs scan-jobs \\
   --csv reports/matching-jobs.csv
 ```
 
-Run discovery (requires `BRAVE_SEARCH_API_KEY` in the environment):
+Run free public-search discovery (no API key required):
 
 ```bash
-BRAVE_SEARCH_API_KEY=your-key python -m uk_sponsor_job_finder.discovery \\
+python -m uk_sponsor_job_finder.discovery \\
   --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \\
   --state data/discovery_state.json \\
   --out docs/data/discovery-candidates.json \\
@@ -157,7 +147,7 @@ The `London Sponsor Job Finder` workflow runs on weekdays and can also be starte
 1. Runs the Python test suite.
 2. Exports all London A-rated Skilled Worker sponsors.
 3. Scans the configured public careers feeds.
-4. Searches a batch of not-yet-researched sponsor entities (when the Brave API secret is configured).
+4. Searches a batch of not-yet-researched sponsor entities (using a free public RSS search page (no secret required)).
 5. Rebuilds the site data and commits refreshed discovery state.
 6. Deploys the Bootstrap website to GitHub Pages.
 7. Uploads downloadable CSV reports as a workflow artifact.
@@ -167,7 +157,7 @@ The manual workflow supports a configurable discovery batch size and a force-ref
 ## Current limitations
 
 - Sponsor register entries are legal entities, not necessarily public brands or the employing entity for every vacancy.
-- Search discovery is heuristic and requires a human to confirm a candidate before it becomes an active scan source.
+- Search discovery uses a public RSS search page rather than a paid search API. It is best-effort, may be throttled or change without notice, and requires a human to confirm a candidate before it becomes an active scan source.
 - Only a subset of common ATS platforms have structured feed adapters. Some career sites are dynamic or block automated access.
 - A vacancy appearing at a company does not mean that the employer will sponsor that particular role.
 - The scanner does not infer a SOC code or determine immigration eligibility. That requires reviewing the actual role and current UK immigration rules.
