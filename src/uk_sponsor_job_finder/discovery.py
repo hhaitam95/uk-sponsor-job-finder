@@ -1,4 +1,4 @@
-"""Discover candidate employer websites and careers pages using Brave Search.
+"""Discover candidate employer websites and careers pages using public web search.
 
 Results are deliberately unverified: the Home Office register lists legal entities,
 while a search result may represent a parent brand, affiliate, or unrelated namesake.
@@ -9,20 +9,20 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import os
 import re
 import sys
 import time
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import parse_qs, quote, urlencode, urlsplit, urlunsplit
+from urllib.parse import urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
 from .sponsors import filter_sponsor_rows, read_register
 
 USER_AGENT = "LondonSponsorJobFinder/0.2 (+https://github.com/hhaitam95/uk-sponsor-job-finder)"
-SEARCH_ENDPOINT = "https://api.search.brave.com/res/v1/web/search"
+SEARCH_ENDPOINT = "https://www.bing.com/search"
 ATS_HOSTS = {
     "greenhouse": {"boards.greenhouse.io", "job-boards.greenhouse.io"},
     "lever": {"jobs.lever.co"},
@@ -67,32 +67,38 @@ def meaningful_tokens(company_name: str) -> list[str]:
     ]
 
 
-def _json_request(url: str, *, headers: dict[str, str], body: dict | None = None) -> dict:
-    data = json.dumps(body).encode("utf-8") if body is not None else None
-    request = Request(url, data=data, headers=headers, method="POST" if data else "GET")
-    with urlopen(request, timeout=30) as response:
-        return json.loads(response.read().decode("utf-8", errors="replace"))
+def free_search(query: str) -> list[dict[str, str]]:
+    """Fetch public Bing RSS search results without an API key or paid service.
 
-
-def brave_search(query: str, api_key: str) -> list[dict[str, str]]:
-    params = urlencode({"q": query, "count": 10, "country": "GB", "search_lang": "en"})
-    payload = _json_request(
+    This is a best-effort use of the public RSS-formatted search page, not a
+    supported search API. It can be throttled or change without notice.
+    """
+    params = urlencode({
+        "q": query,
+        "format": "rss",
+        "count": 10,
+        "cc": "gb",
+        "setlang": "en-GB",
+    })
+    request = Request(
         f"{SEARCH_ENDPOINT}?{params}",
         headers={
-            "X-Subscription-Token": api_key,
-            "Accept": "application/json",
             "User-Agent": USER_AGENT,
+            "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
         },
     )
-    return [
-        {
-            "title": str(item.get("title", "")),
-            "url": str(item.get("url", "")),
-            "snippet": str(item.get("description", "")),
-        }
-        for item in (payload.get("web") or {}).get("results", [])
-        if item.get("url")
-    ]
+    with urlopen(request, timeout=30) as response:
+        payload = response.read()
+
+    root = ET.fromstring(payload)
+    results = []
+    for item in root.findall(".//item"):
+        results.append({
+            "title": item.findtext("title", default="").strip(),
+            "url": item.findtext("link", default="").strip(),
+            "snippet": item.findtext("description", default="").strip(),
+        })
+    return [item for item in results if item["url"]]
 
 
 def detect_ats(url: str) -> tuple[str, str]:
@@ -139,8 +145,14 @@ def _candidate_for_result(company_name: str, result: dict[str, str]) -> dict | N
     career_signal = any(term in path_text or term in title.casefold() for term in CAREER_TERMS)
     tokens = meaningful_tokens(company_name)
     haystack = " ".join((host, path_text, title.casefold(), snippet.casefold()))
-    matched_tokens = [token for token in tokens if token in haystack]
-    host_match = [token for token in tokens if token in host]
+    matched_tokens = [
+        token for token in tokens
+        if re.search(rf"\b{re.escape(token)}\b", haystack)
+    ]
+    host_match = [
+        token for token in tokens
+        if re.search(rf"\b{re.escape(token)}\b", host)
+    ]
 
     # Relevance is intentionally conservative. A generic search result must not
     # become a company mapping merely because the sponsor name is common.
@@ -239,9 +251,7 @@ def discover_register(
     limit: int = 25,
     recheck_days: int = 30,
     refresh: bool = False,
-    api_key: str | None = None,
-) -> tuple[int, int]:
-    key = api_key or os.environ.get("BRAVE_SEARCH_API_KEY", "")
+ ) -> tuple[int, int]:
     state_file = Path(state_path)
     output_file = Path(output_path)
     state = load_json(state_file, {"checked": {}})
@@ -284,27 +294,23 @@ def discover_register(
 
     attempted = 0
     errors = 0
-    if not key:
-        print(
-            "No BRAVE_SEARCH_API_KEY configured; discovery was skipped. "
-            "Existing cached candidates are preserved.",
-            file=sys.stderr,
-        )
-    else:
-        for _, name in sorted(pending, key=lambda item: (item[0], item[1].casefold()))[:max(0, limit)]:
-            query = f'"{name}" official company website careers jobs'
-            try:
-                results = brave_search(query, key)
-                record = discover_one(name, results)
-                record["search_query"] = query
-                record.update(priority_metadata.get(normalise(name), {}))
-                checked[normalise(name)] = record
-                attempted += 1
-                print(f"[{record['status']}] {name}")
-                time.sleep(0.25)
-            except (HTTPError, URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
-                errors += 1
-                print(f"[WARN] {name}: {exc}", file=sys.stderr)
+    for _, name in sorted(pending, key=lambda item: (item[0], item[1].casefold()))[:max(0, limit)]:
+        query = f'"{name}" official company website careers jobs'
+        try:
+            results = free_search(query)
+            record = discover_one(name, results)
+            record["search_query"] = query
+            record["search_provider"] = "Bing RSS (public, no API key)"
+            record.update(priority_metadata.get(normalise(name), {}))
+            checked[normalise(name)] = record
+            attempted += 1
+            print(f"[{record['status']}] {name}")
+            # Be polite to the public search endpoint. If it throttles us, the
+            # failed sponsor remains eligible for the next run.
+            time.sleep(2)
+        except (HTTPError, URLError, TimeoutError, ValueError, ET.ParseError) as exc:
+            errors += 1
+            print(f"[WARN] {name}: {exc}", file=sys.stderr)
 
     state["updated_at"] = iso_now()
     state["register_file"] = Path(register_path).name
@@ -333,7 +339,7 @@ def main() -> int:
     parser.add_argument("--register", required=True)
     parser.add_argument("--state", default="data/discovery_state.json")
     parser.add_argument("--out", default="docs/data/discovery-candidates.json")
-    parser.add_argument("--limit", type=int, default=25)
+    parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--recheck-days", type=int, default=30)
     parser.add_argument("--refresh", action="store_true")
     args = parser.parse_args()
@@ -345,7 +351,10 @@ def main() -> int:
         recheck_days=args.recheck_days,
         refresh=args.refresh,
     )
-    return 0 if errors == 0 else 0  # Partial discovery is expected; keep site deployment alive.
+    # Search throttling should not prevent the static directory from deploying.
+    if errors:
+        print(f"Discovery had {errors} errors; cached results were preserved.", file=sys.stderr)
+    return 0
 
 
 if __name__ == "__main__":
