@@ -147,11 +147,16 @@ jobs:
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
+          # A rerun creates another artifact in the same workflow run. Use a
+          # unique name per attempt so deploy-pages never sees ambiguous files.
+          name: github-pages-${{ github.run_attempt }}
           path: docs
 
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
 
       - name: Upload downloadable reports
         if: always()
