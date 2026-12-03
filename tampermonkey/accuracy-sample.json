@@ -1,0 +1,240 @@
+{
+  "registerFile": "SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv",
+  "source": "tampermonkey/linkedin_job_page_example.html",
+  "baselineVersion": "1.3.2",
+  "updatedVersion": "1.4.0",
+  "notes": "25 unique job cards from saved HTML, not 25 independently verified legal employers. Six newly researched relationships are development cases, not a held-out sample. Null review means not independently revalidated in this update. Do not compute precision or recall from classification counts.",
+  "rows": [
+    {
+      "jobId": "4497682108",
+      "company": "Hanson Lee",
+      "baselineLabel": "RECRUITMENT AGENCY · CHECK CLIENT",
+      "updatedLabel": "RECRUITMENT AGENCY · CHECK CLIENT",
+      "review": null
+    },
+    {
+      "jobId": "4474530302",
+      "company": "Iru",
+      "baselineLabel": "✓ A-RATED RELATED ENTITY: Kandji UK Limited",
+      "updatedLabel": "✓ A-RATED RELATED ENTITY: Kandji UK Limited",
+      "review": null
+    },
+    {
+      "jobId": "4496614350",
+      "company": "Bluebeam",
+      "baselineLabel": "? DOCUMENTED ENTITY · NO REGISTER MATCH",
+      "updatedLabel": "? DOCUMENTED ENTITY · NO REGISTER MATCH",
+      "review": null
+    },
+    {
+      "jobId": "4498134191",
+      "company": "PRIMUS Global Solutions (PRIMUS UK & Europe)",
+      "baselineLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "updatedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "review": null
+    },
+    {
+      "jobId": "4494929691",
+      "company": "Insycle",
+      "baselineLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "updatedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "review": null
+    },
+    {
+      "jobId": "4480770762",
+      "company": "Omnea",
+      "baselineLabel": "✓ A-RATED RELATED ENTITY: Omnea Limited",
+      "updatedLabel": "✓ A-RATED RELATED ENTITY: Omnea Limited",
+      "review": null
+    },
+    {
+      "jobId": "4494819920",
+      "company": "Miller Maxwell Ltd",
+      "baselineLabel": "RECRUITMENT AGENCY · CHECK CLIENT",
+      "updatedLabel": "RECRUITMENT AGENCY · CHECK CLIENT",
+      "review": null
+    },
+    {
+      "jobId": "4495506764",
+      "company": "Global Payments Inc.",
+      "baselineLabel": "LIKELY A-RATED: Global Payments UK Ltd",
+      "updatedLabel": "✓ A-RATED RELATED ENTITY: Global Payments UK Ltd",
+      "review": {
+        "relationship": "documented related entity; not vacancy employer",
+        "entities": [
+          "Global Payments UK Ltd"
+        ],
+        "sources": [
+          "https://www.globalpayments.com/en-gb/our-company",
+          "https://find-and-update.company-information.service.gov.uk/company/06588689"
+        ]
+      }
+    },
+    {
+      "jobId": "4483693002",
+      "company": "Intapp",
+      "baselineLabel": "LIKELY A-RATED: Intapp Limited",
+      "updatedLabel": "✓ A-RATED RELATED ENTITY: Intapp Limited",
+      "review": {
+        "relationship": "documented related entity; not vacancy employer",
+        "entities": [
+          "Intapp Limited"
+        ],
+        "sources": [
+          "https://www.sec.gov/Archives/edgar/data/1565687/000156568726000073/inta-20260630x211.htm",
+          "https://find-and-update.company-information.service.gov.uk/company/06680562"
+        ]
+      }
+    },
+    {
+      "jobId": "4464246306",
+      "company": "Medidata Solutions",
+      "baselineLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "updatedLabel": "✓ A-RATED RELATED ENTITY: MDSOL Europe Ltd",
+      "review": {
+        "relationship": "documented related entity; not vacancy employer",
+        "entities": [
+          "MDSOL Europe Limited",
+          "Medidata Solutions International Ltd",
+          "Medidata Technology LLP"
+        ],
+        "sources": [
+          "https://www.sec.gov/Archives/edgar/data/1453814/000145381419000061/subsidiariesoftheregistran.htm",
+          "https://find-and-update.company-information.service.gov.uk/company/05003229/filing-history"
+        ]
+      }
+    },
+    {
+      "jobId": "4465822417",
+      "company": "Dassault Systèmes",
+      "baselineLabel": "LIKELY A-RATED: Dassault Systemes UK Ltd",
+      "updatedLabel": "✓ A-RATED RELATED ENTITY: Dassault Systemes UK Ltd",
+      "review": {
+        "relationship": "documented related entity; not vacancy employer",
+        "entities": [
+          "Dassault Systemes UK Limited"
+        ],
+        "sources": [
+          "https://www.3ds.com/about/company/office-locations/united-kingdom",
+          "https://find-and-update.company-information.service.gov.uk/company/03482081"
+        ]
+      }
+    },
+    {
+      "jobId": "4498142285",
+      "company": "Jumpstart",
+      "baselineLabel": "POSSIBLE A-RATED: Jumpstart Careers Ltd",
+      "updatedLabel": "POSSIBLE A-RATED: Jumpstart Careers Ltd",
+      "review": null
+    },
+    {
+      "jobId": "4493425501",
+      "company": "Molo",
+      "baselineLabel": "POSSIBLE A-RATED: 2 candidates",
+      "updatedLabel": "POSSIBLE A-RATED: 2 candidates",
+      "review": null
+    },
+    {
+      "jobId": "4492674406",
+      "company": "Profound",
+      "baselineLabel": "POSSIBLE A-RATED: 3 candidates",
+      "updatedLabel": "POSSIBLE A-RATED: 3 candidates",
+      "review": null
+    },
+    {
+      "jobId": "4489636647",
+      "company": "Maze Executive - investment banking, finance & accountancy recruitment experts with a difference",
+      "baselineLabel": "RECRUITMENT AGENCY · CHECK CLIENT",
+      "updatedLabel": "RECRUITMENT AGENCY · CHECK CLIENT",
+      "review": null
+    },
+    {
+      "jobId": "4495540338",
+      "company": "British Transport Police",
+      "baselineLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "updatedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "review": null
+    },
+    {
+      "jobId": "4490361095",
+      "company": "Global Relay",
+      "baselineLabel": "LIKELY A-RATED: Global Relay UK Limited",
+      "updatedLabel": "LIKELY A-RATED: Global Relay UK Limited",
+      "review": null
+    },
+    {
+      "jobId": "4482221268",
+      "company": "JAGGAER",
+      "baselineLabel": "✓ A-RATED RELATED ENTITY: Bravosolution UK Limited",
+      "updatedLabel": "✓ A-RATED RELATED ENTITY: Bravosolution UK Limited",
+      "review": null
+    },
+    {
+      "jobId": "4497803633",
+      "company": "UK National Audit Office",
+      "baselineLabel": "POSSIBLE A-RATED: National Audit Office",
+      "updatedLabel": "✓ A-RATED RELATED ENTITY: National Audit Office",
+      "review": {
+        "relationship": "documented related entity; not vacancy employer",
+        "entities": [
+          "National Audit Office"
+        ],
+        "sources": [
+          "https://www.nao.org.uk/about-us/",
+          "https://www.nao.org.uk/about-us/governance/"
+        ]
+      }
+    },
+    {
+      "jobId": "4496766981",
+      "company": "Investigo",
+      "baselineLabel": "RECRUITMENT AGENCY · CHECK CLIENT",
+      "updatedLabel": "RECRUITMENT AGENCY · CHECK CLIENT",
+      "review": null
+    },
+    {
+      "jobId": "4495516814",
+      "company": "SS&C Technologies",
+      "baselineLabel": "POSSIBLE A-RATED: 2 candidates",
+      "updatedLabel": "POSSIBLE A-RATED: 2 candidates",
+      "review": null
+    },
+    {
+      "jobId": "4417609859",
+      "company": "Quant Capital",
+      "baselineLabel": "RECRUITMENT AGENCY · CHECK CLIENT",
+      "updatedLabel": "RECRUITMENT AGENCY · CHECK CLIENT",
+      "review": null
+    },
+    {
+      "jobId": "4497621766",
+      "company": "EVEREC",
+      "baselineLabel": "RECRUITMENT AGENCY · CHECK CLIENT",
+      "updatedLabel": "RECRUITMENT AGENCY · CHECK CLIENT",
+      "review": null
+    },
+    {
+      "jobId": "4496911726",
+      "company": "La Fosse",
+      "baselineLabel": "RECRUITMENT AGENCY · CHECK CLIENT",
+      "updatedLabel": "RECRUITMENT AGENCY · CHECK CLIENT",
+      "review": null
+    },
+    {
+      "jobId": "4492531080",
+      "company": "Magnite",
+      "baselineLabel": "LIKELY A-RATED: Magnite Limited",
+      "updatedLabel": "✓ A-RATED RELATED ENTITY: Magnite Limited",
+      "review": {
+        "relationship": "documented related entity; not vacancy employer",
+        "entities": [
+          "Magnite Limited"
+        ],
+        "sources": [
+          "https://www.sec.gov/Archives/edgar/data/1595974/000159597420000151/listofsubsidiaries1.htm",
+          "https://find-and-update.company-information.service.gov.uk/company/06922381/filing-history"
+        ]
+      }
+    }
+  ]
+}

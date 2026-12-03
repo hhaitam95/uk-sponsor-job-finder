@@ -1,0 +1,21 @@
+// node tampermonkey/benchmark.cjs
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const { performance } = require('node:perf_hooks');
+const sample = require('./accuracy-sample.json');
+const source = fs.readFileSync(path.join(__dirname,'linkedin-sponsor-checker.user.js'),'utf8');
+const e = vm.runInNewContext(source.replace(/\binit\(\);\s*\}\)\(\);\s*$/,'return {buildIndex,installIndex,getSponsorStatus};\n})();'));
+const csv = fs.readFileSync(path.join(__dirname,'..',sample.registerFile),'utf8');
+const start = performance.now();
+const index = e.buildIndex(csv); e.installIndex(index,'benchmark');
+const buildMs = performance.now()-start;
+const first = performance.now();
+const rows = sample.rows.map(r => ({company:r.company, baseline:r.baselineLabel, actual:e.getSponsorStatus(r.company).label, reviewed:!!r.review}));
+const firstMs = performance.now()-first;
+const warm = performance.now();
+for(let i=0;i<100;i++) for(const r of sample.rows) e.getSponsorStatus(r.company);
+const warmMs = performance.now()-warm;
+console.table(rows);
+console.log({organisations:index.exact.size,buildMs,firstMs,warmLookups:100*rows.length,warmMs});
+console.log('Classification results only: no independently labelled vacancy employers, so precision and recall are not established.');

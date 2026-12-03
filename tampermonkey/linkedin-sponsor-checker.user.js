@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         UK Skilled Worker Sponsor Checker
 // @namespace    https://github.com/hhaitam95/uk-sponsor-job-finder
-// @version      1.3.2
+// @version      1.4.0
 // @description  Checks LinkedIn jobs against the UK Skilled Worker sponsor register.
 // @author       Haitam
 // @match        https://www.linkedin.com/jobs/*
@@ -39,6 +39,7 @@
 
     let sponsorIndex = new Map();
     let aliasIndex = new Map();
+    let legalIndex = new Map();
     let prefixIndex = new Map();
     let resultCache = new Map();
 
@@ -147,6 +148,12 @@
     // Retool United Kingdom Limited -> retool
     // ==========================================
 
+    // Only expand equivalent terminal legal abbreviations. Preserve geography,
+    // punctuation and other tokens: broad aliases are discovery leads only.
+    function legalKey(name) {
+        return normalizeCompany(name).replace(/\s+ltd\.?$/, ' limited');
+    }
+
     function alias(name) {
         let value = words(name);
         let previous;
@@ -218,6 +225,7 @@
 
         const exact = new Map();
         const aliases = new Map();
+        const legal = new Map();
         const prefixes = new Map();
 
         for (let i = 1; i < rows.length; i++) {
@@ -263,6 +271,10 @@
                 );
             }
 
+            const lk = legalKey(name);
+            if (!legal.has(lk)) legal.set(lk, new Set());
+            legal.get(lk).add(key);
+
             // Build secondary alias index.
 
             const aliasKey = alias(name);
@@ -292,6 +304,7 @@
         return {
             exact,
             aliases,
+            legal,
             prefixes
         };
     }
@@ -401,16 +414,6 @@
         "reviewed": "2026-12-03"
     },
     {
-        "brand": "UK National Audit Office",
-        "entities": [
-            "National Audit Office"
-        ],
-        "confidence": "candidate",
-        "note": "Register-name lead only.",
-        "sources": [],
-        "reviewed": "2026-12-03"
-    },
-    {
         "brand": "Brightsmith",
         "entities": [
             "Brightsmith Group Ltd"
@@ -472,16 +475,6 @@
         "reviewed": "2026-12-03"
     },
     {
-        "brand": "Global Payments Inc.",
-        "entities": [
-            "Global Payments UK Ltd"
-        ],
-        "confidence": "candidate",
-        "note": "Register-name lead only; employer unresolved.",
-        "sources": [],
-        "reviewed": "2026-12-03"
-    },
-    {
         "brand": "Omnea",
         "entities": [
             "Omnea Limited"
@@ -519,9 +512,89 @@
             "https://www.bluebeam.com/legal/terms-of-use/"
         ],
         "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "Intapp",
+        "entities": [
+            "Intapp Limited"
+        ],
+        "confidence": "documented",
+        "note": "Intapp SEC subsidiary exhibit identifies the UK company.",
+        "sources": [
+            "https://www.sec.gov/Archives/edgar/data/1565687/000156568726000073/inta-20260630x211.htm",
+            "https://find-and-update.company-information.service.gov.uk/company/06680562"
+        ],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "Medidata Solutions",
+        "entities": [
+            "MDSOL Europe Limited",
+            "Medidata Solutions International Ltd",
+            "Medidata Technology LLP"
+        ],
+        "confidence": "documented",
+        "note": "Medidata SEC subsidiary list names these UK entities; MDSOL Europe is listed as MDSOL Europe Ltd in the register. Historical group evidence does not establish current hiring entity.",
+        "sources": [
+            "https://www.sec.gov/Archives/edgar/data/1453814/000145381419000061/subsidiariesoftheregistran.htm",
+            "https://find-and-update.company-information.service.gov.uk/company/05003229/filing-history"
+        ],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "Dassault Systèmes",
+        "entities": [
+            "Dassault Systemes UK Limited"
+        ],
+        "confidence": "documented",
+        "note": "Official UK office page and Companies House identify the UK company; register uses Ltd.",
+        "sources": [
+            "https://www.3ds.com/about/company/office-locations/united-kingdom",
+            "https://find-and-update.company-information.service.gov.uk/company/03482081"
+        ],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "Magnite",
+        "entities": [
+            "Magnite Limited"
+        ],
+        "confidence": "documented",
+        "note": "SEC subsidiary list and current UK company filing history document the relationship.",
+        "sources": [
+            "https://www.sec.gov/Archives/edgar/data/1595974/000159597420000151/listofsubsidiaries1.htm",
+            "https://find-and-update.company-information.service.gov.uk/company/06922381/filing-history"
+        ],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "UK National Audit Office",
+        "entities": [
+            "National Audit Office"
+        ],
+        "confidence": "documented",
+        "note": "Official website identifies the National Audit Office as the UK's public spending watchdog and legal entity.",
+        "sources": [
+            "https://www.nao.org.uk/about-us/",
+            "https://www.nao.org.uk/about-us/governance/"
+        ],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "Global Payments Inc.",
+        "entities": [
+            "Global Payments UK Ltd"
+        ],
+        "confidence": "documented",
+        "note": "Official UK company information identifies Global Payments U.K. Limited as a member of its UK trading entity GPUK LLP; not proof of vacancy employer.",
+        "sources": [
+            "https://www.globalpayments.com/en-gb/our-company",
+            "https://find-and-update.company-information.service.gov.uk/company/06588689"
+        ],
+        "reviewed": "2026-12-03"
     }
 ];
-    const curatedIndex = new Map(COMPANY_ALIASES.map(a => [alias(a.brand), a]));
+    const curatedIndex = new Map(COMPANY_ALIASES.map(a => [normalizeCompany(a.brand), a]));
     const AGENCIES = new Set([
         'Hanson Lee','Miller Maxwell','Quant Capital','Selby Jennings',
         'DGH Recruitment','Maze Executive','La Fosse','Investigo',
@@ -557,7 +630,7 @@
         const exactKey = normalizeCompany(name);
         const base = alias(name);
         const exact = sponsorIndex.get(exactKey);
-        const curated = curatedIndex.get(base);
+        const curated = curatedIndex.get(exactKey);
         const agency = agencyName(name);
         const candidates = new Map();
         function add(key, reason) {
@@ -572,8 +645,16 @@
         }
         if (curated) {
             for (const entity of curated.entities) {
-                add(normalizeCompany(entity), curated.confidence === 'documented'
-                    ? 'Documented brand relationship' : 'Curated candidate');
+                const ek = normalizeCompany(entity);
+                const equivalent = legalIndex.get(legalKey(entity));
+                const reason = curated.confidence === 'documented'
+                    ? 'Documented brand relationship' : 'Curated candidate';
+                if (sponsorIndex.has(ek)) add(ek, reason);
+                else if (equivalent?.size === 1) {
+                    add([...equivalent][0], reason);
+                } else {
+                    for (const key of equivalent || []) add(key, 'Ambiguous legal spelling');
+                }
             }
         }
 
@@ -598,7 +679,7 @@
         })).sort((a,b) => Number(isARated(b.entry)) - Number(isARated(a.entry)) ||
             a.key.localeCompare(b.key));
         const rated = records.filter(r => isARated(r.entry));
-        const related = rated.filter(r => r.reasons.includes('Documented brand relationship'));
+        const related = rated.filter(r => r.reasons.includes('Documented brand relationship') && r.entry.routes.get('skilled worker')?.size === 1);
         const details = [
             'LinkedIn company: ' + name,
             'Register snapshot: ' + CONFIG.registerDate,
@@ -609,10 +690,21 @@
             ...(curated?.sources || []),
             'Register name/brand relationship is not proof of legal hiring entity or sponsorship for this vacancy.'
         ].filter(Boolean);
-        const result = (status,label,extra='') => ({status,label,detail:[...details,extra].filter(Boolean).join('\n')});
+        const result = (status,label,extra='') => ({
+            status,label,detail:[...details,extra].filter(Boolean).join('\n'),
+            candidates: records.map(r => ({
+                names: [...r.entry.names], towns: [...r.entry.towns],
+                skilledWorkerRatings: [...(r.entry.routes.get('skilled worker') || [])],
+                reasons: r.reasons
+            }))
+        });
 
         if (agency) return result('other','RECRUITMENT AGENCY · CHECK CLIENT',
             'Known recruitment brand; even its own licence would not prove its client can sponsor.');
+        if (exact && isARated(exact) && exact.routes.get('skilled worker').size > 1) {
+            return result('other','? EXACT NAME · CONFLICTING SKILLED WORKER RATINGS',
+                'The register contains conflicting ratings for this name; verify the precise employer.');
+        }
         if (exact && isARated(exact)) {
             return result('verified','✓ A-RATED · EXACT REGISTER NAME',
                 'Exact name recorded; verify that this is the same legal employer.');
@@ -629,7 +721,10 @@
         }
         if (rated.length) {
             const uniqueStrong = rated.length === 1 && records.length === 1 &&
-                rated[0].reasons.includes('Legal/geographical name variant') && base.length >= 4;
+                rated[0].reasons.includes('Legal/geographical name variant') && base.length >= 4 &&
+                rated[0].entry.routes.get('skilled worker')?.size === 1 &&
+                (!/\s(?:ltd|limited|llp|plc|inc|llc|incorporated)$/.test(words(name)) ||
+                    legalKey(name) === legalKey(rated[0].key));
             return result('other',(uniqueStrong ? 'LIKELY A-RATED: ' : 'POSSIBLE A-RATED: ') +
                 (rated.length === 1 ? [...rated[0].entry.names].join(' / ') : rated.length + ' candidates'),
                 'Name similarity only; independently verify the legal entity.');
@@ -787,6 +882,7 @@
 
         sponsorIndex = data.exact;
         aliasIndex = data.aliases;
+        legalIndex = data.legal;
         prefixIndex = data.prefixes;
         resultCache.clear();
 
@@ -1272,7 +1368,7 @@
             </strong>
 
             <div id="uk-sponsor-version">
-                v1.3.2
+                v1.4.0
             </div>
 
             <div>
@@ -1455,7 +1551,7 @@
         loadRegister();
 
         log(
-            'UK Sponsor Checker v1.3.2 initialized.'
+            'UK Sponsor Checker v1.4.0 initialized.'
         );
     }
 

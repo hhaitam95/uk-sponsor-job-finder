@@ -4,7 +4,7 @@
 
 ## Source and installation
 
-The canonical installable file is [`linkedin-sponsor-checker.user.js`](linkedin-sponsor-checker.user.js). The working v1.2.0 source is present on main and is the baseline for subsequent updates.
+The canonical installable file is [`linkedin-sponsor-checker.user.js`](linkedin-sponsor-checker.user.js). Current version: **v1.4.0**.
 
 To install or update:
 1. Open the userscript on GitHub and select Raw or Copy raw file.
@@ -21,7 +21,7 @@ Reuse the existing Home Office CSV at the repository root:
 
 Match Worker (A rating) and Skilled Worker entries, not Temporary Worker routes. A London vacancy can belong to an employer registered elsewhere in the UK. Preserve the existing userscript's actual filtering behavior during baseline import; review geographic scope separately. Display the register snapshot date and do not claim the snapshot is live.
 
-## Next milestone: v1.3.0 — matching accuracy
+## Matching accuracy roadmap
 
 - Preserve the existing fast local CSV indexing and LinkedIn job-card behavior.
 - Exact registered-name matching, then conservative legal-name normalization.
@@ -60,3 +60,14 @@ Recruitment-agency examples for regression tests: Hanson Lee, Miller Maxwell, Qu
 - Preserve the user's LinkedIn search filters for recent London support roles. Do not label old/closed roles active solely because the company appears in the register.
 
 A sponsor licence is not a promise of sponsorship for a job. Verify the legal hiring entity and vacancy-specific requirements before relying on a result.
+
+## v1.4.0 accuracy benchmark
+
+Run from the root (Node.js, no dependencies):
+
+```sh
+node --test tampermonkey/matching.test.cjs
+node tampermonkey/benchmark.cjs
+```
+
+The 25-card development sample is in `accuracy-sample.json`. Both saved HTML formats contain the same 25 job IDs, not two independent samples. This is a classification baseline and targeted regression set, not a precision/recall benchmark with independently identified legal employers. Six relationships were newly researched using official company pages, Companies House and SEC filings. The licence is checked against the pinned CSV, not assumed from the alias. Explicit legal-name differences are not promoted to likely matches; curated evidence uses the exact brand name, with conservative Ltd/Limited equivalence for register spelling; conflicting Skilled Worker ratings are flagged. No per-card requests or UI redesign. Next: collect 100–200 distinct employers including a held-out sample and verified legal hiring entities, then measure precision, recall and unresolved rate. Job-description analysis and register refresh automation remain pending.
