@@ -1,0 +1,1049 @@
+{
+  "schemaVersion": 1,
+  "scriptVersion": "1.4.2",
+  "registerDate": "2026-12-02",
+  "registerFile": "SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv",
+  "capturedAt": [
+    "2026-12-03T17:40:58.423Z",
+    "2026-12-03T17:41:16.434Z",
+    "2026-12-03T17:41:36.802Z",
+    "2026-12-03T17:41:54.245Z"
+  ],
+  "notes": "User-supplied four-page live export, transcribed with all job IDs and observed labels. No card-level profiles captured. Selected details stored separately, opaque redirect path omitted. Development sample, not independently labelled holdout. Reviewed relationships do not prove vacancy employer.",
+  "rows": [
+    {
+      "jobId": "4496947835",
+      "company": "Artis",
+      "page": 1,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: 2 candidates",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495839686",
+      "company": "OneTrust",
+      "page": 1,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: OneTrust Technology Limited",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4494881437",
+      "company": "Atech Cloud",
+      "page": 1,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495815021",
+      "company": "HiBob",
+      "page": 1,
+      "kind": "R",
+      "observedLabel": "✓ A-RATED RELATED ENTITY: Hi Bob (UK) Limited",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495438333",
+      "company": "Onnec",
+      "page": 1,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: ONNEC Group UK Limited",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495644220",
+      "company": "Martin Veasey Talent Solutions",
+      "page": 1,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4490619801",
+      "company": "Cape.io",
+      "page": 1,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4498145253",
+      "company": "Jumpstart",
+      "page": 1,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: Jumpstart Careers Ltd",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4439834564",
+      "company": "Objectway",
+      "page": 1,
+      "kind": "L",
+      "observedLabel": "LIKELY A-RATED: Objectway Limited",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495497043",
+      "company": "Light",
+      "page": 1,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: 14 candidates",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4497646716",
+      "company": "Tempest Vane Partners",
+      "page": 1,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4487840095",
+      "company": "Universal Music Group UK",
+      "page": 1,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4496569451",
+      "company": "QuantumLoopAi",
+      "page": 1,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495419377",
+      "company": "Shieldpay",
+      "page": 1,
+      "kind": "L",
+      "observedLabel": "LIKELY A-RATED: Shieldpay Ltd",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4481206709",
+      "company": "Norton Rose Fulbright",
+      "page": 1,
+      "kind": "L",
+      "observedLabel": "LIKELY A-RATED: Norton Rose Fulbright LLP",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495841847",
+      "company": "SailGP",
+      "page": 1,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495994335",
+      "company": "Monzo",
+      "page": 1,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: Monzo Bank Ltd",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4496360397",
+      "company": "Lloyds Banking Group",
+      "page": 1,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4347947091",
+      "company": "Cognition",
+      "page": 1,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: 2 candidates",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495537558",
+      "company": "British Transport Police",
+      "page": 1,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4494879370",
+      "company": "URBN (Urban Outfitters, Anthropologie Group, Free People & Nuuly)",
+      "page": 1,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4482003796",
+      "company": "Vantor",
+      "page": 1,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: Vantor Technologies UK Ltd",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4486255466",
+      "company": "Fever",
+      "page": 1,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4487298659",
+      "company": "CBSbutler",
+      "page": 1,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4461732261",
+      "company": "ICE",
+      "page": 1,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495814739",
+      "company": "Opto Talent",
+      "page": 2,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4488894727",
+      "company": "Argus Media",
+      "page": 2,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4497274485",
+      "company": "Career Update",
+      "page": 2,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4497322394",
+      "company": "Sompo",
+      "page": 2,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4488843365",
+      "company": "Howden",
+      "page": 2,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: 3 candidates",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4494824576",
+      "company": "James Adams",
+      "page": 2,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4496750547",
+      "company": "Prevail Partners Limited",
+      "page": 2,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495992470",
+      "company": "Stagwell",
+      "page": 2,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: Stagwell Media (NRG) UK Limited",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495054374",
+      "company": "Finova",
+      "page": 2,
+      "kind": "E",
+      "observedLabel": "✓ A-RATED · EXACT REGISTER NAME",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4498146172",
+      "company": "Breed Staffing",
+      "page": 2,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4478908120",
+      "company": "Clearwater Analytics",
+      "page": 2,
+      "kind": "L",
+      "observedLabel": "LIKELY A-RATED: Clearwater Analytics, Ltd.",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4494870203",
+      "company": "Methods",
+      "page": 2,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: Methods Business and Digital Technology",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4497306607",
+      "company": "Wipro",
+      "page": 2,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: 3 candidates",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4497304504",
+      "company": "Arc",
+      "page": 2,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495592450",
+      "company": "Cpl",
+      "page": 2,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4488635005",
+      "company": "CHAOS Industries",
+      "page": 2,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4491851532",
+      "company": "FMX",
+      "page": 2,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4493842513",
+      "company": "Kennedy Pearce Consulting",
+      "page": 2,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4497611684",
+      "company": "FirstBank UK Limited",
+      "page": 2,
+      "kind": "E",
+      "observedLabel": "✓ A-RATED · EXACT REGISTER NAME",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495189137",
+      "company": "Tony Blair Institute for Global Change",
+      "page": 2,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: Tony Blair Institute",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4498194963",
+      "company": "Atominvest",
+      "page": 2,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: Atominvest Software Ltd",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4481318584",
+      "company": "Humanoid",
+      "page": 2,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4493828149",
+      "company": "Infosys",
+      "page": 2,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: 3 candidates",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4497697459",
+      "company": "Fortaegis Technologies",
+      "page": 2,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4496620058",
+      "company": "Boston Consulting Group (BCG)",
+      "page": 2,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: Boston Limited",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4494857762",
+      "company": "Intec Select",
+      "page": 3,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495811592",
+      "company": "Avanade",
+      "page": 3,
+      "kind": "L",
+      "observedLabel": "LIKELY A-RATED: Avanade UK Limited",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4497619442",
+      "company": "London Ambulance Service NHS Trust",
+      "page": 3,
+      "kind": "E",
+      "observedLabel": "✓ A-RATED · EXACT REGISTER NAME",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4497304149",
+      "company": "I Love My Job Ltd | B Corp™",
+      "page": 3,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495821623",
+      "company": "MUFG",
+      "page": 3,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: 3 candidates",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4494840259",
+      "company": "Mondrian Alpha",
+      "page": 3,
+      "kind": "L",
+      "observedLabel": "LIKELY A-RATED: Mondrian Alpha Ltd",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495882709",
+      "company": "Infinity Group UK",
+      "page": 3,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4496213064",
+      "company": "Cantor Fitzgerald",
+      "page": 3,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4480259815",
+      "company": "CHAOS Industries",
+      "page": 3,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4478194938",
+      "company": "Finsight Group Inc (FINSIGHT)",
+      "page": 3,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: Finsight Group UK Limited",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4497082991",
+      "company": "Sky",
+      "page": 3,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: Sky UK Limited",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4496772496",
+      "company": "Kerv",
+      "page": 3,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: KERV GROUP LIMITED",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4498139011",
+      "company": "BCN",
+      "page": 3,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4497307305",
+      "company": "Arc",
+      "page": 3,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4487312029",
+      "company": "Mountain Warehouse",
+      "page": 3,
+      "kind": "L",
+      "observedLabel": "LIKELY A-RATED: Mountain Warehouse LTD",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4497140143",
+      "company": "Aristocrat",
+      "page": 3,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: Aristocrat Technologies Europe Ltd.",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4465069566",
+      "company": "Objectway",
+      "page": 3,
+      "kind": "L",
+      "observedLabel": "LIKELY A-RATED: Objectway Limited",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4496976444",
+      "company": "Cognizant",
+      "page": 3,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: 2 candidates",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4494861620",
+      "company": "Methods",
+      "page": 3,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: Methods Business and Digital Technology",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4473075684",
+      "company": "Red Nucleus",
+      "page": 3,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4497150460",
+      "company": "Lawrence Harvey",
+      "page": 3,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4496098655",
+      "company": "TipTopJob",
+      "page": 3,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4496937482",
+      "company": "Clover",
+      "page": 3,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: 6 candidates",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4497699427",
+      "company": "Cognizant",
+      "page": 3,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: 2 candidates",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4496335667",
+      "company": "Kocho",
+      "page": 3,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: Kocho Group Ltd",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4488676797",
+      "company": "Cognizant",
+      "page": 4,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: 2 candidates",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4496322860",
+      "company": "eight&four",
+      "page": 4,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: EIGHT&FOUR GROUP LIMITED",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4494848790",
+      "company": "Quant Capital",
+      "page": 4,
+      "kind": "A",
+      "observedLabel": "RECRUITMENT AGENCY · CHECK CLIENT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495189033",
+      "company": "Foxtons",
+      "page": 4,
+      "kind": "L",
+      "observedLabel": "LIKELY A-RATED: FOXTONS LIMITED",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4496323856",
+      "company": "Jumpstart",
+      "page": 4,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: Jumpstart Careers Ltd",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495422321",
+      "company": "Arch Insurance (UK) Limited",
+      "page": 4,
+      "kind": "E",
+      "observedLabel": "✓ A-RATED · EXACT REGISTER NAME",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4497671761",
+      "company": "Ben",
+      "page": 4,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4496354584",
+      "company": "Tempest Vane Partners",
+      "page": 4,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4440980822",
+      "company": "Objectway",
+      "page": 4,
+      "kind": "L",
+      "observedLabel": "LIKELY A-RATED: Objectway Limited",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4488182248",
+      "company": "Salesforce",
+      "page": 4,
+      "kind": "L",
+      "observedLabel": "LIKELY A-RATED: Salesforce UK Limited",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4468595655",
+      "company": "Frontiers",
+      "page": 4,
+      "kind": "O",
+      "observedLabel": "! EXACT NAME · OTHER ROUTE ONLY",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4497687314",
+      "company": "Excis Compliance",
+      "page": 4,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4473044763",
+      "company": "DRW",
+      "page": 4,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495889673",
+      "company": "ClearScore",
+      "page": 4,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4489045632",
+      "company": "Cognizant",
+      "page": 4,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: 2 candidates",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4496366944",
+      "company": "Gen II Fund Services",
+      "page": 4,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4497187831",
+      "company": "Vibrant Foods",
+      "page": 4,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4486261277",
+      "company": "Ben",
+      "page": 4,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495414055",
+      "company": "Oliver Bernard",
+      "page": 4,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4494209867",
+      "company": "Paragon Banking Group PLC",
+      "page": 4,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4495817605",
+      "company": "Global Relay",
+      "page": 4,
+      "kind": "L",
+      "observedLabel": "LIKELY A-RATED: Global Relay UK Limited",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4497683923",
+      "company": "Client Server",
+      "page": 4,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4487492684",
+      "company": "Cloudflare",
+      "page": 4,
+      "kind": "L",
+      "observedLabel": "LIKELY A-RATED: Cloudflare Limited",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4497832882",
+      "company": "Tek Leaders Inc",
+      "page": 4,
+      "kind": "U",
+      "observedLabel": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    },
+    {
+      "jobId": "4496704526",
+      "company": "Reiss",
+      "page": 4,
+      "kind": "P",
+      "observedLabel": "POSSIBLE A-RATED: 2 candidates",
+      "linkedinProfile": null,
+      "profileAmbiguous": false
+    }
+  ],
+  "selectedDetailObservations": [
+    {
+      "jobIdHint": "4496947835",
+      "name": "Artis",
+      "slug": "artis-works",
+      "applyHost": "easyapply.jobs"
+    },
+    {
+      "jobIdHint": "4495814739",
+      "name": "Opto Talent",
+      "slug": "opto-talent",
+      "applyHost": null
+    },
+    {
+      "jobIdHint": "4494857762",
+      "name": "Intec Select",
+      "slug": "intec-select",
+      "applyHost": null
+    },
+    {
+      "jobIdHint": "4488676797",
+      "name": "Cognizant",
+      "slug": "cognizant",
+      "applyHost": "careers.cognizant.com"
+    }
+  ],
+  "reviews": [
+    {
+      "company": "ClearScore",
+      "kind": "documented brand/operator relationship",
+      "legalName": "Clear Score Technology Limited",
+      "companyNumber": "09221862",
+      "sources": [
+        "https://www.clearscore.com/terms/v18",
+        "https://help.clearscore.com/hc/en-us/articles/115005318089-ClearScore-Company-Details"
+      ],
+      "finding": "Unresolved despite independently documented A-rated related entity. Word-boundary split ClearScore/Clear Score misses discovery.",
+      "reviewDate": "2026-12-03",
+      "registerRows": [
+        "Clear Score Technology Limited,London,,Worker (A rating),Skilled Worker"
+      ],
+      "vacancyEmployerVerified": false
+    },
+    {
+      "company": "Boston Consulting Group (BCG)",
+      "kind": "documented UK group relationship; candidate mismatch",
+      "legalName": "The Boston Consulting Group UK LLP",
+      "companyNumber": "OC359103",
+      "sources": [
+        "https://www.bcg.com/united-kingdom/privacy-statement-for-processing-datasets",
+        "https://find-and-update.company-information.service.gov.uk/company/OC359103"
+      ],
+      "finding": "Boston Limited is unsupported as a match; the actual documented group entity is omitted. Do not treat either as confirmed vacancy employer.",
+      "reviewDate": "2026-12-03",
+      "registerRows": [
+        "The Boston Consulting Group UK LLP,London,,Worker (A rating),Skilled Worker",
+        "The Boston Consulting Group UK LLP,London,,Worker (A rating),Global Business Mobility: Senior or Specialist Worker"
+      ],
+      "vacancyEmployerVerified": false
+    },
+    {
+      "company": "OneTrust",
+      "kind": "documented group relationship",
+      "legalName": "OneTrust Technology Limited",
+      "sources": [
+        "https://my.onetrust.com/s/article/List-of-Subprocessors?language=en_US",
+        "https://ico.org.uk/ESDWebPages/Entry/ZA103861"
+      ],
+      "finding": "Possible candidate is a documented UK affiliate, not confirmed vacancy employer.",
+      "reviewDate": "2026-12-03",
+      "registerRows": [
+        "OneTrust Technology Limited,London,,Worker (A rating),Skilled Worker",
+        "OneTrust Technology Limited,London,,Worker (A rating),Global Business Mobility: Senior or Specialist Worker"
+      ],
+      "vacancyEmployerVerified": false
+    },
+    {
+      "company": "Cognizant",
+      "kind": "documented group relationship",
+      "legalName": "Cognizant Worldwide Limited",
+      "companyNumber": "07195160",
+      "sources": [
+        "https://find-and-update.company-information.service.gov.uk/company/07195160",
+        "https://find-and-update.company-information.service.gov.uk/company/04997211/persons-with-significant-control"
+      ],
+      "finding": "Multiple group entities; Worldwide was formerly Cognizant Technology Solutions UK Limited. Actual employing entity unresolved.",
+      "reviewDate": "2026-12-03",
+      "registerRows": [
+        "Cognizant Worldwide Limited,London,,Worker (A rating),Global Business Mobility: Senior or Specialist Worker",
+        "Cognizant Worldwide Limited,London,,Worker (A rating),Skilled Worker"
+      ],
+      "vacancyEmployerVerified": false
+    },
+    {
+      "company": "Opto Talent",
+      "kind": "documented recruitment intermediary",
+      "sources": [
+        "https://optotalent.co.uk/terms-and-conditions"
+      ],
+      "finding": "Unresolved should be recognised as recruitment agency; client not established.",
+      "reviewDate": "2026-12-03",
+      "registerRows": [],
+      "vacancyEmployerVerified": false
+    },
+    {
+      "company": "Intec Select",
+      "kind": "documented recruitment intermediary",
+      "sources": [
+        "https://select.group/intec-select/"
+      ],
+      "finding": "Unresolved should be recognised as recruitment agency; client not established.",
+      "reviewDate": "2026-12-03",
+      "registerRows": [],
+      "vacancyEmployerVerified": false
+    },
+    {
+      "company": "Tempest Vane Partners",
+      "kind": "documented recruitment intermediary",
+      "sources": [
+        "https://www.tempestvanepartners.com/home"
+      ],
+      "finding": "Unresolved should be recognised as recruitment agency; client not established.",
+      "reviewDate": "2026-12-03",
+      "registerRows": [],
+      "vacancyEmployerVerified": false
+    }
+  ],
+  "comparison": {
+    "version": "1.4.4",
+    "buildMs": 2379,
+    "lookupMs": 24,
+    "keys": 126918,
+    "differences": []
+  }
+}
