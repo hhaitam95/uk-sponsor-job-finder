@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         UK Skilled Worker Sponsor Checker
 // @namespace    https://github.com/hhaitam95/uk-sponsor-job-finder
-// @version      1.4.1
+// @version      1.4.2
 // @description  Checks LinkedIn jobs against the UK Skilled Worker sponsor register.
 // @author       Haitam
 // @match        https://www.linkedin.com/jobs/*
@@ -12,6 +12,7 @@
 // @grant        GM_registerMenuCommand
 // @grant        GM_setClipboard
 // @connect      raw.githubusercontent.com
+// @connect      *
 // @run-at       document-idle
 // ==/UserScript==
 
@@ -1129,7 +1130,7 @@
         const hint = u && linkedinHost(u) ? u.searchParams.get('currentJobId') || u.pathname.match(/^\/jobs\/view\/(\d+)\/?$/)?.[1] : null;
         return {
             schemaVersion: 1,
-            scriptVersion: '1.4.1',
+            scriptVersion: '1.4.2',
             capturedAt: new Date().toISOString(),
             registerDate: CONFIG.registerDate,
             registerLoaded: !!sponsorIndex.size,
@@ -1145,6 +1146,181 @@
 
     function exportEvidence() {
         GM_setClipboard(JSON.stringify(collectEvidence(), null, 2), 'text');
+    }
+
+
+    // Careers-page evidence is self-asserted, never confirmed legal identity.
+    // Parse only inert text/JSON; do not execute or insert remote HTML.
+    function careersClaims(html) {
+        const limit = 2_000_000;
+        if (typeof html !== 'string' || html.length > limit) throw Error('Unsupported or oversized careers page');
+        const claims = [];
+        const numbers = [];
+        const seen = new Set();
+        const clean = v => typeof v === 'string' && v.trim().length <= 250 ? v.trim() : '';
+        const types = v => (Array.isArray(v) ? v : [v]).map(x => typeof x === 'string' ? x.replace(/^https?:\/\/schema\.org\//, '') : '');
+        function add(name, field, jobTitle) {
+            name = clean(name);
+            if (!name) return;
+            const key = JSON.stringify([name, field, jobTitle]);
+            if (seen.has(key) || claims.length >= 100) return;
+            seen.add(key);
+            claims.push({name, field, jobTitle});
+        }
+        function addNumber(value, field, company) {
+            const n = clean(value).toUpperCase().replace(/\s/g, '');
+            if (!/^(?:\d{8}|[A-Z]{2}\d{6})$/.test(n)) return;
+            const item = {number:n, field, company:clean(company) || null};
+            if (numbers.length < 50 && !numbers.some(x => JSON.stringify(x) === JSON.stringify(item))) numbers.push(item);
+        }
+        function org(o, field, title) {
+            if (typeof o === 'string') { add(o,field+'.name',title); return; }
+            if (!o || typeof o !== 'object') return;
+            add(o.name,field+'.name',title);
+            add(o.legalName,field+'.legalName',title);
+            const ids = Array.isArray(o.identifier) ? o.identifier : [o.identifier];
+            for (const id of ids) {
+                if (!id || typeof id !== 'object') continue;
+                if (/^(?:uk company (?:registration )?(?:number|no\.?)|companies house (?:registration )?(?:number|no\.?)|companies house)$/i.test(clean(id.propertyID || id.name))) {
+                    addNumber(id.value,field+'.identifier',o.legalName || o.name);
+                }
+            }
+        }
+        // Only JSON-LD scripts; tolerate @graph and reference-only organizations.
+        const nodes = [];
+        for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
+            if (!/(?:^|\s)type\s*=\s*(?:"application\/ld\+json"|'application\/ld\+json'|application\/ld\+json(?=\s|$))/i.test(m[1])) continue;
+            try {
+                const obj = JSON.parse(m[2].trim());
+                const stack = [obj];
+                let count = 0;
+                while (stack.length && count++ < 5000 && nodes.length < 5000) {
+                    const x = stack.pop();
+                    if (!x || typeof x !== 'object') continue;
+                    if (Array.isArray(x)) { for (const y of x) stack.push(y); continue; }
+                    nodes.push(x);
+                    // Traverse graph only, not arbitrary fields such as description, publisher or sponsor.
+                    if (x['@graph']) stack.push(x['@graph']);
+                }
+            } catch (_) { /* malformed block is not evidence */ }
+        }
+        const byId = new Map();
+        for (const n of nodes) {
+            if (typeof n['@id'] !== 'string') continue;
+            if (byId.has(n['@id'])) byId.set(n['@id'], null); // ambiguous reference
+            else byId.set(n['@id'],n);
+        }
+        const jobs = nodes.filter(n => types(n['@type']).includes('JobPosting'));
+        for (const j of jobs) {
+            const title = clean(j.title) || null;
+            for (let o of Array.isArray(j.hiringOrganization) ? j.hiringOrganization : [j.hiringOrganization]) {
+                if (o && typeof o === 'object' && o['@id'] && !o.name && !o.legalName) o = byId.get(o['@id']);
+                org(o,'JobPosting.hiringOrganization',title);
+            }
+        }
+        // Standalone Organization metadata can describe the ATS/publisher, not the employer.
+        for (const n of nodes) if (types(n['@type']).includes('Organization') || types(n['@type']).includes('Corporation')) org(n,'PageOrganization',null);
+        // Visible legal text is a page-level lead only, not assigned to a hiring entity.
+        const text = html.replace(/<!--[\s\S]*?-->/g,' ').replace(/<(script|style|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ')
+            .replace(/<[^>]*>/g,' ').replace(/&(?:nbsp|#160);/gi,' ').replace(/\s+/g,' ');
+        const legalClues = [];
+        for (const m of text.matchAll(/\b(?:registered in (?:England and Wales|England|Scotland|Northern Ireland|the UK|United Kingdom)|(?:UK )?company (?:registration )?(?:number|no\.?)|Companies House (?:registration )?(?:number|no\.?))\b/gi)) {
+            if (legalClues.length >= 20) break;
+            const snippet = text.slice(Math.max(0,m.index-70),m.index+170).trim();
+            if (!legalClues.includes(snippet)) legalClues.push(snippet);
+            const tail = text.slice(m.index+m[0].length,m.index+m[0].length+45);
+            const num = tail.match(/^\s*(?:[:#.,-]\s*)?(?:under (?:company )?number\s*)?((?:[A-Z]{2}\s?\d{6}|\d{8}))\b/i);
+            if (num) addNumber(num[1],'PageLegalText',null);
+        }
+        return {jobPostingCount:jobs.length, claims, companyNumbers:numbers, legalClues};
+    }
+
+    function careersRegisterCandidates(claims) {
+        return claims.map(c => {
+            const exact = normalizeCompany(c.name);
+            // Do not widen to geography-stripped aliases, even for an exact name.
+            const keys = new Set(legalIndex.get(legalKey(c.name)) || []);
+            if (sponsorIndex.has(exact)) keys.add(exact);
+            return {...c, matches:[...keys].map(key => {
+                const e = sponsorIndex.get(key);
+                const ratings = [...(e.routes.get('skilled worker') || [])];
+                return {names:[...e.names], towns:[...e.towns], skilledWorkerRatings:ratings,
+                    aRated:ratings.length === 1 && ratings[0] === 'Worker (A rating)',
+                    ambiguous:keys.size > 1 || ratings.length > 1 || e.towns.size > 1};
+            })};
+        });
+    }
+
+    function permittedCareersUrl(value) {
+        const u = publicUrl(value);
+        if (!u || u.search || u.hash || !/^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(u.hostname)) return null;
+        const h = u.hostname;
+        // Reject literal IPs, local/reserved names and LinkedIn. DNS rebinding
+        // cannot be ruled out client-side; user must recognize the public host.
+        if (!/[a-z]{2,}$/.test(h) || /(?:^|\.)(?:localhost|local|internal|lan|home|test|invalid|example|onion|arpa)$/.test(h) ||
+            /(?:^|\.)linkedin\.com$/.test(h)) return null;
+        return u;
+    }
+
+    function fetchCareersPage(url) {
+        return new Promise((resolve,reject) => {
+            let req, finished = false, timer;
+            const done = (error, body) => {
+                if (finished) return;
+                finished = true; clearTimeout(timer);
+                error ? reject(Error(error)) : resolve(body);
+            };
+            timer = setTimeout(() => { done('Careers request timed out'); req?.abort(); }, 12000);
+            try {
+                req = GM_xmlhttpRequest({
+                    method:'GET', url:url.href, anonymous:true, redirect:'error', timeout:12000,
+                    headers:{Accept:'text/html, application/xhtml+xml'},
+                    onprogress(r) {
+                        if (r.loaded > 2_000_000) { done('Careers page exceeds size limit'); req?.abort(); }
+                    },
+                    onload(r) {
+                        const final = publicUrl(r.finalUrl);
+                        if (!final || final.href !== url.href) return done('Redirected or unverifiable final URL');
+                        if (r.status !== 200) return done('Careers HTTP '+r.status);
+                        if (!/^content-type:\s*(?:text\/html|application\/xhtml\+xml)\b/im.test(r.responseHeaders || '')) return done('Non-HTML response');
+                        if (typeof r.responseText !== 'string' || r.responseText.length > 2_000_000) return done('Unsupported or oversized careers page');
+                        done(null,r.responseText);
+                    },
+                    onerror:()=>done('Careers request blocked, redirected or unavailable'),
+                    ontimeout:()=>done('Careers request timed out'),
+                    onabort:()=>done('Careers request aborted')
+                });
+            } catch (e) { done(String(e.message || e)); }
+        });
+    }
+
+    let resolvingCareers = false;
+    async function investigateSelectedCareers() {
+        if (resolvingCareers) return;
+        const obs = collectEvidence().selectedDetailObservation;
+        if (obs.companyCandidates.length !== 1 || obs.applyCandidates.length !== 1 || !obs.jobIdHint) {
+            alert('Cannot isolate one selected job, company and Apply URL. Open the vacancy and wait for its details; Easy Apply is not supported.');
+            return;
+        }
+        const company = obs.companyCandidates[0];
+        const url = permittedCareersUrl(obs.applyCandidates[0].url);
+        if (!url) { alert('Unsupported careers URL. No request sent.'); return; }
+        if (!confirm('Inspect public careers page for '+company.name+' (job '+obs.jobIdHint+')?\n\n'+url.href+'\n\nConfirm this is the expected public careers site and job. One anonymous GET; no redirects, login or applications. Results are unverified leads.')) return;
+        resolvingCareers = true;
+        const report = {scriptVersion:'1.4.2', observedAt:new Date().toISOString(), registerDate:CONFIG.registerDate,
+            registerLoaded:!!sponsorIndex.size, selectedDetailObservation:obs, sourceUrl:url.href,
+            status:'unverified', note:'User-selected page; company/job binding and legal hiring entity are not independently confirmed. No badge changes.'};
+        try {
+            const body = await fetchCareersPage(url);
+            const data = careersClaims(body);
+            Object.assign(report,data,{registerCandidates:careersRegisterCandidates(data.claims)});
+            report.companiesHouseLinks = data.companyNumbers.map(n => ({...n,url:'https://find-and-update.company-information.service.gov.uk/company/'+n.number}));
+            report.status = data.claims.length || data.legalClues.length ? 'evidence-found' : 'no-evidence';
+        } catch (e) { report.status='unavailable'; report.error=String(e.message || e); }
+        finally { resolvingCareers = false; }
+        GM_setClipboard(JSON.stringify(report,null,2),'text');
+        const count = report.registerCandidates?.flatMap(c=>c.matches.filter(m=>m.aRated)).length || 0;
+        alert('Careers investigation: '+report.status+'\nA-rated name leads: '+count+' (not confirmed employers)\n'+(report.error ? report.error+'\n' : '')+'Evidence JSON copied to clipboard. Existing badges unchanged.');
     }
 
     function extractCompany(card) {
@@ -1495,7 +1671,7 @@
             </strong>
 
             <div id="uk-sponsor-version">
-                v1.4.1
+                v1.4.2
             </div>
 
             <div>
@@ -1674,13 +1850,14 @@
         createPanel();
 
         GM_registerMenuCommand('Copy loaded job evidence (JSON)', exportEvidence);
+        GM_registerMenuCommand('Investigate selected careers page (JSON)', investigateSelectedCareers);
 
         startObserver();
 
         loadRegister();
 
         log(
-            'UK Sponsor Checker v1.4.1 initialized.'
+            'UK Sponsor Checker v1.4.2 initialized.'
         );
     }
 

@@ -4,7 +4,7 @@
 
 ## Source and installation
 
-The canonical installable file is [`linkedin-sponsor-checker.user.js`](linkedin-sponsor-checker.user.js). Current version: **v1.4.1**.
+The canonical installable file is [`linkedin-sponsor-checker.user.js`](linkedin-sponsor-checker.user.js). Current version: **v1.4.2**.
 
 For cross-chat continuity, read [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md) before making changes.
 
@@ -77,3 +77,11 @@ The 25-card development sample is in `accuracy-sample.json`. Both saved HTML for
 ## v1.4.1 identity evidence collection
 
 After updating, open LinkedIn Jobs and let the register load. From the Tampermonkey extension menu, choose **Copy loaded job evidence (JSON)**, then paste into a local JSON file. Repeat across search terms/pages until 100–200 distinct employers are captured. Deduplicate job IDs and independently resolve employer identities; the observed label is not ground truth. The selected detail observation contains unbound company and application candidates plus an optional URL job-ID hint: verify the binding manually before merging into a sample. Export only reads loaded DOM, strips URL queries/fragments, and makes no requests or automatic applications. Review JSON before sharing; do not commit private data, tracking links, or raw authenticated HTML. ATS accounts and hostnames are discovery leads, not proof of identity. HiBob's independently documented UK affiliate is added to the existing alias engine; its licence depends on the loaded register and hiring entity remains unconfirmed. Live browser testing and the full real-register regression rerun are pending.
+
+## v1.4.2 on-demand careers identity resolver (experimental)
+
+Open a specific LinkedIn vacancy, verify its company/Apply link, and select **Investigate selected careers page (JSON)** in the Tampermonkey menu. Confirm the displayed public HTTPS destination. It issues one anonymous GET (no redirects; 12-second deadline, 2 MB response limit) and copies a report to the clipboard. The new `@connect *` permission allows different public career domains; do not grant blanket access to sites you do not recognize. The resolver is user-triggered only, does not send LinkedIn cookies, and never opens forms or submits applications. DNS cannot be independently verified by the userscript. Requires current Tampermonkey redirect support: https://www.tampermonkey.net/documentation.php?locale=en&q=GM_xmlhttpRequest .
+
+Parses JSON-LD JobPosting.hiringOrganization (including @graph references) and separately labelled page Organization data, explicit UK registration number identifiers, and legal text snippets. Checks exact names and conservative Ltd/Limited spelling against the current local UK register. Other routes, conflicting ratings and ambiguous names remain separate. Companies House record links are provided when a UK number is found; independent verification is not automated. The report never changes existing badges, adds aliases, or confirms a vacancy employer. ATS publishers and page operators are not necessarily employers. JavaScript-rendered, redirected, query-dependent, blocked, non-HTML or Easy Apply listings may return no evidence or be unavailable. Query parameters are deliberately excluded; do not interpret no evidence as no sponsor. No automatic multi-page crawling or cache persistence in this release.
+
+Two new pure-logic test groups passed in the chat JavaScript runtime; URL-destination, network, browser and full real-register regression tests remain unexecuted here. Run Node tests and test live before relying on this experimental resolver.

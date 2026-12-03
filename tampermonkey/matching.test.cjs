@@ -8,7 +8,7 @@ const source = fs.readFileSync(path.join(__dirname, 'linkedin-sponsor-checker.us
 function engine() {
     const end = /\binit\(\);\s*\}\)\(\);\s*$/;
     assert.match(source, end);
-    return vm.runInNewContext(source.replace(end, 'return {buildIndex, installIndex, getSponsorStatus, companyProfile, applicationEvidence, cardJobId, collectEvidence};\n})();'), { URL });
+    return vm.runInNewContext(source.replace(end, 'return {buildIndex, installIndex, getSponsorStatus, companyProfile, applicationEvidence, cardJobId, collectEvidence, careersClaims, careersRegisterCandidates, permittedCareersUrl};\n})();'), { URL });
 }
 test('real register: documented brands, agency and uncertain identities', () => {
     const e = engine();
@@ -105,4 +105,50 @@ test('v1.4.1 HiBob is a documented affiliate, not a confirmed vacancy employer',
     assert.doesNotMatch(e.getSponsorStatus('HiBob Consulting Ltd').label, /RELATED ENTITY/);
     e.installIndex(e.buildIndex(header + 'Hi Bob (UK) Limited,London,,Worker (A rating),Global Business Mobility: Senior or Specialist Worker'), 'test');
     assert.doesNotMatch(e.getSponsorStatus('HiBob').label, /RELATED ENTITY/);
+});
+
+test('v1.4.2 universal structured careers claims and conservative register matching', () => {
+    const e = engine();
+    const html = '<script type="application/ld+json">'+JSON.stringify({"@graph":[
+        {"@type":"JobPosting","title":"Support Engineer","hiringOrganization":{"@id":"#employer"},"publisher":{"name":"Do Not Match Ltd"}},
+        {"@id":"#employer","@type":"Organization","name":"Example Brand","legalName":"Example UK Limited","identifier":{"propertyID":"Companies House number","value":"01234567"}},
+        {"@type":"Organization","name":"ATS Publisher Ltd","identifier":{"propertyID":"VAT number","value":"12345678"}}
+    ]})+'</script><footer>Registered in England and Wales. Company number: 87654321</footer>';
+    const claims = e.careersClaims(html);
+    assert.equal(claims.jobPostingCount,1);
+    assert.ok(claims.claims.some(c=>c.name==='Example UK Limited' && c.field==='JobPosting.hiringOrganization.legalName'));
+    assert.ok(!claims.claims.some(c=>c.name==='Do Not Match Ltd'));
+    assert.ok(claims.claims.some(c=>c.name==='ATS Publisher Ltd' && c.field==='PageOrganization.name'));
+    assert.ok(claims.companyNumbers.some(n=>n.number==='01234567' && n.company==='Example UK Limited'));
+    assert.ok(claims.companyNumbers.some(n=>n.number==='87654321' && n.company===null));
+    assert.ok(!claims.companyNumbers.some(n=>n.number==='12345678'));
+    const csv = 'Organisation Name,Town/City,County,Type & Rating,Route\nExample UK Ltd,London,,Worker (A rating),Skilled Worker\nExample Brand Ltd,London,,Worker (A rating),Skilled Worker\nATS Publisher Ltd,London,,Worker (A rating),Global Business Mobility: Senior or Specialist Worker';
+    e.installIndex(e.buildIndex(csv),'test');
+    const found = e.careersRegisterCandidates(claims.claims);
+    assert.equal(found.find(c=>c.name==='Example Brand').matches.length,0);
+    assert.equal(found.find(c=>c.name==='Example UK Limited').matches[0].aRated,true);
+    assert.equal(found.find(c=>c.name==='ATS Publisher Ltd').matches[0].aRated,false);
+    assert.doesNotMatch(e.getSponsorStatus('Example Brand').label,/EXACT REGISTER NAME|RELATED ENTITY/);
+});
+test('v1.4.2 missing, malformed, conflicting and oversized careers evidence', () => {
+    const e=engine();
+    assert.equal(e.careersClaims('<script>alert(1)</script><script type="application/ld+json">{bad}</script>').claims.length,0);
+    assert.equal(e.careersClaims('<script type="application/json">{"@type":"JobPosting","hiringOrganization":{"name":"Fake Ltd"}}</script>').claims.length,0);
+    assert.throws(()=>e.careersClaims('x'.repeat(2_000_001)),/oversized/);
+    const html = '<script type="application/ld+json">'+JSON.stringify({"@graph":[
+        {"@type":"JobPosting","hiringOrganization":{"@id":"#x"}},
+        {"@type":"Organization","@id":"#x","name":"One Ltd"},
+        {"@type":"Organization","@id":"#x","name":"Two Ltd"}
+    ]})+'</script>';
+    assert.ok(!e.careersClaims(html).claims.some(c=>c.field.startsWith('JobPosting')));
+    const csv='Organisation Name,Town/City,County,Type & Rating,Route\nConflict Ltd,London,,Worker (A rating),Skilled Worker\nConflict Ltd,Leeds,,Worker (B rating),Skilled Worker';
+    e.installIndex(e.buildIndex(csv),'test');
+    const match=e.careersRegisterCandidates([{name:'Conflict Limited',field:'test'}])[0].matches[0];
+    assert.equal(match.aRated,false);
+    assert.equal(match.ambiguous,true);
+});
+test('v1.4.2 rejects non-public or unsanitized careers destinations', () => {
+    const e=engine();
+    for (const url of ['https://127.0.0.1/','https://[::1]/','https://localhost/','https://foo.internal/','https://www.linkedin.com/jobs/','https://acme.com/job?token=1','https://user:pass@acme.com/','http://acme.com/']) assert.equal(e.permittedCareersUrl(url),null,url);
+    assert.equal(e.permittedCareersUrl('https://jobs.acme.com/123').hostname,'jobs.acme.com');
 });
