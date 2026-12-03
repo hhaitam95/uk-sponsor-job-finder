@@ -9,6 +9,9 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
+import threading
+from concurrent.futures import ThreadPoolExecutor
 import re
 import sys
 import time
@@ -25,7 +28,7 @@ USER_AGENT = "LondonSponsorJobFinder/0.2 (+https://github.com/hhaitam95/uk-spons
 SEARCH_ENDPOINT = "https://www.bing.com/search"
 ATS_HOSTS = {
     "greenhouse": {"boards.greenhouse.io", "job-boards.greenhouse.io"},
-    "lever": {"jobs.lever.co"},
+    "lever": {"jobs.lever.co", "jobs.eu.lever.co"},
     "ashby": {"jobs.ashbyhq.com"},
     "smartrecruiters": {"careers.smartrecruiters.com", "jobs.smartrecruiters.com"},
     "workable": {"apply.workable.com"},
@@ -92,9 +95,67 @@ def free_search(query: str) -> list[dict[str, str]]:
     return parse_rss_results(payload)
 
 
+def brave_search(query: str) -> list[dict[str, str]]:
+    key = os.environ.get("BRAVE_SEARCH_API_KEY")
+    if not key:
+        raise ValueError("BRAVE_SEARCH_API_KEY is required for Brave discovery")
+    params = urlencode({"q": query, "country": "GB", "search_lang": "en", "count": 10})
+    request = Request(
+        f"https://api.search.brave.com/res/v1/web/search?{params}",
+        headers={"X-Subscription-Token": key, "Accept": "application/json", "User-Agent": USER_AGENT},
+    )
+    with urlopen(request, timeout=30) as response:
+        payload = json.load(response)
+    if not isinstance(payload.get("web"), dict):
+        return []
+    return [
+        {"title": item.get("title", ""), "url": item["url"], "snippet": item.get("description", "")}
+        for item in payload["web"].get("results", []) if item.get("url")
+    ]
+
+
+def write_json_atomic(path: Path, value) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    temporary.replace(path)
+
+
+def parse_date(value):
+    try:
+        date = datetime.fromisoformat((value or "").replace("Z", "+00:00"))
+        return date if date.tzinfo else date.replace(tzinfo=timezone.utc)
+    except (ValueError, AttributeError, TypeError):
+        return None
+
+
+def search_name(name: str) -> str:
+    # Remove legal suffixes, not meaningful words in the employer's name.
+    clean = re.sub(r"(?:[\s,]+(?:limited|ltd\.?|plc|llp|inc\.?))+$", "", name, flags=re.I).strip()
+    return clean or name
+
+
+class RequestPacer:
+    def __init__(self, requests_per_second: float):
+        if not 0 < requests_per_second <= 50:
+            raise ValueError("requests_per_second must be between 0 and 50")
+        self.interval = 1 / requests_per_second
+        self.lock = threading.Lock()
+        self.next_request = 0.0
+
+    def wait(self):
+        with self.lock:
+            delay = max(0, self.next_request - time.monotonic())
+            if delay:
+                time.sleep(delay)
+            self.next_request = time.monotonic() + self.interval
+
+
 def parse_rss_results(payload: bytes) -> list[dict[str, str]]:
     """Parse RSS result items from a search-engine response."""
     root = ET.fromstring(payload)
+    if root.tag != "rss" or root.find("channel") is None:
+        raise ValueError("Unexpected search response; expected RSS channel")
     results = []
     for item in root.findall(".//item"):
         results.append({
@@ -114,9 +175,9 @@ def detect_ats(url: str) -> tuple[str, str]:
             return ats, path[0]
     if host.endswith(".myworkdayjobs.com") and path:
         return "workday", path[0]
-    if host.endswith(".teamtailor.com") and path:
+    if host.endswith(".teamtailor.com"):
         return "teamtailor", host.split(".")[0]
-    if host.endswith(".recruitee.com") and path:
+    if host.endswith(".recruitee.com"):
         return "recruitee", host.split(".")[0]
     return "", ""
 
@@ -181,10 +242,14 @@ def _candidate_for_result(company_name: str, result: dict[str, str]) -> dict | N
         if ats == "greenhouse":
             candidate_url = f"https://{host}/{board}"
         elif ats == "lever":
-            candidate_url = f"https://jobs.lever.co/{board}"
+            candidate_url = f"https://{host}/{board}"
         elif ats == "ashby":
             candidate_url = f"https://jobs.ashbyhq.com/{board}"
         elif ats == "smartrecruiters":
+            candidate_url = f"https://{host}/{board}"
+        elif ats in {"teamtailor", "recruitee"}:
+            candidate_url = f"https://{host}/jobs" if ats == "teamtailor" else f"https://{host}"
+        elif ats == "workable":
             candidate_url = f"https://{host}/{board}"
         else:
             candidate_url = url
@@ -255,15 +320,27 @@ def discover_register(
     limit: int = 25,
     recheck_days: int = 30,
     refresh: bool = False,
+    provider: str = "rss",
+    workers: int = 4,
+    requests_per_second: float = 0.5,
 ) -> tuple[int, int]:
     state_file = Path(state_path)
     output_file = Path(output_path)
-    state = load_json(state_file, {"checked": {}})
+    state = json.loads(state_file.read_text(encoding="utf-8")) if state_file.exists() else {"checked": {}}
     checked = state.setdefault("checked", {})
 
     _, all_rows = read_register(register_path)
     sponsors = filter_sponsor_rows(all_rows)
     pending = []
+    seen = set()
+    if provider not in {"rss", "brave"} or not 1 <= workers <= 32:
+        raise ValueError("Invalid provider or worker count")
+    if provider == "brave" and not os.environ.get("BRAVE_SEARCH_API_KEY"):
+        raise ValueError("BRAVE_SEARCH_API_KEY is required for Brave discovery")
+    # Never increase concurrency against the unsupported public RSS endpoint.
+    pacer = RequestPacer(min(requests_per_second, 0.5) if provider == "rss" else requests_per_second)
+    search = free_search if provider == "rss" else brave_search
+    halted = threading.Event()
     priority_metadata = {}
     priority_path = Path("data/priority_sponsors.csv")
     if priority_path.exists():
@@ -281,45 +358,75 @@ def discover_register(
     for row in sponsors:
         name = row.get("Organisation Name", "").strip()
         key_name = normalise(name)
-        if not name or key_name in mapped:
+        if not name or key_name in mapped or key_name in seen:
             continue
+        seen.add(key_name)
         old = checked.get(key_name, {})
-        last_checked = old.get("last_checked", "")
-        try:
-            last_date = datetime.fromisoformat(last_checked.replace("Z", "+00:00"))
-        except (ValueError, AttributeError):
-            last_date = None
+        last_date = parse_date(old.get("last_checked"))
+        retry_after = parse_date(old.get("retry_after"))
+        if retry_after and retry_after > utc_now():
+            continue
         if not refresh and last_date and last_date >= cutoff:
             continue
         metadata = priority_metadata.get(key_name, {})
         priority_label = metadata.get("priority", "normal").casefold()
         priority_rank = 0 if priority_label == "high" else 1 if priority_label == "medium" else 2
-        pending.append((priority_rank, name))
+        # Initial coverage wins over refreshing previously researched employers.
+        pending.append((bool(last_date), priority_rank, last_date or datetime.min.replace(tzinfo=timezone.utc), name))
 
     attempted = 0
     errors = 0
-    for _, name in sorted(pending, key=lambda item: (item[0], item[1].casefold()))[:max(0, limit)]:
-        query = f'"{name}" official company website careers jobs'
-        try:
-            results = free_search(query)
-            record = discover_one(name, results)
-            record["search_query"] = query
-            record["search_provider"] = "Bing RSS (public, no API key)"
-            record.update(priority_metadata.get(normalise(name), {}))
-            checked[normalise(name)] = record
-            attempted += 1
-            print(f"[{record['status']}] {name}")
-            # Be polite to the public search endpoint. If it throttles us, the
-            # failed sponsor remains eligible for the next run.
-            time.sleep(2)
-        except (HTTPError, URLError, TimeoutError, ValueError, ET.ParseError) as exc:
-            errors += 1
-            print(f"[WARN] {name}: {exc}", file=sys.stderr)
+    selected = sorted(pending, key=lambda item: (item[0], item[1], item[2], item[3].casefold()))[:max(0, limit)]
 
-    state["updated_at"] = iso_now()
-    state["register_file"] = Path(register_path).name
-    state_file.parent.mkdir(parents=True, exist_ok=True)
-    state_file.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
+    def run_one(name):
+        query = f'"{search_name(name)}" careers jobs UK'
+        pacer.wait()
+        if halted.is_set():
+            return name, query, None, None
+        try:
+            return name, query, discover_one(name, search(query)), None
+        except (HTTPError, URLError, TimeoutError, ValueError, ET.ParseError, OSError) as exc:
+            if isinstance(exc, HTTPError) and exc.code in {401, 403, 429}:
+                halted.set()
+            return name, query, None, exc
+
+    def checkpoint():
+        state["updated_at"] = iso_now()
+        state["register_file"] = Path(register_path).name
+        write_json_atomic(state_file, state)
+
+    # Bound in-flight work and checkpoint after every chunk. A throttled provider
+    # stops the batch instead of burning the rest of the quota on failures.
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for offset in range(0, len(selected), workers * 4):
+            chunk = selected[offset:offset + workers * 4]
+            for name, query, record, error in pool.map(run_one, [item[3] for item in chunk]):
+                key = normalise(name)
+                if error is not None:
+                    errors += 1
+                    old = checked.setdefault(key, {"sponsor_name": name, "status": "search_error"})
+                    old["last_attempted"] = iso_now()
+                    old["retry_after"] = (utc_now() + timedelta(hours=6)).isoformat()
+                    old["search_error"] = str(error)[:200]
+                    print(f"[WARN] {name}: {error}", file=sys.stderr)
+                elif record is not None:
+                    attempted += 1
+                    old = checked.get(key, {})
+                    if old.get("candidate") and not record.get("candidate"):
+                        # A search miss does not invalidate a previously found board.
+                        record = dict(old, last_checked=record["last_checked"], last_search_status="not_found")
+                    record.pop("retry_after", None)
+                    record.pop("search_error", None)
+                    record["search_query"] = query
+                    record["search_provider"] = "Brave Search API" if provider == "brave" else "Bing RSS"
+                    record.update(priority_metadata.get(key, {}))
+                    checked[key] = record
+                    print(f"[{record['status']}] {name}")
+            checkpoint()
+            if halted.is_set():
+                print("Search provider refused or throttled requests; stopping this batch.", file=sys.stderr)
+                break
+    checkpoint()
 
     records = sorted(
         checked.values(),
@@ -329,9 +436,11 @@ def discover_register(
         ),
     )
     output_file.parent.mkdir(parents=True, exist_ok=True)
-    output_file.write_text(json.dumps(records, indent=2, ensure_ascii=False), encoding="utf-8")
+    write_json_atomic(output_file, records)
     print(f"London sponsors in register: {len(sponsors):,}")
-    print(f"Searches attempted this run: {attempted:,}")
+    print(f"Unique unmapped sponsor names: {len(seen):,}")
+    print(f"Eligible for discovery this run: {len(pending):,}")
+    print(f"Successful searches this run: {attempted:,}")
     print(f"Search errors: {errors:,}")
     print(f"Cached candidates: {sum(item.get('status') == 'candidate_found' for item in records):,}")
     print(f"Saved candidates: {output_file}")
@@ -346,6 +455,9 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--recheck-days", type=int, default=30)
     parser.add_argument("--refresh", action="store_true")
+    parser.add_argument("--provider", choices=("rss", "brave"), default="rss")
+    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--requests-per-second", type=float, default=0.5)
     args = parser.parse_args()
     _, errors = discover_register(
         args.register,
@@ -354,6 +466,9 @@ def main() -> int:
         limit=args.limit,
         recheck_days=args.recheck_days,
         refresh=args.refresh,
+        provider=args.provider,
+        workers=args.workers,
+        requests_per_second=args.requests_per_second,
     )
     # Search throttling should not prevent the static directory from deploying.
     if errors:
