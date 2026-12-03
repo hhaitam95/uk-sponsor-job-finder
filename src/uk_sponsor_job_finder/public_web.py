@@ -10,7 +10,7 @@ import socket
 from functools import lru_cache
 from urllib.error import HTTPError
 from urllib.parse import urlsplit, urlunsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 from urllib.robotparser import RobotFileParser
 
 USER_AGENT = "UKSponsorJobFinder/0.3 (+https://github.com/hhaitam95/uk-sponsor-job-finder)"
@@ -30,16 +30,24 @@ def assert_public_url(url: str) -> None:
 
 
 class PublicRedirectHandler(HTTPRedirectHandler):
+    def __init__(self, respect_robots=False):
+        super().__init__()
+        self.respect_robots = respect_robots
+
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         assert_public_url(newurl)
+        if self.respect_robots:
+            check_robots(newurl)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def read_public_text(url: str, *, max_bytes: int = MAX_PAGE_BYTES, timeout: int = 12) -> tuple[str, str]:
+def read_public_text(url: str, *, max_bytes: int = MAX_PAGE_BYTES, timeout: int = 12, respect_robots: bool = False) -> tuple[str, str]:
     assert_public_url(url)
+    if respect_robots:
+        check_robots(url)
     request = Request(url, headers={"User-Agent": USER_AGENT,
                                    "Accept": "text/html,application/xml,text/plain,*/*;q=0.1"})
-    with build_opener(PublicRedirectHandler()).open(request, timeout=timeout) as response:
+    with build_opener(ProxyHandler({}), PublicRedirectHandler(respect_robots)).open(request, timeout=timeout) as response:
         payload = response.read(max_bytes + 1)
         if len(payload) > max_bytes:
             raise ValueError("Public response exceeds size limit")
@@ -66,14 +74,12 @@ def _robots(origin: str) -> RobotFileParser:
     return parser
 
 
-def fetch_public_page(url: str) -> tuple[str, str]:
+def check_robots(url: str) -> None:
     parsed = urlsplit(url)
     origin = urlunsplit((parsed.scheme, parsed.netloc, "", "", ""))
     if not _robots(origin).can_fetch(USER_AGENT, url):
         raise PermissionError("robots.txt disallows this page")
-    html, final_url = read_public_text(url)
-    final = urlsplit(final_url)
-    final_origin = urlunsplit((final.scheme, final.netloc, "", "", ""))
-    if final_origin != origin and not _robots(final_origin).can_fetch(USER_AGENT, final_url):
-        raise PermissionError("Destination robots.txt disallows this page")
-    return html, final_url
+
+
+def fetch_public_page(url: str) -> tuple[str, str]:
+    return read_public_text(url, respect_robots=True)
