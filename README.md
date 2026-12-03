@@ -47,7 +47,7 @@ This is a best-effort use of a public search page, **not a supported search API*
 
 ### How discovery works
 
-- Each scheduled run searches up to 100 London sponsor entities that do not already have a configured source and have not been searched in the previous 30 days. Curated high-priority employers are searched first.
+- An optional manual search run can research London sponsor entities that do not already have a configured source and have not been searched in the previous 30 days. Curated high-priority employers are searched first.
 - The curated high-priority technology, SaaS, AI, fintech and gaming employers in `data/priority_sponsors.csv` are researched before the rest of the register.
 - Use the manual workflow input to change the batch size or force a recheck.
 - Search results are ranked using company-name matches, careers-page signals, and known ATS domains.
@@ -147,7 +147,7 @@ The `London Sponsor Job Finder` workflow runs every four hours and can also be s
 1. Runs the Python test suite.
 2. Exports all London A-rated Skilled Worker sponsors.
 3. Scans the configured public careers feeds.
-4. Searches up to 100 not-yet-researched sponsor entities, prioritising the curated employer list (using a free public RSS search page, no secret required).
+4. Imports public career directories if needed; optional RSS fallback is disabled by default.
 5. Rebuilds the site data and commits refreshed discovery state.
 6. Deploys the Bootstrap website to GitHub Pages.
 7. Uploads downloadable CSV reports as a workflow artifact.
@@ -172,43 +172,59 @@ normalized employer names for network queries, keeps the full London directory,
 and prioritises previously unresearched employers before refreshing old searches.
 A missing search result is not proof that an employer has no careers page.
 
-### First pass
+### First pass: free bulk matching
 
-Use Actions → London Sponsor Job Finder → Run workflow (main branch, after merge).
-Start with 100–500 employers and inspect discovery counts and errors before
-increasing the batch. The default RSS provider is paced at at most 0.5 requests
-per second and stops a batch when blocked or throttled. It is not a suitable
-guaranteed high-volume search service.
-
-For a faster backfill there is an **opt-in Brave Search API** provider. It is
-not required for normal runs and is never selected by the schedule automatically.
-Review the provider's current pricing, plan rate limits and data-storage rights
-first. Create a repository Actions secret named `BRAVE_SEARCH_API_KEY`; do not
-commit it. Select `search_provider=brave`, choose `search_limit` to cap spend,
-and set `search_rps` no higher than your plan permits. Use a small pilot first.
-One successful search request is made per selected employer (additional
-homepage requests may occur without the search API). The query strips common
-legal suffixes and tries to resolve a direct career link on a plausible
-company homepage.
-
-For local execution:
+Use **Actions → Bulk career-page discovery → Run workflow** on the desired
+branch (available for manual dispatch once merged to the default branch).
+The workflow first downloads public ATS directories and matches all London
+sponsor names locally. A second optional job joins unresolved sponsor names
+to London-area business websites in Overture Maps Places and follows explicit
+career links on those sites. It does not invent domains or bypass robots rules.
+No paid search provider or API key is required. The job scan is separate.
 
 ```bash
-python -m uk_sponsor_job_finder.discovery \
+python -m uk_sponsor_job_finder.bulk_discovery \
+  --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv
+
+# Optional second pass; DuckDB runs locally, not on a paid query service.
+python -m pip install duckdb
+python -m uk_sponsor_job_finder.bulk_websites \
   --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
-  --state data/discovery_state.json \
-  --out docs/data/discovery-candidates.json \
-  --limit 1000 --provider rss
+  --max-minutes 60
 ```
 
-Search results and retry deadlines persist between runs. Failed searches do not
-delete an existing mapping. The initial coverage queue skips duplicate names
-and prioritises employers that have not yet been searched. State writes are
-atomic local checkpoints; GitHub Actions commits state at the end of a
-successful build. Use bounded batches so a cancelled runner does not lose an
-entire long backfill. Large-scale results may eventually require sharding
-state or migrating to an external database rather than committing a large
-JSON file to Git.
+The bulk importer uses exact normalized names and legal-suffix variants.
+Removing a UK suffix or matching an ambiguous short name produces a review-only
+lead. Neither a directory match nor a linked career page proves the legal
+entity relationship. The second pass saves website mappings separately from
+career pages; a homepage without a careers link is not counted as a career
+page. Missing or blocked pages remain unresolved.
+
+Input directories are pinned to specific public Git commits for reproducibility.
+Sources and attribution:
+
+- [ATS Scrapers](https://github.com/kalil0321/ats-scrapers), public ATS tenant
+  CSVs, [upstream seed-source licences](https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/SOURCES.md)
+  including [Latmay](https://huggingface.co/datasets/latmay/ats-career-page-urls)
+  (CC BY 4.0) and [Common Crawl](https://commoncrawl.org/).
+- [LastRound AI ATS directory](https://github.com/fyrosofttech/lastroundai-hiring-data/tree/main/ats-directory)
+  (CC BY 4.0), attribution: LastRound AI,
+  [Job Posting Pay Transparency Study](https://lastroundai.com/blog/salary-transparency-study-2026).
+- [Overture Maps Foundation Places](https://docs.overturemaps.org/guides/places/),
+  [data licensing and attribution](https://docs.overturemaps.org/attribution/).
+  The release can be changed when the pinned snapshot is retired.
+
+Results persist in `data/discovery_state.json` and
+`docs/data/discovery-candidates.json`. The two summaries in `data/`
+report matched, unmatched, failed and ambiguous records. The website lookup
+cache saves repeated homepage work. The initial pilot is recorded separately
+in `data/bulk_discovery_pilot.json`.
+
+A small, conservative RSS fallback still exists for unresolved names, but
+is disabled by default. It is not a guaranteed bulk-search API. The main
+job-scan workflow imports public directories on its first run or when
+`bulk_refresh` is selected; it does not search tens of thousands of companies
+individually by default.
 
 ### Incremental job checks
 
@@ -234,14 +250,16 @@ bypassed. Discovered employer mappings are not verified sponsorship offers.
 
 ### Capacity planning
 
-At 100 searches per run and six scheduled runs per day, an ideal 40,000-name
-backfill requires about 67 days, before throttling and failures. At an
-authorised 5 requests/second, 40,000 search requests alone take about 2.2
-hours, excluding network overhead, source discovery, job scans and runner
-limits. These are arithmetic throughput estimates, not measured performance.
-Use a provider with sufficient quota for a fast backfill, and run in
-checkpointed batches. The 1,000-source refresh cap is also a throughput
-limit: 6,000 sources/day at the current schedule. As the source registry
-grows, increase scan capacity or move scheduling and durable state to a
-dedicated worker/database. Do not equate scanning an employer with finding
-a live matching vacancy.
+The measured pilot checked all 44,606 unique London sponsor names against
+53,363 external directory rows in 6.83 seconds, finding 1,398 candidate
+mappings (842 meeting the supported-adapter confidence threshold). This
+was a directory join, not a live check of every career page. The full import
+and business-directory pass may find more; coverage is limited by the open
+datasets, ambiguous names, employers without published websites and blocked
+or dynamic sites. No free data source guarantees a valid career URL for every
+sponsor.
+
+The 1,000-source refresh cap is a throughput limit: up to 6,000 sources/day
+at the current schedule. As the source registry grows, increase scan
+capacity or move scheduling and durable state to a dedicated worker/database.
+Do not equate scanning an employer with finding a live matching vacancy.
