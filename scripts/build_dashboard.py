@@ -132,6 +132,8 @@ def build(args) -> dict:
                 "Sponsor-register listing does not confirm sponsorship for this vacancy.",
             ),
             "relationship_note": job.get("relationship_note", ""),
+            "last_verified_at": job.get("last_verified_at", ""),
+            "scan_status": job.get("scan_status", ""),
         })
 
     for job in manual_rows:
