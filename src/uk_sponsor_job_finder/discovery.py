@@ -174,7 +174,10 @@ def detect_ats(url: str) -> tuple[str, str]:
         if host in hosts and path:
             return ats, path[0]
     if host.endswith(".myworkdayjobs.com") and path:
-        return "workday", path[0]
+        if re.fullmatch(r"[a-z]{2}-[a-z]{2}", path[0], re.I):
+            path = path[1:]
+        if path:
+            return "workday", path[0]
     if host.endswith(".teamtailor.com"):
         return "teamtailor", host.split(".")[0]
     if host.endswith(".recruitee.com"):
@@ -249,7 +252,7 @@ def _candidate_for_result(company_name: str, result: dict[str, str]) -> dict | N
             candidate_url = f"https://{host}/{board}"
         elif ats in {"teamtailor", "recruitee"}:
             candidate_url = f"https://{host}/jobs" if ats == "teamtailor" else f"https://{host}"
-        elif ats == "workable":
+        elif ats in {"workable", "workday"}:
             candidate_url = f"https://{host}/{board}"
         else:
             candidate_url = url
