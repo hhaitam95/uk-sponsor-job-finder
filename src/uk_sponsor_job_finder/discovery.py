@@ -17,12 +17,14 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, urlsplit, urlunsplit
+from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
 from .sponsors import filter_sponsor_rows, read_register
+from .public_web import fetch_public_page
 
 USER_AGENT = "LondonSponsorJobFinder/0.2 (+https://github.com/hhaitam95/uk-sponsor-job-finder)"
 SEARCH_ENDPOINT = "https://www.bing.com/search"
@@ -317,6 +319,102 @@ def discover_one(company_name: str, results: list[dict[str, str]]) -> dict:
     }
 
 
+class CareerLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.href = ""
+        self.label = []
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag == "a":
+            self.href = values.get("href") or ""
+            self.label = []
+        elif tag == "iframe" and values.get("src"):
+            self.links.append((values["src"], ""))
+
+    def handle_data(self, data):
+        if self.href:
+            self.label.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.href:
+            self.links.append((self.href, " ".join(self.label)))
+            self.href = ""
+            self.label = []
+
+
+def linked_career_candidates(name: str, homepage: str, html: str) -> list[dict]:
+    parser = CareerLinks()
+    parser.feed(html)
+    host = (urlsplit(homepage).hostname or "").removeprefix("www.")
+    candidates = {}
+    for href, label in parser.links:
+        url = _clean_url(urljoin(homepage, href))
+        if not url:
+            continue
+        parsed = urlsplit(url)
+        target = (parsed.hostname or "").removeprefix("www.")
+        ats, board = detect_ats(url)
+        if _is_aggregator(target):
+            continue
+        if not ats and target != host and not target.endswith("." + host):
+            continue
+        if not ats and not any(term in (parsed.path + " " + label).casefold() for term in CAREER_TERMS):
+            continue
+        if ats and board.casefold() in {"job", "jobs", "j", "careers", "apply"}:
+            continue
+        result = _candidate_for_result(name, {"url": url, "title": f"{name} {label}", "snippet": ""})
+        if result is None:
+            continue
+        result["confidence_score"] = max(65, result["confidence_score"])
+        result["confidence"] = "high" if result["confidence_score"] >= 75 else "medium"
+        result["reasons"].append("career link on candidate company website")
+        result["linked_from"] = homepage
+        candidates[result["candidate_url"]] = result
+    return sorted(candidates.values(), key=lambda row: (row["candidate_type"] == "ats_board", row["confidence_score"]), reverse=True)
+
+
+def enrich_homepage(record: dict) -> dict:
+    """Follow at most one plausible homepage to find a direct careers link."""
+    candidate = record.get("candidate") or {}
+    options = [candidate, *record.get("alternatives", [])]
+    if any(item.get("candidate_type") in {"ats_board", "careers_page"} and
+           item.get("confidence_score", 0) >= 55 for item in options):
+        return record
+    homes = []
+    for item in options:
+        if item.get("candidate_type") != "company_site" or item.get("confidence_score", 0) < 50:
+            continue
+        url = item.get("candidate_url", "")
+        parsed = urlsplit(url)
+        host = parsed.hostname or ""
+        if not any(reason.startswith("company token in host:") for reason in item.get("reasons", [])):
+            continue
+        if host.split(".")[0] in {"login", "accounts", "account", "dashboard", "support", "store", "investor", "owners"}:
+            continue
+        homes.append((item.get("confidence_score", 0), not parsed.path.strip("/"),
+                      urlunsplit((parsed.scheme, parsed.netloc, "/", "", ""))))
+    if not homes:
+        return record
+    homepage = max(homes)[2]
+    try:
+        html, final_url = fetch_public_page(homepage)
+        # Do not infer a mapping from a redirect to an unrelated domain.
+        original_host = (urlsplit(homepage).hostname or "").removeprefix("www.")
+        final_host = (urlsplit(final_url).hostname or "").removeprefix("www.")
+        if original_host != final_host:
+            return record
+        links = linked_career_candidates(record["sponsor_name"], final_url, html)
+    except (OSError, ValueError, TimeoutError):
+        return record
+    if links:
+        record["candidate"] = links[0]
+        record["alternatives"] = (links[1:] + options)[:3]
+    return record
+
+
 def load_json(path: Path, default):
     if not path.exists():
         return default
@@ -401,7 +499,7 @@ def discover_register(
         if halted.is_set():
             return name, query, None, None
         try:
-            return name, query, discover_one(name, search(query)), None
+            return name, query, enrich_homepage(discover_one(name, search(query))), None
         except (HTTPError, URLError, TimeoutError, ValueError, ET.ParseError, OSError) as exc:
             if isinstance(exc, HTTPError) and exc.code in {401, 403, 429}:
                 halted.set()
