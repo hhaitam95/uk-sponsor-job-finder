@@ -352,3 +352,47 @@ test('v1.4.8 name-only discovery stays separate from vacancy identity', () => {
     eq(url.pathname,'/search/companies');
     eq(url.searchParams.get('q'),'Example & Sons Limited');
 });
+
+
+test('v1.4.9 normalized discovery is one-way, bounded and never legal identity', () => {
+    const e=engine();
+    const header='Organisation Name,Town/City,County,Type & Rating,Route\n';
+    const row=(name,rating='Worker (A rating)',route='Skilled Worker')=>[name,'London','',rating,route].join(',');
+    const csv=header+[
+        row('Clear Score Technology Limited'), row('Clear Score Services Limited','Worker (B rating)'),
+        row('Formula One Management Limited'),row('Formula 1 Events Ltd','Worker (B rating)'),
+        row('The Boston Consulting Group UK LLP'),row('Boston Limited'),
+        row('Northern Light Technologies Ltd'),row('Northern Lights Ltd'),
+        row('Atlas Limited'),row('Atlas Research UK Ltd'),
+        row('Lloyds Bank plc'),row('Bank of Scotland plc','Worker (B rating)'),
+        row('Opto Talent Ltd'),row('Nova Space Technologies Ltd','Worker (A rating)','Global Business Mobility: Senior or Specialist Worker')
+    ].join('\n');
+    e.installIndex(e.buildIndex(csv),'test');
+    const names=n=>e.getSponsorStatus(n).candidates.flatMap(c=>c.names);
+    for(const [brand,expected] of [
+        ['ClearScore','Clear Score Technology Limited'],
+        ['Formula 1','Formula One Management Limited'],
+        ['Boston Consulting Group (BCG)','The Boston Consulting Group UK LLP'],
+        ['NorthernLight','Northern Light Technologies Ltd']
+    ]) {
+        const r=e.getSponsorStatus(brand);
+        assert.ok(names(brand).includes(expected),brand);
+        assert.match(r.label,/POSSIBLE A-RATED/,brand);
+        assert.equal(r.status,'other');
+        assert.ok(r.candidates.find(c=>c.names.includes(expected)).reasons.some(x=>x.includes('Normalized name prefix')));
+    }
+    assert.ok(!names('Boston Consulting Group (BCG)').includes('Boston Limited'));
+    assert.ok(!names('Boston Consulting Group (XYZ)').includes('The Boston Consulting Group UK LLP'));
+    assert.ok(!names('NorthernLight').includes('Northern Lights Ltd'));
+    assert.ok(!names('Atlas Research').includes('Atlas Limited'));
+    assert.ok(!names('ClearScore Limited').includes('Clear Score Technology Limited'));
+    assert.ok(names('ClearScore').includes('Clear Score Services Limited'));
+    assert.ok(names('Formula 1').includes('Formula 1 Events Ltd'));
+    assert.match(e.getSponsorStatus('Lloyds Banking Group').label,/RELATED ENTITY/);
+    assert.match(e.getSponsorStatus('Opto Talent').label,/RECRUITMENT AGENCY/);
+    assert.doesNotMatch(e.getSponsorStatus('Opto Talent Solutions').label,/RECRUITMENT AGENCY/);
+    assert.doesNotMatch(e.getSponsorStatus('NovaSpace').label,/POSSIBLE A-RATED|LIKELY A-RATED|EXACT REGISTER NAME/);
+    assert.match(e.getSponsorStatus('Clear Score Technology Limited').label,/EXACT REGISTER NAME/);
+    e.installIndex(e.buildIndex(header+row('Clear Score Technology Limited','Worker (B rating)')),'test');
+    assert.doesNotMatch(e.getSponsorStatus('ClearScore').label,/POSSIBLE A-RATED|LIKELY A-RATED|EXACT REGISTER NAME/);
+});
