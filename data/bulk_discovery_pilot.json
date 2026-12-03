@@ -1,0 +1,20 @@
+{
+  "unique_sponsor_names": 44606,
+  "configured_sponsors": 7,
+  "directory_rows": 53363,
+  "directory_matches": 1398,
+  "new_candidates": 1394,
+  "improved_candidates": 3,
+  "supported_feed_matches": 842,
+  "review_only_matches": 556,
+  "directory_unmatched": 43201,
+  "sponsor_register_records": 44687,
+  "directory_failures": [],
+  "finished_at": "2026-12-03T08:38:07+00:00",
+  "elapsed_seconds": 6.83,
+  "source_revisions": {
+    "ats_scrapers": "9672b1ca5a7efd38067076f268aa2554f98dafb9",
+    "last_round": "2816bfadd65b7bbec23701dd036bcc7496c729db"
+  },
+  "execution": "Pilot: eight supported ATS directories plus LastRound AI; full source import pending"
+}

@@ -21,8 +21,8 @@
       <div class="eyebrow mb-2">UK Skilled Worker research</div>
       <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3">
         <div>
-          <h1 class="display-6 fw-bold mb-2">London sponsor directory</h1>
-          <p class="lead text-secondary mb-0">Search the London A-rated sponsor list and see which employers have careers pages or relevant technical support vacancies.</p>
+          <h1 class="display-6 fw-bold mb-2">Fresh London support jobs</h1>
+          <p class="lead text-secondary mb-0">Find recent Product Support and Technical Support jobs at employers matched to the London A-rated sponsor register. Only recently rechecked vacancies are displayed.</p>
         </div>
         <div class="text-lg-end small text-secondary">
           <div>Data refreshed</div>
@@ -50,7 +50,43 @@
         <div class="stat-card h-100"><div class="stat-label">Need research</div><div class="stat-number" id="stat-research">—</div></div>
       </div>
       <div class="col-12 col-xl">
-        <div class="stat-card h-100"><div class="stat-label">Relevant roles &amp; leads</div><div class="stat-number" id="stat-jobs">—</div></div>
+        <div class="stat-card h-100"><div class="stat-label">Recently verified roles</div><div class="stat-number" id="stat-jobs">—</div></div>
+      </div>
+    </section>
+
+    <section class="card border-0 shadow-sm mb-4">
+      <div class="card-body p-3 p-lg-4">
+        <div class="mb-3">
+          <h2 class="h4 mb-1">Currently listed vacancies</h2>
+          <p class="text-secondary small mb-0">Newest confirmed posting dates first. Undated but currently listed roles appear below. Listings disappear when their last successful check is over 45 minutes old.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+          <label for="job-age" class="small fw-semibold">Posting age</label>
+          <select id="job-age" class="form-select form-select-sm w-auto">
+            <option value="all">All recently verified</option>
+            <option value="1">Posted within 24 hours</option>
+            <option value="7">Posted within 7 days</option>
+            <option value="unknown">Posting date unknown</option>
+          </select>
+          <span id="job-age-count" class="small text-secondary"></span>
+        </div>
+        <p id="fresh-status" class="small text-secondary" role="status">Checking fresh vacancy data…</p>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Employer / sponsor</th>
+                <th scope="col">Position</th>
+                <th scope="col">Location</th>
+                <th scope="col">Match</th>
+                <th scope="col">Application</th>
+              </tr>
+            </thead>
+            <tbody id="jobs-body">
+              <tr><td colspan="5" class="text-center text-secondary py-4">Loading vacancy data…</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -80,7 +116,7 @@
                 <th scope="col">Register location</th>
                 <th scope="col">Careers page</th>
                 <th scope="col">Discovery status</th>
-                <th scope="col" class="text-end">Relevant leads</th>
+                <th scope="col" class="text-end">Recently verified roles</th>
               </tr>
             </thead>
             <tbody id="sponsors-body">
@@ -101,35 +137,10 @@
 
     <section class="card border-0 shadow-sm mb-4">
       <div class="card-body p-3 p-lg-4">
-        <div class="mb-3">
-          <h2 class="h4 mb-1">Relevant vacancies and researched leads</h2>
-          <p class="text-secondary small mb-0">Prioritised against a Product Support / Technical Support profile. Manual leads are shown separately from automatically scanned vacancies.</p>
-        </div>
-        <div class="table-responsive">
-          <table class="table table-hover align-middle mb-0">
-            <thead>
-              <tr>
-                <th scope="col">Employer / sponsor</th>
-                <th scope="col">Position</th>
-                <th scope="col">Location</th>
-                <th scope="col">Match</th>
-                <th scope="col">Application</th>
-              </tr>
-            </thead>
-            <tbody id="jobs-body">
-              <tr><td colspan="5" class="text-center text-secondary py-4">Loading vacancy data…</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="card border-0 shadow-sm mb-4">
-      <div class="card-body p-3 p-lg-4">
         <div class="d-flex flex-column flex-md-row justify-content-between gap-2 mb-3">
           <div>
             <h2 class="h4 mb-1">Careers pages to review</h2>
-            <p class="text-secondary small mb-0">Search discoveries that still need a human to confirm the brand and legal-entity relationship.</p>
+            <p class="text-secondary small mb-0">Public directory and career-link discoveries that still need a human to confirm the brand and legal-entity relationship.</p>
           </div>
           <span class="badge text-bg-warning align-self-start" id="review-count">0 to review</span>
         </div>
@@ -142,6 +153,9 @@
     <footer class="small text-secondary pt-2 pb-4">
       Built from the UK Home Office Worker and Temporary Worker sponsor register. Job matching is a prioritisation aid, not immigration or legal advice. Check the latest official register and current UK immigration rules independently.
       <div class="mt-1">Project: <a href="https://github.com/hhaitam95/uk-sponsor-job-finder" target="_blank" rel="noopener">github.com/hhaitam95/uk-sponsor-job-finder</a></div>
+      <p class="mb-1">Career-directory data: <a href="https://github.com/kalil0321/ats-scrapers">ATS Scrapers</a> (including <a href="https://huggingface.co/datasets/latmay/ats-career-page-urls">Latmay</a> and <a href="https://commoncrawl.org/">Common Crawl</a>), <a href="https://github.com/fyrosofttech/lastroundai-hiring-data/tree/main/ats-directory">LastRound AI</a> (<a href="https://lastroundai.com/blog/salary-transparency-study-2026">Pay Transparency Study</a>, CC BY 4.0), and <a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation</a>. Candidate matches are not verified employer mappings.</p>
+      <p>Data by <a href="https://yubhub.co">YubHub</a> (CC BY 4.0); checked independently against employer listings. Posting dates are shown only when supported by employer evidence.</p>
+      <p>Additional discovery leads: <a href="https://github.com/ConorsCode/open-jobs-data">Open Jobs Data</a>. All displayed roles are independently checked against the original employer source.</p>
     </footer>
   </main>
   <script src="./app.js"></script>

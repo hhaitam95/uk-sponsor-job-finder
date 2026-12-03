@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import json
+import time
 import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import quote, urljoin, urlsplit
 from urllib.request import Request, urlopen
+
+from .public_web import fetch_public_page
 
 USER_AGENT = "UKSponsorJobFinder/0.2 (+https://github.com/hhaitam95/uk-sponsor-job-finder)"
 JOB_PATH_TERMS = ("job", "career", "vacanc", "position", "opening", "opportunit")
@@ -145,7 +148,9 @@ def fetch_greenhouse(source: dict) -> list[dict[str, str]]:
     endpoint = f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs?content=true"
     payload = json.loads(fetch_text(endpoint))
     jobs = []
-    for item in payload.get("jobs", []):
+    if not isinstance(payload, dict) or not isinstance(payload.get("jobs"), list):
+        raise ValueError("Invalid Greenhouse listing response")
+    for item in payload["jobs"]:
         jobs.append(_make_job(
             company=source["company_name"],
             title=item.get("title", ""),
@@ -165,7 +170,9 @@ def fetch_lever(source: dict) -> list[dict[str, str]]:
     endpoint = f"https://{host}/v0/postings/{site}?mode=json"
     payload = json.loads(fetch_text(endpoint))
     jobs = []
-    for item in payload if isinstance(payload, list) else []:
+    if not isinstance(payload, list):
+        raise ValueError("Invalid Lever listing response")
+    for item in payload:
         categories = item.get("categories") or {}
         jobs.append(_make_job(
             company=source["company_name"],
@@ -186,7 +193,9 @@ def fetch_ashby(source: dict) -> list[dict[str, str]]:
     endpoint = f"https://api.ashbyhq.com/posting-api/job-board/{board}?includeCompensation=true"
     payload = json.loads(fetch_text(endpoint))
     jobs = []
-    for item in payload.get("jobs", []):
+    if not isinstance(payload, dict) or not isinstance(payload.get("jobs"), list):
+        raise ValueError("Invalid Ashby listing response")
+    for item in payload["jobs"]:
         if item.get("isListed") is False:
             continue
         locations = [item.get("location", "")]
@@ -228,7 +237,9 @@ def fetch_smartrecruiters(source: dict) -> list[dict[str, str]]:
             f"?limit={limit}&offset={offset}&destination=PUBLIC"
         )
         payload = json.loads(fetch_text(endpoint))
-        page = payload.get("content", [])
+        if not isinstance(payload, dict) or not isinstance(payload.get("content"), list):
+            raise ValueError("Invalid SmartRecruiters listing response")
+        page = payload["content"]
         for item in page:
             location = item.get("location") or {}
             location_text = ", ".join(
@@ -278,6 +289,8 @@ def fetch_teamtailor(source: dict) -> list[dict[str, str]]:
     """Read Teamtailor's public RSS feed from the careers site's jobs page."""
     endpoint = _teamtailor_feed_url(source)
     root = ET.fromstring(fetch_text(endpoint).encode("utf-8"))
+    if root.tag != "rss" or root.find("channel") is None:
+        raise ValueError("Invalid Teamtailor RSS response")
     jobs = []
     for item in root.findall(".//item"):
         title = item.findtext("title", default="").strip()
@@ -311,9 +324,9 @@ def fetch_recruitee(source: dict) -> list[dict[str, str]]:
     board = quote(source["board"], safe="")
     endpoint = f"https://{board}.recruitee.com/api/offers/"
     payload = json.loads(fetch_text(endpoint))
-    offers = payload if isinstance(payload, list) else (
-        payload.get("offers") or payload.get("jobs") or payload.get("data") or []
-    )
+    offers = payload if isinstance(payload, list) else next((payload[key] for key in ("offers", "jobs", "data") if isinstance(payload, dict) and isinstance(payload.get(key), list)), None)
+    if not isinstance(offers, list):
+        raise ValueError("Invalid Recruitee listing response")
     jobs = []
     for item in offers:
         if not isinstance(item, dict):
@@ -352,9 +365,9 @@ def fetch_workable(source: dict) -> list[dict[str, str]]:
     board = quote(source["board"], safe="")
     endpoint = f"https://www.workable.com/api/accounts/{board}?details=true"
     payload = json.loads(fetch_text(endpoint))
-    postings = payload if isinstance(payload, list) else (
-        payload.get("jobs") or payload.get("results") or payload.get("data") or []
-    )
+    postings = payload if isinstance(payload, list) else next((payload[key] for key in ("jobs", "results", "data") if isinstance(payload, dict) and isinstance(payload.get(key), list)), None)
+    if not isinstance(postings, list):
+        raise ValueError("Invalid Workable listing response")
     jobs = []
     for item in postings:
         if not isinstance(item, dict):
@@ -470,7 +483,7 @@ def fetch_jsonld_site(source: dict, max_pages: int = 6) -> list[dict[str, str]]:
     if not page_url:
         raise ValueError("JSON-LD source requires page_url or careers_url")
 
-    root_html = fetch_text(page_url)
+    root_html, page_url = fetch_public_page(page_url)
     root = urlsplit(page_url)
     allowed_host = (root.hostname or "").casefold()
     collected = _jsonld_jobs(root_html, source, page_url)
@@ -493,8 +506,9 @@ def fetch_jsonld_site(source: dict, max_pages: int = 6) -> list[dict[str, str]]:
 
     for job_page in page_candidates[: max(0, max_pages - 1)]:
         try:
-            html = fetch_text(job_page)
-            collected.extend(_jsonld_jobs(html, source, job_page))
+            html, final_url = fetch_public_page(job_page)
+            if (urlsplit(final_url).hostname or "").casefold() == allowed_host:
+                collected.extend(_jsonld_jobs(html, source, final_url))
         except Exception:
             # One dead or blocked detail page must not hide other public vacancies.
             continue
@@ -510,6 +524,61 @@ def fetch_jsonld_page(source: dict) -> list[dict[str, str]]:
     return fetch_jsonld_site(source)
 
 
+def _workday_page(endpoint: str, offset: int, limit: int, search: str) -> dict:
+    request = Request(endpoint, method="POST",
+        data=json.dumps({"appliedFacets": {}, "limit": limit, "offset": offset,
+                         "searchText": search}).encode("utf-8"),
+        headers={"User-Agent": USER_AGENT, "Accept": "application/json",
+                 "Content-Type": "application/json"})
+    with urlopen(request, timeout=20) as response:
+        return json.load(response)
+
+
+def fetch_workday(source: dict) -> list[dict[str, str]]:
+    """Best-effort adapter for the public Workday career site's listing interface.
+
+    Uses targeted search terms rather than downloading huge worldwide job boards.
+    Results have listing metadata, not full descriptions. This is not a supported
+    public API and may change or reject requests.
+    """
+    parsed = urlsplit(source.get("careers_url", ""))
+    host = parsed.hostname or ""
+    if parsed.scheme != "https" or not re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)*\.myworkdayjobs\.com", host):
+        raise ValueError("Expected a public Workday career-board URL")
+    tenant = host.split(".")[0]
+    site = source["board"]
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", site):
+        raise ValueError("Invalid Workday site identifier")
+    endpoint = f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
+    public = f"https://{host}/{site}"
+    jobs = {}
+    limit = 20
+    # Cap each search so a broken paginator cannot run forever. Fail rather than
+    # claim completeness when the board returns more results than we can scan.
+    for term in ("support", "technical account", "integration", "technical operations", "platform operations"):
+        for offset in range(0, 1000, limit):
+            payload = _workday_page(endpoint, offset, limit, term)
+            time.sleep(0.25)
+            page = payload.get("jobPostings") if isinstance(payload, dict) else None
+            if not isinstance(page, list) or not isinstance(payload.get("total"), int):
+                raise ValueError("Invalid Workday listing response")
+            for item in page:
+                path = item.get("externalPath", "")
+                if not path.startswith("/job/") or not item.get("title"):
+                    continue
+                jobs[path] = _make_job(
+                    company=source["company_name"], title=item["title"],
+                    location=item.get("locationsText", ""), url=public + path,
+                    date_posted="", source_url=public, ats="workday")
+            if offset + len(page) >= payload["total"]:
+                break
+            if len(page) != limit:
+                raise ValueError("Incomplete Workday page")
+        else:
+            raise ValueError("Workday search exceeds bounded pagination")
+    return list(jobs.values())
+
+
 ADAPTERS = {
     "greenhouse": fetch_greenhouse,
     "lever": fetch_lever,
@@ -519,6 +588,7 @@ ADAPTERS = {
     "recruitee": fetch_recruitee,
     "workable": fetch_workable,
     "jsonld": fetch_jsonld_page,
+    "workday": fetch_workday,
 }
 
 

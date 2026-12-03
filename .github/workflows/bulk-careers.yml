@@ -1,0 +1,113 @@
+name: Bulk career-page discovery
+
+on:
+  # Launch the first full backfill on the feature branch without touching main.
+  push:
+    branches: [feat/scalable-scraping-backend]
+    paths:
+      - ".github/workflows/bulk-careers.yml"
+  workflow_dispatch:
+    inputs:
+      include_websites:
+        description: "Also match London business websites and follow careers links"
+        type: boolean
+        default: true
+      overture_release:
+        description: "Public Overture Places release (update when retired)"
+        type: string
+        default: "2026-11-18.0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.ref_name == 'main' && 'london-sponsor-job-finder-pages' || 'bulk-careers-feature' }}
+  cancel-in-progress: false
+
+jobs:
+  directory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install and test
+        run: |
+          python -m pip install -e ".[test]"
+          python -m pytest -q
+      - name: Match every London sponsor against public career directories
+        run: |
+          python -m uk_sponsor_job_finder.bulk_discovery \
+            --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv
+          printf '## Free ATS directory match\n\n' >> "$GITHUB_STEP_SUMMARY"
+          printf '\x60\x60\x60json\n' >> "$GITHUB_STEP_SUMMARY"
+          python -m json.tool data/bulk_discovery_summary.json >> "$GITHUB_STEP_SUMMARY"
+          printf '\x60\x60\x60\n' >> "$GITHUB_STEP_SUMMARY"
+      - name: Save directory results to the current branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/discovery_state.json data/bulk_discovery_summary.json docs/data/discovery-candidates.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Save free bulk career-directory discovery results"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: career-directory-results
+          path: |
+            data/bulk_discovery_summary.json
+            docs/data/discovery-candidates.json
+          if-no-files-found: warn
+          retention-days: 7
+
+  websites:
+    needs: directory
+    if: github.event_name == 'push' || inputs.include_websites
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OVERTURE_RELEASE: ${{ inputs.overture_release || '2026-11-18.0' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install free local query engine
+        run: python -m pip install -e . duckdb
+      - name: Cross-reference London business websites and discover careers links
+        run: |
+          python -m uk_sponsor_job_finder.bulk_websites \
+            --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
+            --release "$OVERTURE_RELEASE" --max-minutes 60 --workers 16
+          printf '## London business website match\n\n' >> "$GITHUB_STEP_SUMMARY"
+          printf '\x60\x60\x60json\n' >> "$GITHUB_STEP_SUMMARY"
+          python -m json.tool data/website_discovery_summary.json >> "$GITHUB_STEP_SUMMARY"
+          printf '\x60\x60\x60\n' >> "$GITHUB_STEP_SUMMARY"
+      - name: Save website discovery results to the current branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/discovery_state.json data/website_discovery_cache.json data/website_discovery_summary.json docs/data/discovery-candidates.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Save free business website and career-link discovery results"
+            git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: website-discovery-results
+          path: |
+            data/website_discovery_summary.json
+            data/website_discovery_cache.json
+            data/discovery_state.json
+            docs/data/discovery-candidates.json
+          if-no-files-found: warn
+          retention-days: 7

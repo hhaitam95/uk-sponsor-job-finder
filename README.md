@@ -47,7 +47,7 @@ This is a best-effort use of a public search page, **not a supported search API*
 
 ### How discovery works
 
-- Each weekday run searches up to 35 London sponsor entities that do not already have a configured source and have not been searched in the previous 30 days. Curated high-priority employers are searched first.
+- An optional manual search run can research London sponsor entities that do not already have a configured source and have not been searched in the previous 30 days. Curated high-priority employers are searched first.
 - The curated high-priority technology, SaaS, AI, fintech and gaming employers in `data/priority_sponsors.csv` are researched before the rest of the register.
 - Use the manual workflow input to change the batch size or force a recheck.
 - Search results are ranked using company-name matches, careers-page signals, and known ATS domains.
@@ -73,7 +73,7 @@ After checking a discovery candidate, add a mapping to `data/career_sources.json
 }
 ```
 
-The configured-source scanner supports public listings from Greenhouse, Lever (global and EU), Ashby, SmartRecruiters, Teamtailor RSS, Recruitee public offers, and Workable's documented public account endpoint. For ordinary careers pages, it makes a shallow same-domain crawl of a small number of job links and extracts Schema.org `JobPosting` JSON-LD when available. It does not execute JavaScript or crawl an employer's whole website. Workday, iCIMS, dynamic JavaScript-only portals, and other systems may still need a dedicated adapter or manual review.
+The configured-source scanner supports public listings from Greenhouse, Lever (global and EU), Ashby, SmartRecruiters, Teamtailor RSS, Recruitee public offers, and Workable's documented public account endpoint. For ordinary careers pages, it makes a shallow same-domain crawl of a small number of job links and extracts Schema.org `JobPosting` JSON-LD when available. It does not execute JavaScript or crawl an employer's whole website. Workday has a best-effort targeted listings adapter (public site interface, not a supported API). iCIMS, dynamic JavaScript-only portals, and other systems may still need a dedicated adapter or manual review.
 
 ## Job matching
 
@@ -142,12 +142,12 @@ python scripts/build_dashboard.py \\
 
 ## GitHub Actions
 
-The `London Sponsor Job Finder` workflow runs on weekdays and can also be started manually from the Actions tab. It:
+The `London Sponsor Job Finder` workflow runs every four hours and can also be started manually from the Actions tab. It:
 
 1. Runs the Python test suite.
 2. Exports all London A-rated Skilled Worker sponsors.
 3. Scans the configured public careers feeds.
-4. Searches up to 35 not-yet-researched sponsor entities, prioritising the curated employer list (using a free public RSS search page, no secret required).
+4. Imports public career directories if needed; optional RSS fallback is disabled by default.
 5. Rebuilds the site data and commits refreshed discovery state.
 6. Deploys the Bootstrap website to GitHub Pages.
 7. Uploads downloadable CSV reports as a workflow artifact.
@@ -158,8 +158,159 @@ The manual workflow supports a configurable discovery batch size and a force-ref
 
 - Sponsor register entries are legal entities, not necessarily public brands or the employing entity for every vacancy.
 - Search discovery uses a public RSS search page rather than a paid search API. It is best-effort, may be throttled or change without notice, and requires a human to confirm a candidate before it becomes an active scan source.
-- Some ATS platforms (notably Workday) and JavaScript-only custom career sites still need dedicated adapters. The generic careers crawler is intentionally shallow and only follows a few same-domain job links.
+- Workday is best-effort and title/location-only; some other ATS platforms and JavaScript-only custom career sites still need dedicated adapters. The generic careers crawler is intentionally shallow and only follows a few same-domain job links.
 - A vacancy appearing at a company does not mean that the employer will sponsor that particular role.
 - The scanner does not infer a SOC code or determine immigration eligibility. That requires reviewing the actual role and current UK immigration rules.
 
 The goal is to automate the repetitive research without presenting guesses as verified facts.
+
+
+## Bulk backfill and incremental refresh
+
+The register contains sponsor **records**, not vacancies. Discovery de-duplicates
+normalized employer names for network queries, keeps the full London directory,
+and prioritises previously unresearched employers before refreshing old searches.
+A missing search result is not proof that an employer has no careers page.
+
+### First pass: free bulk matching
+
+Use **Actions → Bulk career-page discovery → Run workflow** on the desired
+branch (available for manual dispatch once merged to the default branch).
+The workflow first downloads public ATS directories and matches all London
+sponsor names locally. A second optional job joins unresolved sponsor names
+to London-area business websites in Overture Maps Places and follows explicit
+career links on those sites. It does not invent domains or bypass robots rules.
+No paid search provider or API key is required. The job scan is separate.
+
+```bash
+python -m uk_sponsor_job_finder.bulk_discovery \
+  --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv
+
+# Optional second pass; DuckDB runs locally, not on a paid query service.
+python -m pip install duckdb
+python -m uk_sponsor_job_finder.bulk_websites \
+  --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
+  --max-minutes 60
+```
+
+The bulk importer uses exact normalized names and legal-suffix variants.
+Removing a UK suffix or matching an ambiguous short name produces a review-only
+lead. Neither a directory match nor a linked career page proves the legal
+entity relationship. The second pass saves website mappings separately from
+career pages; a homepage without a careers link is not counted as a career
+page. Missing or blocked pages remain unresolved.
+
+Input directories are pinned to specific public Git commits for reproducibility.
+Sources and attribution:
+
+- [ATS Scrapers](https://github.com/kalil0321/ats-scrapers), public ATS tenant
+  CSVs, [upstream seed-source licences](https://github.com/kalil0321/ats-scrapers/blob/main/ats-companies/SOURCES.md)
+  including [Latmay](https://huggingface.co/datasets/latmay/ats-career-page-urls)
+  (CC BY 4.0) and [Common Crawl](https://commoncrawl.org/).
+- [LastRound AI ATS directory](https://github.com/fyrosofttech/lastroundai-hiring-data/tree/main/ats-directory)
+  (CC BY 4.0), attribution: LastRound AI,
+  [Job Posting Pay Transparency Study](https://lastroundai.com/blog/salary-transparency-study-2026).
+- [Overture Maps Foundation Places](https://docs.overturemaps.org/guides/places/),
+  [data licensing and attribution](https://docs.overturemaps.org/attribution/).
+  The release can be changed when the pinned snapshot is retired.
+
+Results persist in `data/discovery_state.json` and
+`docs/data/discovery-candidates.json`. The two summaries in `data/`
+report matched, unmatched, failed and ambiguous records. The website lookup
+cache saves repeated homepage work. The initial pilot is recorded separately
+in `data/bulk_discovery_pilot.json`.
+
+A small, conservative RSS fallback still exists for unresolved names, but
+is disabled by default. It is not a guaranteed bulk-search API. The main
+job-scan workflow imports public directories on its first run or when
+`bulk_refresh` is selected; it does not search tens of thousands of companies
+individually by default.
+
+### Incremental job checks
+
+`scripts/scan_discoveries.py` selects supported discovered sources, including
+alternatives, and de-duplicates shared boards. It scans up to 1,000 due
+sources per workflow using eight workers, with an overall paced source-start
+rate. A successful feed is due again after 24 hours; failures retry with
+exponential backoff. The state lives in `data/discovery_scan_state.json`.
+Matching jobs survive a temporary feed failure, are marked stale when
+necessary and are hidden after seven days without successful retrieval.
+A confirmed empty structured feed removes its previous jobs. Empty shallow
+HTML results are treated as unknown, not as confirmation of no jobs.
+
+```bash
+python scripts/scan_discoveries.py --limit 1000 --workers 8 --interval-hours 24
+```
+
+Workday uses bounded searches for support and related technical job terms.
+The public listing interface is unofficial and incomplete; it may be
+unavailable, and it does not fetch full job descriptions. Generic HTML
+crawls are shallow and respect robots rules; blocked/dynamic pages are not
+bypassed. Discovered employer mappings are not verified sponsorship offers.
+
+### Capacity planning
+
+The measured pilot checked all 44,606 unique London sponsor names against
+53,363 external directory rows in 6.83 seconds, finding 1,398 candidate
+mappings (842 meeting the supported-adapter confidence threshold). This
+was a directory join, not a live check of every career page. The full import
+and business-directory pass may find more; coverage is limited by the open
+datasets, ambiguous names, employers without published websites and blocked
+or dynamic sites. No free data source guarantees a valid career URL for every
+sponsor.
+
+The 1,000-source refresh cap is a throughput limit: up to 6,000 sources/day
+at the current schedule. As the source registry grows, increase scan
+capacity or move scheduling and durable state to a dedicated worker/database.
+Do not equate scanning an employer with finding a live matching vacancy.
+
+
+## Fresh jobs first (default)
+
+The fast workflow searches targeted London support roles using the public
+[YubHub search API](https://yubhub.co/developers/api-reference/) and London
+feed, and simultaneously checks the small configured set of employer ATS
+boards. Data by [YubHub](https://yubhub.co) (CC BY 4.0). No API key, account,
+paid search API or cloud query service is required. The search interface
+permits 30 requests/minute per IP; a scan uses 10 targeted search requests
+and one London feed request. Free feeds can be cached for an hour.
+
+The fast workflow is separate from the bulk sponsor-directory import and
+does not wait for it. It runs on a 15-minute GitHub Actions schedule on
+main after merge. Schedules are best effort; GitHub queueing, upstream
+refresh delays and outages can delay discovery or publication.
+
+Only jobs with positive employer-listing evidence are visible:
+- Current structured employer ATS membership, or matching original
+  JobPosting with a future closing date or application control.
+- Workday detail must explicitly return canApply=true, matching vacancy
+  URL/title, and an unexpired closing date when supplied.
+- Current London sponsor name/unique legal-suffix or configured brand
+  mapping and relevant London location. Licence is not proof of sponsorship.
+- Closed, expired, missing, or inconclusive listings are omitted.
+- No legacy manual leads or stale cached jobs are displayed.
+- Original posting date, first-seen date and most recent check are separate.
+  Greenhouse updated_at is not a posting date. Unknown dates remain unknown.
+- The website loads the small fresh-jobs.json file first, sorts confirmed
+  posting dates newest first, and hides jobs 45 minutes after verification
+  if no new successful scan has refreshed them.
+
+Run locally:
+
+```bash
+python -m uk_sponsor_job_finder.job_first \
+  --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv
+```
+
+The feature-branch smoke tests processed 136 job-search rows and 2,791
+configured-board rows in a 4.71-second scan, yielding six currently listed
+matches. Timing is measured for the scan itself, excluding CI queue, setup,
+tests, commit and Pages deployment. These were not six newly posted roles.
+Coverage is limited to the available free sources; additional job boards
+can be integrated where automated access and republication are permitted.
+The optional slow directory workflow is now manual-only.
+
+
+### Expanded free source coverage
+
+The fast scanner also uses the daily [Open Jobs Data](https://github.com/ConorsCode/open-jobs-data) snapshot as discovery input. It filters the CSV locally, caches only relevant leads for six hours and independently verifies them against current employer listings. Snapshot age is never treated as proof of availability or a confirmed original posting date. The scanner rechecks productive employer boards and rotates 12 additional unique, conservative directory matches each 15-minute run. It does not poll all 842 candidates every 15 minutes. All source errors are recorded in the scan summary. The website supports 24-hour and 7-day posting filters, plus undated or all recently verified roles.

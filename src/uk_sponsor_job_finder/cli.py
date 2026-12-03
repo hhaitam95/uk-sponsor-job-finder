@@ -6,9 +6,12 @@ import argparse
 import csv
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
+from datetime import timedelta
 from pathlib import Path
 
 from .jobs import fetch_source_jobs
+from .discovery import iso_now, parse_date, utc_now, write_json_atomic, normalise
 from .matching import load_profile, rank_jobs
 from .sponsors import filter_sponsor_rows, read_register, write_sponsors_csv, write_sponsors_json
 
@@ -105,10 +108,29 @@ def command_scan(args: argparse.Namespace) -> int:
 
     all_jobs: list[dict] = []
     errors = 0
-    for source in sources:
-        name = source.get("company_name", source.get("sponsor_name", "unknown source"))
+    out = Path(args.out)
+    previous = json.loads(out.read_text(encoding="utf-8")) if out.exists() else []
+    prior = {}
+    for job in previous:
+        prior.setdefault(normalise(job.get("sponsor_name", "")), []).append(job)
+    cached = []
+
+    def fetch(source):
         try:
             jobs = fetch_source_jobs(source)
+            if source.get("ats") == "jsonld" and not jobs:
+                raise ValueError("No structured job postings found; coverage unknown")
+            return jobs, None
+        except Exception as exc:
+            return [], exc
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(fetch, sources))
+    for source, (jobs, error) in zip(sources, results):
+        name = source.get("company_name", source.get("sponsor_name", "unknown source"))
+        try:
+            if error is not None:
+                raise error
             print(f"[OK] {name}: {len(jobs)} public postings")
             for job in jobs:
                 job["sponsor_name"] = source.get("sponsor_name", "")
@@ -119,10 +141,21 @@ def command_scan(args: argparse.Namespace) -> int:
                 job["sponsor_register_route"] = source.get("register_route", "")
                 job["sponsor_register_date"] = source.get("register_date", "")
                 job["sponsorship_caveat"] = source.get("sponsorship_caveat", "")
+                job["last_verified_at"] = iso_now()
+                job["scan_status"] = "current"
             all_jobs.extend(jobs)
         except Exception as exc:  # Network/source failures should not stop other boards.
             errors += 1
             print(f"[WARN] {name}: {exc}", file=sys.stderr)
+            key = normalise(source.get("sponsor_name", ""))
+            for job in prior.get(key, []):
+                first_failed = job.get("first_failed_at") or iso_now()
+                date = parse_date(job.get("last_verified_at")) or parse_date(first_failed)
+                if date and date >= utc_now() - timedelta(days=7):
+                    stale = dict(job, first_failed_at=first_failed, scan_status="stale")
+                    caveat = source.get("sponsorship_caveat") or "Sponsor registration does not confirm sponsorship for this vacancy."
+                    stale["sponsorship_caveat"] = caveat + " Listing has not been recently revalidated."
+                    cached.append(stale)
 
     ranked = rank_jobs(
         all_jobs,
@@ -130,9 +163,9 @@ def command_scan(args: argparse.Namespace) -> int:
         include_uk_remote=args.include_uk_remote,
         min_score=args.min_score,
     )
-    out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(ranked, indent=2, ensure_ascii=False), encoding="utf-8")
+    ranked.extend(cached)
+    ranked.sort(key=lambda job: (-int(job.get("match_score", 0)), job.get("title", "")))
+    write_json_atomic(out, ranked)
     if args.csv:
         _write_jobs_csv(args.csv, ranked)
 

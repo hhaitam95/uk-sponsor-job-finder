@@ -1,28 +1,26 @@
-name: London Sponsor Job Finder
+name: London Sponsor Directory Maintenance
 
 on:
-  push:
-    branches: [main]
-    # The workflow commits generated JSON itself. Ignore those paths to avoid
-    # a deployment loop while still deploying after source/site changes.
-    paths-ignore:
-      - "docs/data/**"
-      - "data/discovery_state.json"
-      - "reports/**"
-  schedule:
-    - cron: "25 7 * * 1-5"
   workflow_dispatch:
     inputs:
       search_limit:
-        description: "Maximum free public-search queries to run in this refresh"
+        description: "Optional free RSS fallback searches (0 disables)"
         required: false
-        default: "35"
+        default: "0"
         type: string
       refresh_discovery:
         description: "Recheck sponsors already searched"
         required: false
         default: false
         type: boolean
+      bulk_refresh:
+        description: "Reimport free public career directories"
+        type: boolean
+        default: false
+      scan_limit:
+        description: "Maximum due discovered feeds to scan"
+        type: string
+        default: "1000"
 
 permissions:
   contents: write
@@ -35,11 +33,15 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 330
     outputs:
       pages_artifact_name: ${{ steps.pages_artifact_name.outputs.name }}
     env:
-      DISCOVERY_LIMIT: ${{ inputs.search_limit || '35' }}
+      DISCOVERY_LIMIT: ${{ inputs.search_limit || '0' }}
+      BULK_REFRESH: ${{ inputs.bulk_refresh || false }}
+      SCAN_LIMIT: ${{ inputs.scan_limit || '1000' }}
       DISCOVERY_REFRESH: ${{ inputs.refresh_discovery || false }}
     steps:
       - name: Check out repository
@@ -86,22 +88,23 @@ jobs:
             --out docs/data/matching-jobs.json \
             --csv reports/matching-jobs.csv
 
-      - name: Discover company websites and careers pages
+      - name: Import free public career directories
         run: |
-          if [ "$DISCOVERY_REFRESH" = "true" ]; then
-            python -m uk_sponsor_job_finder.discovery \
-              --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
-              --state data/discovery_state.json \
-              --out docs/data/discovery-candidates.json \
-              --limit "$DISCOVERY_LIMIT" \
-              --refresh
+          if [ "$BULK_REFRESH" = "true" ] || [ ! -f data/bulk_discovery_summary.json ]; then
+            python -m uk_sponsor_job_finder.bulk_discovery \
+              --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv
           else
-            python -m uk_sponsor_job_finder.discovery \
-              --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
-              --state data/discovery_state.json \
-              --out docs/data/discovery-candidates.json \
-              --limit "$DISCOVERY_LIMIT"
+            echo "Bulk directory results already saved."
           fi
+
+      - name: Optional free RSS fallback
+        if: env.DISCOVERY_LIMIT != '0'
+        run: |
+          args=()
+          if [ "$DISCOVERY_REFRESH" = "true" ]; then args+=(--refresh); fi
+          python -m uk_sponsor_job_finder.discovery \
+            --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
+            --limit "$DISCOVERY_LIMIT" "${args[@]}"
 
       - name: Scan discovered ATS boards as unverified leads
         continue-on-error: true
@@ -109,7 +112,9 @@ jobs:
           python scripts/scan_discoveries.py \
             --candidates docs/data/discovery-candidates.json \
             --profile config/job_profile.json \
-            --out docs/data/discovery-jobs.json
+            --out docs/data/discovery-jobs.json \
+            --state data/discovery_scan_state.json \
+            --limit "$SCAN_LIMIT" --interval-hours 24
 
       - name: Build dashboard data
         run: |
@@ -127,6 +132,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/discovery_state.json docs/data/
+          if [ -f data/discovery_scan_state.json ]; then git add data/discovery_scan_state.json; fi
+          if [ -f data/bulk_discovery_summary.json ]; then git add data/bulk_discovery_summary.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Refresh London sponsor dashboard data"
             # Rebase on the current branch tip in case a human commit landed
