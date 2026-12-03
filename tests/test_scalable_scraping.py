@@ -1,6 +1,5 @@
 import json
 from datetime import timedelta
-from pathlib import Path
 
 from uk_sponsor_job_finder import discovery, jobs
 from scripts import scan_discoveries
@@ -106,6 +105,7 @@ def test_workday_listing_adapter(monkeypatch):
         return {"total": 1, "jobPostings": [{"title": "Technical Support Engineer",
                 "externalPath": "/job/London/Tech-Support_R1", "locationsText": "London"}]}
     monkeypatch.setattr(jobs, "_workday_page", fetch)
+    monkeypatch.setattr(jobs.time, "sleep", lambda seconds: None)
     result = jobs.fetch_workday({"company_name": "Acme", "board": "External",
                                 "careers_url": "https://acme.wd1.myworkdayjobs.com/External"})
     assert len(result) == 1
@@ -119,3 +119,21 @@ def test_bad_feed_is_not_successful_empty(monkeypatch):
     monkeypatch.setattr(jobs, "fetch_text", lambda url: '{"error":"temporary"}')
     with pytest.raises(ValueError):
         jobs.fetch_greenhouse({"company_name": "Acme", "board": "acme"})
+
+
+def test_linked_careers_prefers_ats_and_ignores_unrelated_links():
+    html = ('<a href="/careers">Careers</a>'
+            '<a href="https://jobs.ashbyhq.com/acme">Open roles</a>'
+            '<a href="https://unrelated.example/jobs">Jobs</a>')
+    candidates = discovery.linked_career_candidates("Acme Ltd", "https://acme.example/", html)
+    assert candidates[0]["ats"] == "ashby"
+    assert candidates[0]["linked_from"] == "https://acme.example/"
+    assert all("unrelated" not in candidate["candidate_url"] for candidate in candidates)
+
+
+def test_public_web_rejects_private_destination(monkeypatch):
+    import pytest
+    from uk_sponsor_job_finder import public_web
+    monkeypatch.setattr(public_web.socket, "getaddrinfo", lambda *a, **k: [(2, 1, 6, "", ("127.0.0.1", 443))])
+    with pytest.raises(ValueError):
+        public_web.assert_public_url("https://example.test/")
