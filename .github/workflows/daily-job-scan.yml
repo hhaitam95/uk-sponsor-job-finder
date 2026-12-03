@@ -109,19 +109,21 @@ jobs:
         env:
           BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
         run: |
+          WORKERS=4
+          if [ "$DISCOVERY_PROVIDER" = "brave" ]; then WORKERS=16; fi
           if [ "$DISCOVERY_REFRESH" = "true" ]; then
             python -m uk_sponsor_job_finder.discovery \
               --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
               --state data/discovery_state.json \
               --out docs/data/discovery-candidates.json \
-              --limit "$DISCOVERY_LIMIT" --provider "$DISCOVERY_PROVIDER" --requests-per-second "$DISCOVERY_RPS" \
+              --limit "$DISCOVERY_LIMIT" --provider "$DISCOVERY_PROVIDER" --requests-per-second "$DISCOVERY_RPS" --workers "$WORKERS" \
               --refresh
           else
             python -m uk_sponsor_job_finder.discovery \
               --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
               --state data/discovery_state.json \
               --out docs/data/discovery-candidates.json \
-              --limit "$DISCOVERY_LIMIT" --provider "$DISCOVERY_PROVIDER" --requests-per-second "$DISCOVERY_RPS"
+              --limit "$DISCOVERY_LIMIT" --provider "$DISCOVERY_PROVIDER" --requests-per-second "$DISCOVERY_RPS" --workers "$WORKERS"
           fi
 
       - name: Scan discovered ATS boards as unverified leads
