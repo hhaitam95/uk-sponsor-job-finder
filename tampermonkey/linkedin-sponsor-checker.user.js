@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         UK Skilled Worker Sponsor Checker
 // @namespace    https://github.com/hhaitam95/uk-sponsor-job-finder
-// @version      1.3.1
+// @version      1.3.2
 // @description  Checks LinkedIn jobs against the UK Skilled Worker sponsor register.
 // @author       Haitam
 // @match        https://www.linkedin.com/jobs/*
@@ -524,7 +524,8 @@
     const curatedIndex = new Map(COMPANY_ALIASES.map(a => [alias(a.brand), a]));
     const AGENCIES = new Set([
         'Hanson Lee','Miller Maxwell','Quant Capital','Selby Jennings',
-        'DGH Recruitment','Maze Executive','La Fosse','Investigo'
+        'DGH Recruitment','Maze Executive','La Fosse','Investigo',
+        'EVEREC' // https://www.everec.co.uk/
     ].map(alias));
 
     function agencyName(name) {
@@ -1271,7 +1272,7 @@
             </strong>
 
             <div id="uk-sponsor-version">
-                v1.3.1
+                v1.3.2
             </div>
 
             <div>
@@ -1454,7 +1455,7 @@
         loadRegister();
 
         log(
-            'UK Sponsor Checker v1.3.1 initialized.'
+            'UK Sponsor Checker v1.3.2 initialized.'
         );
     }
 
