@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         UK Skilled Worker Sponsor Checker
 // @namespace    https://github.com/hhaitam95/uk-sponsor-job-finder
-// @version      1.4.4
+// @version      1.4.5
 // @description  Checks LinkedIn jobs against the UK Skilled Worker sponsor register.
 // @author       Haitam
 // @match        https://www.linkedin.com/jobs/*
@@ -1096,8 +1096,52 @@
         return ids.size === 1 ? [...ids][0] : null;
     }
 
-    // User-triggered export of loaded job cards only. Selected detail evidence
-    // stays separate: LinkedIn can temporarily show a previous job during navigation.
+    // Only the explicit auto-binding UUID + job ID form observed in the saved DOM.
+    // Unknown component keys are not inferred from arbitrary trailing digits.
+    function detailComponentJobId(key) {
+        return typeof key === 'string'
+            ? key.match(/^auto-binding-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-(\d+)$/i)?.[1] || null
+            : null;
+    }
+    function selectedJobHint(value) {
+        const u = publicUrl(value);
+        if (!u || !linkedinHost(u)) return null;
+        const hints = u.searchParams.getAll('currentJobId');
+        const pathId = u.pathname.match(/^\/jobs\/view\/(?:[^/]*-)?(\d+)\/?$/)?.[1];
+        if (hints.length > 1 || (hints.length && !/^\d+$/.test(hints[0]))) return null;
+        if (pathId && hints.length && pathId !== hints[0]) return null;
+        return hints[0] || pathId || null;
+    }
+    function displayIdentity(value) {
+        return typeof value === 'string' ? value.normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase() : '';
+    }
+    // This binds a visible LinkedIn profile observation to one listing, not a legal employer.
+    // No weak name normalization, alias, URL hint alone, or positional heuristic can bind it.
+    function selectedProfileBinding(rows, hint, candidates) {
+        if (!hint) return {state:'unbound',reason:'missing-or-conflicting-url-job-id'};
+        if (candidates.length !== 1) return {state:'unbound',reason:'missing-or-ambiguous-company-link'};
+        const c = candidates[0];
+        if (!c.domJobId) return {state:'unbound',reason:'missing-company-dom-job-id'};
+        if (c.domJobId !== hint) return {state:'conflict',reason:'company-dom-job-id-mismatch'};
+        const matches = rows.filter(r=>r.jobId===hint);
+        if (matches.length !== 1) return {state:'unbound',reason:'missing-or-duplicate-card'};
+        const r = matches[0];
+        if (!displayIdentity(r.company) || displayIdentity(r.company)!==displayIdentity(c.name))
+            return {state:'conflict',reason:'card-company-name-mismatch'};
+        if (r.profileAmbiguous || (r.linkedinProfile && r.linkedinProfile.slug!==c.slug))
+            return {state:'conflict',reason:'card-profile-conflict'};
+        return {state:'dom-corroborated-profile',jobId:hint,reason:'url-company-component-id-and-card-name-agree'};
+    }
+    function selectedApplyBinding(profileBinding, candidates) {
+        if (profileBinding.state!=='dom-corroborated-profile' || candidates.length!==1)
+            return {state:'unbound',reason:'profile-or-apply-ambiguity'};
+        const id=candidates[0].domJobId;
+        if (!id) return {state:'unbound',reason:'missing-apply-dom-job-id'};
+        if (id!==profileBinding.jobId) return {state:'conflict',reason:'apply-dom-job-id-mismatch'};
+        return {state:'dom-corroborated-apply',jobId:id};
+    }
+
+    // User-triggered export: a selected profile may enrich only its independently DOM-corroborated card.
     function collectEvidence(root = document, pageUrl = location.href) {
         const cards = [...root.querySelectorAll(CONFIG.cardSelector)].filter(card =>
             !card.parentElement?.closest(CONFIG.cardSelector));
@@ -1113,6 +1157,7 @@
                 jobId: cardJobId(card),
                 company: info.name,
                 linkedinProfile: profile,
+                profileSource: profile ? 'card-link' : null,
                 profileAmbiguous: profiles.length > 1,
                 observedLabel: sponsorIndex.size ? getSponsorStatus(info.name).label : null
             });
@@ -1122,25 +1167,38 @@
             .filter(outsideCards).map(a => {
                 const profile = companyProfile(a.getAttribute('href'));
                 const name = a.getAttribute('aria-label').replace(/^Company,\s*/, '').replace(/\.$/, '').trim();
-                return profile && name ? {name, ...profile} : null;
-            }).filter(Boolean).map(p => [p.slug + '|' + p.name, p])).values()];
+                return profile && name ? {name, ...profile, domJobId:detailComponentJobId(a.getAttribute('componentkey'))} : null;
+            }).filter(Boolean).map(p => [JSON.stringify([p.slug,p.name,p.domJobId]), p])).values()];
         const applyCandidates = [...new Map([...root.querySelectorAll('a[aria-label="Apply on company website"]')]
-            .filter(outsideCards).map(a => applicationEvidence(a.getAttribute('href')))
-            .filter(Boolean).map(a => [a.url, a])).values()];
-        const u = publicUrl(pageUrl);
-        const hint = u && linkedinHost(u) ? u.searchParams.get('currentJobId') || u.pathname.match(/^\/jobs\/view\/(\d+)\/?$/)?.[1] : null;
+            .filter(outsideCards).map(a => {
+                const evidence=applicationEvidence(a.getAttribute('href'));
+                return evidence ? {...evidence,domJobId:detailComponentJobId(a.getAttribute('componentkey'))} : null;
+            }).filter(Boolean).map(a => [JSON.stringify([a.url,a.domJobId]), a])).values()];
+        const hint=selectedJobHint(pageUrl);
+        const profileBinding=selectedProfileBinding(rows,hint,companyCandidates);
+        const applyBinding=selectedApplyBinding(profileBinding,applyCandidates);
+        if (profileBinding.state==='dom-corroborated-profile') {
+            const row=rows.find(r=>r.jobId===profileBinding.jobId);
+            const c=companyCandidates[0];
+            if (!row.linkedinProfile) {
+                row.linkedinProfile={slug:c.slug,url:c.url};
+                row.profileSource='selected-detail-dom-corroborated';
+            }
+        }
         return {
-            schemaVersion: 1,
-            scriptVersion: '1.4.4',
+            schemaVersion: 2,
+            scriptVersion: '1.4.5',
             capturedAt: new Date().toISOString(),
             registerDate: CONFIG.registerDate,
             registerLoaded: !!sponsorIndex.size,
             rows,
             selectedDetailObservation: {
-                jobIdHint: /^\d+$/.test(hint || '') ? hint : null,
+                jobIdHint: hint,
                 companyCandidates,
                 applyCandidates,
-                binding: 'unverified; do not merge with card or use as sponsor proof without review'
+                profileBinding,
+                applyBinding,
+                binding: 'LinkedIn DOM observations only; legal hiring entity and vacancy sponsorship remain unverified'
             }
         };
     }
@@ -1382,9 +1440,12 @@
     const JOB_IDENTITY_KEY='uk_sponsor_job_identity_v1';
     function identityJobKey(obs) {
         if (!/^\d+$/.test(obs?.jobIdHint||'') || obs.companyCandidates?.length!==1 || obs.applyCandidates?.length!==1) return null;
+        if (obs.profileBinding?.state!=='dom-corroborated-profile' || obs.profileBinding.jobId!==obs.jobIdHint ||
+            obs.applyBinding?.state!=='dom-corroborated-apply' || obs.applyBinding.jobId!==obs.jobIdHint ||
+            obs.companyCandidates[0].domJobId!==obs.jobIdHint || obs.applyCandidates[0].domJobId!==obs.jobIdHint) return null;
         const c=obs.companyCandidates[0], a=obs.applyCandidates[0];
         if (!/^[a-z0-9][a-z0-9_-]*$/.test(c.slug||'') || !normalizeCompany(c.name) || !permittedCareersUrl(a.url)) return null;
-        return JSON.stringify([obs.jobIdHint,c.slug,normalizeCompany(c.name),a.url]);
+        return JSON.stringify(['dom-bound-v2',obs.jobIdHint,c.slug,displayIdentity(c.name),a.url]);
     }
     function readJobEvidence(key, now=Date.now()) {
         try {
@@ -1554,20 +1615,24 @@
             alert('Cannot isolate one selected job, company and Apply URL. Open the vacancy and wait for its details; Easy Apply is not supported.');
             return;
         }
+        if (obs.profileBinding.state==='conflict' || obs.applyBinding.state==='conflict') {
+            alert('Selected job details conflict with the current listing. No request sent. Wait for LinkedIn to finish switching jobs.');
+            return;
+        }
         const company = obs.companyCandidates[0];
         const url = permittedCareersUrl(obs.applyCandidates[0].url);
         if (!url) { alert('Unsupported careers URL. No request sent.'); return; }
         const key=identityJobKey(obs);
         const cached=cachedHiringIdentity(obs,key);
         if (cached) {
-            GM_setClipboard(JSON.stringify({scriptVersion:'1.4.4',selectedDetailObservation:obs,identity:cached},null,2),'text');
+            GM_setClipboard(JSON.stringify({scriptVersion:'1.4.5',selectedDetailObservation:obs,identity:cached},null,2),'text');
             alert('Cached identity evidence copied. No requests sent; sponsor register rechecked locally. Existing badges unchanged. Clear identity cache to force fresh evidence.');
             return;
         }
-        if (!confirm('Inspect public careers page for '+company.name+' (job '+obs.jobIdHint+')?\n\n'+url.href+'\n\nConfirm this is the expected public careers site and job. Up to four anonymous GETs: careers, up to two explicitly linked same-origin legal disclosures, and one official Companies House profile. No redirects, login or applications. Results are candidates, not confirmed employers.')) return;
+        if (!confirm('Inspect public careers page for '+company.name+' (job '+obs.jobIdHint+')?\n\n'+url.href+'\n\nConfirm this is the expected public careers site and job. Unbound observations are not cached by vacancy. Up to four anonymous GETs: careers, up to two explicitly linked same-origin legal disclosures, and one official Companies House profile. No redirects, login or applications. Results are candidates, not confirmed employers.')) return;
         removeJobEvidence(key);
         resolvingCareers = true;
-        const report = {scriptVersion:'1.4.4', observedAt:new Date().toISOString(), registerDate:CONFIG.registerDate,
+        const report = {scriptVersion:'1.4.5', observedAt:new Date().toISOString(), registerDate:CONFIG.registerDate,
             registerLoaded:!!sponsorIndex.size, selectedDetailObservation:obs, sourceUrl:url.href,
             status:'unverified', note:'User-selected page; company/job binding and legal hiring entity are not independently confirmed. No badge changes.'};
         try {
@@ -1599,7 +1664,7 @@
                 'a[href*="/company/"]'
             )
         ].find(a =>
-            (a.innerText ||
+            companyProfile(a.getAttribute('href')) && (a.innerText ||
                 a.textContent ||
                 '').trim()
         );
@@ -1938,7 +2003,7 @@
             </strong>
 
             <div id="uk-sponsor-version">
-                v1.4.4
+                v1.4.5
             </div>
 
             <div>
@@ -2125,7 +2190,7 @@
         loadRegister();
 
         log(
-            'UK Sponsor Checker v1.4.4 initialized.'
+            'UK Sponsor Checker v1.4.5 initialized.'
         );
     }
 

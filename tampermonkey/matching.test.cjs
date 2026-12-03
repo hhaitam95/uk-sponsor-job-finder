@@ -8,7 +8,7 @@ const source = fs.readFileSync(path.join(__dirname, 'linkedin-sponsor-checker.us
 function engine() {
     const end = /\binit\(\);\s*\}\)\(\);\s*$/;
     assert.match(source, end);
-    return vm.runInNewContext(source.replace(end, 'return {buildIndex, installIndex, getSponsorStatus, companyProfile, applicationEvidence, cardJobId, collectEvidence, careersClaims, careersRegisterCandidates, permittedCareersUrl, parseCompanyProfile, hiringIdentityLeads, profileCorroboration, cleanIdentityCache, currentIdentityResult, disclosureKind, disclosureLinks, disclosureEvidence, disclosureNumberLead, disclosureProfileResult};\n})();'), { URL });
+    return vm.runInNewContext(source.replace(end, 'return {buildIndex, installIndex, getSponsorStatus, companyProfile, applicationEvidence, cardJobId, collectEvidence, careersClaims, careersRegisterCandidates, permittedCareersUrl, parseCompanyProfile, hiringIdentityLeads, profileCorroboration, cleanIdentityCache, currentIdentityResult, disclosureKind, disclosureLinks, disclosureEvidence, disclosureNumberLead, disclosureProfileResult, detailComponentJobId, selectedJobHint, selectedProfileBinding, selectedApplyBinding, identityJobKey};\n})();'), { URL });
 }
 test('real register: documented brands, agency and uncertain identities', () => {
     const e = engine();
@@ -235,4 +235,44 @@ test('v1.4.4 disclosed company register match never upgrades employer', () => {
     assert.equal(e.disclosureProfileResult(lead,{...profile,companyStatus:'Dissolved'},'fresh',false).matches.length,0);
     assert.equal(e.disclosureProfileResult(lead,profile,'fresh',true).agency,true);
     assert.equal(e.getSponsorStatus('Example Brand').label,before);
+});
+
+
+test('v1.4.5 selected company profile must agree with URL, explicit DOM ID and exact card name', () => {
+    const e=engine(), id='4497682108';
+    const row={jobId:id,company:'Hanson Lee',linkedinProfile:null,profileAmbiguous:false};
+    const c={name:'Hanson Lee',slug:'hanson-lee-ltd',domJobId:id};
+    const bind=(rows=[row],hint=id,cs=[c])=>e.selectedProfileBinding(rows,hint,cs);
+    assert.equal(e.detailComponentJobId('auto-binding-ba6a4432-59ad-424d-8c9d-c98b8bceef12-'+id),id);
+    assert.equal(e.detailComponentJobId('unknown-'+id),null);
+    assert.equal(bind().state,'dom-corroborated-profile');
+    assert.equal(bind([row],'999').state,'conflict');
+    assert.equal(bind([row],id,[{...c,domJobId:null}]).state,'unbound');
+    assert.equal(bind([{...row,company:'Hanson Lee Ltd'}]).state,'conflict');
+    assert.equal(bind([row,row]).state,'unbound');
+    assert.equal(bind([row],id,[c,c]).state,'unbound');
+    assert.equal(bind([{...row,profileAmbiguous:true}]).state,'conflict');
+    assert.equal(bind([{...row,linkedinProfile:{slug:'other'}}]).state,'conflict');
+    assert.equal(bind([{...row,company:' hanson  lee '}]).state,'dom-corroborated-profile');
+    assert.equal(bind([row],null).state,'unbound');
+    assert.equal(e.selectedJobHint('https://www.linkedin.com/jobs/search/?currentJobId='+id),id);
+    assert.equal(e.selectedJobHint('https://www.linkedin.com/jobs/view/job-'+id+'/'),id);
+    assert.equal(e.selectedJobHint('https://www.linkedin.com/jobs/view/999/?currentJobId='+id),null);
+    assert.equal(e.selectedJobHint('https://www.linkedin.com/jobs/search/?currentJobId='+id+'&currentJobId=999'),null);
+    assert.equal(e.selectedJobHint('https://linkedin.com.evil.example/jobs/view/'+id),null);
+});
+test('v1.4.5 unbound Apply observations cannot read or write vacancy cache', () => {
+    const e=engine(), id='123';
+    const profile={state:'dom-corroborated-profile',jobId:id};
+    const c={name:'Example',slug:'example',domJobId:id};
+    const a={url:'https://careers.example.com/jobs/123',domJobId:id};
+    const obs={jobIdHint:id,companyCandidates:[c],applyCandidates:[a],profileBinding:profile,applyBinding:e.selectedApplyBinding(profile,[a])};
+    assert.equal(obs.applyBinding.state,'dom-corroborated-apply');
+    assert.match(e.identityJobKey(obs),/dom-bound-v2/);
+    assert.equal(e.selectedApplyBinding(profile,[{...a,domJobId:null}]).state,'unbound');
+    assert.equal(e.selectedApplyBinding(profile,[{...a,domJobId:'456'}]).state,'conflict');
+    assert.equal(e.selectedApplyBinding(profile,[a,a]).state,'unbound');
+    assert.equal(e.identityJobKey({...obs,applyBinding:{state:'unbound'}}),null);
+    assert.equal(e.identityJobKey({...obs,applyCandidates:[{...a,domJobId:null}]}),null);
+    assert.equal(e.identityJobKey({...obs,profileBinding:undefined}),null);
 });
