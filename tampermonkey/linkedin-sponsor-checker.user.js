@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         UK Skilled Worker Sponsor Checker
 // @namespace    https://github.com/hhaitam95/uk-sponsor-job-finder
-// @version      1.4.8
+// @version      1.4.9
 // @description  Checks LinkedIn jobs against the UK Skilled Worker sponsor register.
 // @author       Haitam
 // @match        https://www.linkedin.com/jobs/*
@@ -45,6 +45,7 @@
     let aliasIndex = new Map();
     let legalIndex = new Map();
     let prefixIndex = new Map();
+    let discoveryIndex = new Map();
     let resultCache = new Map();
 
     let loading = false;
@@ -184,6 +185,33 @@
         return value;
     }
 
+    // Discovery only; never used for exact or legal identity.
+    function discoveryTokens(name) {
+        let value = String(name || '').trim();
+        const acronym = value.match(/\s*\(([A-Za-z]{2,8})\)$/);
+        if (acronym) {
+            const expanded = value.slice(0, acronym.index).trim();
+            const initials = words(expanded).replace(/^the /, '').split(' ').map(w => w[0]).join('');
+            if (initials === acronym[1].toLowerCase()) value = expanded;
+        }
+        const base = alias(value).replace(/^the /, '');
+        if (!base) return [];
+        const digits = {zero:'0', one:'1', two:'2', three:'3', four:'4', five:'5', six:'6', seven:'7', eight:'8', nine:'9'};
+        return base.split(' ').map(w => Object.prototype.hasOwnProperty.call(digits,w) ? digits[w] : w);
+    }
+
+    // Only prefix matches ending at a registered token boundary.
+    // No reverse prefix, substring or edit-distance matching.
+    function discoveryPrefix(tokens, compact) {
+        let joined = '';
+        for (const token of tokens) {
+            joined += token;
+            if (joined === compact) return true;
+            if (!compact.startsWith(joined)) return false;
+        }
+        return false;
+    }
+
     // ==========================================
     // REGISTER INDEX
     // ==========================================
@@ -231,6 +259,7 @@
         const aliases = new Map();
         const legal = new Map();
         const prefixes = new Map();
+        const discovery = new Map();
 
         for (let i = 1; i < rows.length; i++) {
 
@@ -299,6 +328,17 @@
             }
         }
 
+        // Index once per distinct register name, not per route row.
+        for (const [key, entry] of exact) {
+            for (const name of entry.names) {
+                const compact = discoveryTokens(name).join('');
+                if (compact.length < 8) continue;
+                const bucket = compact.slice(0, 8);
+                if (!discovery.has(bucket)) discovery.set(bucket, new Set());
+                discovery.get(bucket).add(key);
+            }
+        }
+
         if (!exact.size) {
             throw new Error(
                 'No usable organisations found in CSV.'
@@ -309,7 +349,8 @@
             exact,
             aliases,
             legal,
-            prefixes
+            prefixes,
+            discovery
         };
     }
 
@@ -321,6 +362,19 @@
     // Evidence is shipped with the userscript: no external lookup per card.
     // Documented brand relationships do NOT identify the vacancy's legal employer.
     const COMPANY_ALIASES = [
+    {
+    "brand": "Lloyds Banking Group",
+    "entities": [
+        "Lloyds Bank plc",
+        "Bank of Scotland plc"
+    ],
+    "confidence": "documented",
+    "note": "Official group subsidiary list; not an exhaustive list or proof of vacancy employer.",
+    "sources": [
+        "https://www.lloydsbankinggroup.com/who-we-are/group-overview/directors-and-governance.html"
+    ],
+    "reviewed": "2026-12-03"
+},
     {
     "brand": "LSEG",
     "entities": [
@@ -639,6 +693,14 @@
     // no substring expansion and no inference about the employer of any individual job.
     const REVIEWED_AGENCIES = [
     {
+    "brand": "Opto Talent",
+    "names": [
+        "Opto Talent"
+    ],
+    "source": "https://optotalent.co.uk/terms-and-conditions",
+    "note": "Reviewed recruitment business; check whether the vacancy is an internal hire or a client placement."
+},
+    {
         "brand": "Oho Group",
         "names": [
             "Oho Group",
@@ -763,10 +825,24 @@
                 const entry = sponsorIndex.get(key);
                 for (const registeredName of entry.names) {
                     const registeredBase = alias(registeredName);
-                    if (registeredBase.startsWith(base + ' ') ||
-                        base.startsWith(registeredBase + ' ') && registeredBase.length >= 4) {
+                    if (registeredBase.startsWith(base + ' ')) {
                         add(key, 'Whole-word name overlap');
                         break;
+                    }
+                }
+            }
+        }
+
+        // Additional normalized prefixes remain possible leads only.
+        // Do not widen a supplied legal name using spacing/number heuristics.
+        if (!exact && !/\s(?:ltd|limited|llp|plc|inc|llc|incorporated|l l p|p l c|l t d)$/.test(words(name))) {
+            const compact = discoveryTokens(name).join('');
+            if (compact.length >= 8) {
+                for (const key of discoveryIndex.get(compact.slice(0,8)) || []) {
+                    if (candidates.has(key)) continue;
+                    const entry = sponsorIndex.get(key);
+                    if ([...entry.names].some(n => discoveryPrefix(discoveryTokens(n), compact))) {
+                        add(key, 'Normalized name prefix (spacing, number, article or validated acronym; review only)');
                     }
                 }
             }
@@ -984,6 +1060,7 @@
         aliasIndex = data.aliases;
         legalIndex = data.legal;
         prefixIndex = data.prefixes;
+        discoveryIndex = data.discovery;
         resultCache.clear();
 
         generation++;
@@ -1269,7 +1346,7 @@
         }
         return {
             schemaVersion: 2,
-            scriptVersion: '1.4.8',
+            scriptVersion: '1.4.9',
             capturedAt: new Date().toISOString(),
             registerDate: CONFIG.registerDate,
             registerLoaded: !!sponsorIndex.size,
@@ -1825,14 +1902,14 @@
         const key=identityJobKey(obs);
         const cached=cachedHiringIdentity(obs,key);
         if (cached) {
-            GM_setClipboard(JSON.stringify({scriptVersion:'1.4.8',selectedDetailObservation:obs,identity:cached},null,2),'text');
+            GM_setClipboard(JSON.stringify({scriptVersion:'1.4.9',selectedDetailObservation:obs,identity:cached},null,2),'text');
             alert('Cached identity evidence copied. No requests sent; sponsor register rechecked locally. Existing badges unchanged. Clear identity cache to force fresh evidence.');
             return;
         }
         if (!confirm('Inspect public careers page for '+company.name+' (job '+obs.jobIdHint+')?\n\n'+url.href+'\n\nConfirm this is the expected public careers site and job. Unbound observations are not cached by vacancy. Up to four anonymous GETs: careers, then either a Companies House name search and profile, or up to two explicitly linked same-origin legal disclosures and one Companies House profile. The public search sends only the structured company name to Companies House. No redirects, login or applications. Results are candidates, not confirmed employers.')) return;
         removeJobEvidence(key);
         resolvingCareers = true;
-        const report = {scriptVersion:'1.4.8', observedAt:new Date().toISOString(), registerDate:CONFIG.registerDate,
+        const report = {scriptVersion:'1.4.9', observedAt:new Date().toISOString(), registerDate:CONFIG.registerDate,
             registerLoaded:!!sponsorIndex.size, selectedDetailObservation:obs, sourceUrl:url.href,
             status:'unverified', note:'User-selected page; company/job binding and legal hiring entity are not independently confirmed. No badge changes.'};
         try {
@@ -2210,7 +2287,7 @@
             </strong>
 
             <div id="uk-sponsor-version">
-                v1.4.8
+                v1.4.9
             </div>
 
             <div>
@@ -2397,7 +2474,7 @@
         loadRegister();
 
         log(
-            'UK Sponsor Checker v1.4.8 initialized.'
+            'UK Sponsor Checker v1.4.9 initialized.'
         );
     }
 
