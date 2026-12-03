@@ -8,7 +8,7 @@ const source = fs.readFileSync(path.join(__dirname, 'linkedin-sponsor-checker.us
 function engine() {
     const end = /\binit\(\);\s*\}\)\(\);\s*$/;
     assert.match(source, end);
-    return vm.runInNewContext(source.replace(end, 'return {buildIndex, installIndex, getSponsorStatus, companyProfile, applicationEvidence, cardJobId, collectEvidence, careersClaims, careersRegisterCandidates, permittedCareersUrl, parseCompanyProfile, hiringIdentityLeads, profileCorroboration, cleanIdentityCache, currentIdentityResult, disclosureKind, disclosureLinks, disclosureEvidence, disclosureNumberLead, disclosureProfileResult, detailComponentJobId, selectedJobHint, selectedProfileBinding, selectedApplyBinding, identityJobKey, careersRelatedEntityLeads};\n})();'), { URL });
+    return vm.runInNewContext(source.replace(end, 'return {buildIndex, installIndex, getSponsorStatus, companyProfile, applicationEvidence, cardJobId, collectEvidence, careersClaims, careersRegisterCandidates, permittedCareersUrl, parseCompanyProfile, hiringIdentityLeads, profileCorroboration, cleanIdentityCache, currentIdentityResult, disclosureKind, disclosureLinks, disclosureEvidence, disclosureNumberLead, disclosureProfileResult, detailComponentJobId, selectedJobHint, selectedProfileBinding, selectedApplyBinding, identityJobKey, careersRelatedEntityLeads, discoveryHiringName, chSearchUrl, parseCompanySearch, validDiscoveryRecord, discoveryProfileResult};\n})();'), { URL });
 }
 test('real register: documented brands, agency and uncertain identities', () => {
     const e = engine();
@@ -316,4 +316,39 @@ test('v1.4.7 LSEG related license does not become an exact hiring entity match',
     assert.equal(e.careersRelatedEntityLeads('LSEG',data)[0].matches[0].aRated,false);
     e.installIndex(e.buildIndex(header+parent+'\nLondon Stock Exchange Group plc,London,London,Worker (B rating),Skilled Worker'),'test');
     assert.equal(e.careersRelatedEntityLeads('LSEG',data)[0].matches[0].aRated,false);
+});
+
+
+test('v1.4.8 name-only discovery stays separate from vacancy identity', () => {
+    const e=engine(); const eq=assert.equal;
+
+    const data={jobPostingCount:1,claims:[{field:'JobPosting.hiringOrganization.name',name:'London Stock Exchange Plc'}],companyNumbers:[]};
+    eq(e.discoveryHiringName(data),'London Stock Exchange Plc');
+    eq(e.discoveryHiringName({...data,jobPostingCount:2}),null);
+    eq(e.discoveryHiringName({...data,companyNumbers:[{number:'02075721'}]}),null);
+    eq(e.discoveryHiringName({...data,claims:[...data.claims,{field:'JobPosting.hiringOrganization.legalName',name:'London Stock Exchange Group Plc'}]}),null);
+    eq(e.discoveryHiringName({...data,claims:[{field:'PageOrganization.name',name:'London Stock Exchange Plc'}]}),null);
+    eq(e.discoveryHiringName({...data,claims:[{field:'JobPosting.hiringOrganization.name',name:'LSEG'}]}),null);
+    const fixture='<ul id="results"><li><a href="/company/02075721">LONDON STOCK EXCHANGE PLC</a></li><li><a href="/company/05369106">LONDON STOCK EXCHANGE GROUP PLC</a></li></ul>';
+    eq(e.parseCompanySearch(fixture,'London Stock Exchange Plc').length,1);
+    eq(e.parseCompanySearch(fixture,'London Stock Exchange Plc')[0].number,'02075721');
+    eq(e.parseCompanySearch(fixture+'<a href="/company/12345678">London Stock Exchange Plc</a>','London Stock Exchange Plc').length,2);
+    eq(e.parseCompanySearch('<a href="https://evil.example/company/02075721">London Stock Exchange Plc</a>','London Stock Exchange Plc').length,0);
+    eq(e.parseCompanySearch('<script>'+fixture+'</script>','London Stock Exchange Plc').length,0);
+    eq(e.parseCompanySearch(fixture+fixture,'London Stock Exchange Plc').length,1);
+    eq(e.validDiscoveryRecord({name:'London Stock Exchange Plc',number:'02075721',checkedAt:100},'London Stock Exchange Plc',100),true);
+    eq(e.validDiscoveryRecord({name:'London Stock Exchange Plc',number:'02075721',checkedAt:100},'London Stock Exchange Plc',86400100),false);
+    eq(e.validDiscoveryRecord({name:'London Stock Exchange Plc',number:'02075721',checkedAt:101},'London Stock Exchange Plc',100),false);
+    const profile=e.parseCompanyProfile('<h1>LONDON STOCK EXCHANGE PLC</h1><p>Company number 02075721</p><p>Company status Active</p><p>Company type Public limited company</p>','02075721');
+    e.installIndex(e.buildIndex('Organisation Name,Town/City,County,Type & Rating,Route\nLondon Stock Exchange Group plc,London,London,Worker (A rating),Skilled Worker'),'test');
+    const res=e.discoveryProfileResult('London Stock Exchange Plc',profile,'fixture','fixture');
+    eq(res.state,'active-exact-name-record-found');
+    eq(res.matches.length,0);
+    eq(e.discoveryProfileResult('London Stock Exchange Group Plc',profile,'fixture','fixture').state,'name-conflict');
+    eq(e.discoveryProfileResult('London Stock Exchange Plc',{...profile,companyStatus:'Dissolved'},'fixture','fixture').state,'not-active');
+
+    const url=e.chSearchUrl('Example & Sons Limited');
+    eq(url.origin,'https://find-and-update.company-information.service.gov.uk');
+    eq(url.pathname,'/search/companies');
+    eq(url.searchParams.get('q'),'Example & Sons Limited');
 });
