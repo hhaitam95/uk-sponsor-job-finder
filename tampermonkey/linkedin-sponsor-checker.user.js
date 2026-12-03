@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         UK Skilled Worker Sponsor Checker
 // @namespace    https://github.com/hhaitam95/uk-sponsor-job-finder
-// @version      1.2.0
+// @version      1.3.0
 // @description  Checks LinkedIn jobs against the UK Skilled Worker sponsor register.
 // @author       Haitam
 // @match        https://www.linkedin.com/jobs/*
@@ -39,6 +39,8 @@
 
     let sponsorIndex = new Map();
     let aliasIndex = new Map();
+    let prefixIndex = new Map();
+    let resultCache = new Map();
 
     let loading = false;
     let generation = 0;
@@ -134,7 +136,7 @@
     }
 
     function normalizeCompany(name) {
-        return words(name).replace(/\s+/g, '');
+        return String(name || '').normalize('NFC').trim().toLowerCase().replace(/\s+/g, ' ');
     }
 
     // ==========================================
@@ -168,7 +170,7 @@
 
         } while (value !== previous);
 
-        return value.replace(/\s+/g, '');
+        return value;
     }
 
     // ==========================================
@@ -216,6 +218,7 @@
 
         const exact = new Map();
         const aliases = new Map();
+        const prefixes = new Map();
 
         for (let i = 1; i < rows.length; i++) {
 
@@ -274,6 +277,9 @@
                 }
 
                 aliases.get(aliasKey).add(key);
+                const first = aliasKey.split(' ')[0];
+                if (!prefixes.has(first)) prefixes.set(first, new Set());
+                prefixes.get(first).add(key);
             }
         }
 
@@ -285,7 +291,8 @@
 
         return {
             exact,
-            aliases
+            aliases,
+            prefixes
         };
     }
 
@@ -293,181 +300,304 @@
     // SPONSOR LOOKUP
     // ==========================================
 
+
+    // Evidence is shipped with the userscript: no external lookup per card.
+    // Documented brand relationships do NOT identify the vacancy's legal employer.
+    const COMPANY_ALIASES = [
+    {
+        "brand": "Iru",
+        "entities": [
+            "Kandji UK Limited"
+        ],
+        "confidence": "documented",
+        "note": "Official rebrand; UK company name independently registered.",
+        "sources": [
+            "https://www.iru.com/kandji-mdm",
+            "https://find-and-update.company-information.service.gov.uk/company/13936828"
+        ],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "Coinbase",
+        "entities": [
+            "CB Payments Ltd"
+        ],
+        "confidence": "documented",
+        "note": "UK trading-name relationship; hiring entity may differ.",
+        "sources": [
+            "https://www.coinbase.com/de/legal/user_agreement/uk",
+            "https://www.coinbase.com/en-gb/legal/licenses/europe"
+        ],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "PTC",
+        "entities": [
+            "Parametric Technology (UK) Limited"
+        ],
+        "confidence": "documented",
+        "note": "Official UK licensing entity; hiring entity may differ.",
+        "sources": [
+            "https://support.ptc.com/products/tandc/software-eu.htm"
+        ],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "Kobalt Music",
+        "entities": [
+            "Kobalt Music Group Limited"
+        ],
+        "confidence": "documented",
+        "note": "Official website operator.",
+        "sources": [
+            "https://www.kobaltmusic.com/privacy-policy/"
+        ],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "William Blair",
+        "entities": [
+            "William Blair International Limited"
+        ],
+        "confidence": "documented",
+        "note": "Official UK subsidiary disclosure.",
+        "sources": [
+            "https://www.williamblair.com/Disclosures"
+        ],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "Clay",
+        "entities": [
+            "Clay Labs UK Ltd"
+        ],
+        "confidence": "candidate",
+        "note": "Register and Companies House name; brand relationship not independently established.",
+        "sources": [
+            "https://find-and-update.company-information.service.gov.uk/company/16581375"
+        ],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "ExtraHop",
+        "entities": [
+            "ExtraHop Networks UK Ltd"
+        ],
+        "confidence": "candidate",
+        "note": "Register and Companies House name; brand relationship not independently established.",
+        "sources": [
+            "https://find-and-update.company-information.service.gov.uk/company/07662477"
+        ],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "Thought Machine",
+        "entities": [
+            "Thought Machine Group Limited"
+        ],
+        "confidence": "candidate",
+        "note": "Register-name lead only.",
+        "sources": [],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "UK National Audit Office",
+        "entities": [
+            "National Audit Office"
+        ],
+        "confidence": "candidate",
+        "note": "Register-name lead only.",
+        "sources": [],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "Brightsmith",
+        "entities": [
+            "Brightsmith Group Ltd"
+        ],
+        "confidence": "candidate",
+        "note": "Register-name lead only.",
+        "sources": [],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "La Fosse",
+        "entities": [
+            "La Fosse Associates Ltd"
+        ],
+        "confidence": "candidate",
+        "note": "Register-name lead only; agency.",
+        "sources": [],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "Talan",
+        "entities": [
+            "Talan UK & Ireland Limited"
+        ],
+        "confidence": "candidate",
+        "note": "Register-name lead only.",
+        "sources": [],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "Universal Music Group",
+        "entities": [
+            "Universal Music Operations Ltd"
+        ],
+        "confidence": "candidate",
+        "note": "Register-name lead only.",
+        "sources": [],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "Sword Group",
+        "entities": [
+            "Sword Technology Solutions Limited"
+        ],
+        "confidence": "candidate",
+        "note": "Register-name lead only.",
+        "sources": [],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "SS&C Technologies",
+        "entities": [
+            "SS&C Solutions Limited",
+            "SS&C Financial Services International Limited"
+        ],
+        "confidence": "candidate",
+        "note": "Multiple register-name leads; employer unresolved.",
+        "sources": [],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "Global Payments Inc.",
+        "entities": [
+            "Global Payments UK Ltd"
+        ],
+        "confidence": "candidate",
+        "note": "Register-name lead only; employer unresolved.",
+        "sources": [],
+        "reviewed": "2026-12-03"
+    }
+];
+    const curatedIndex = new Map(COMPANY_ALIASES.map(a => [alias(a.brand), a]));
+    const AGENCIES = new Set([
+        'Hanson Lee','Miller Maxwell','Quant Capital','Selby Jennings',
+        'DGH Recruitment','Maze Executive','La Fosse','Investigo'
+    ].map(alias));
+
+    function agencyName(name) {
+        const base = alias(name);
+        return AGENCIES.has(base) ||
+            /^maze executive\s*[-–—]/i.test(String(name));
+    }
+
+    function isARated(entry) {
+        return !!entry?.routes.get('skilled worker')?.has('Worker (A rating)');
+    }
+
+    function describeEntry(entry) {
+        return [...entry.names].join(' / ') +
+            ' | Skilled Worker: ' +
+            ([...(entry.routes.get('skilled worker') || [])].join(', ') || 'not listed') +
+            ' | Town(s): ' + ([...entry.towns].join(', ') || 'unknown');
+    }
+
     function getSponsorStatus(name) {
+        const cacheKey = normalizeCompany(name);
+        if (resultCache.has(cacheKey)) return resultCache.get(cacheKey);
+        const result = lookupSponsor(name);
+        resultCache.set(cacheKey, result);
+        return result;
+    }
 
+    function lookupSponsor(name) {
         const exactKey = normalizeCompany(name);
-
-        let entry = sponsorIndex.get(exactKey);
-        let possible = false;
-
-        // Step 1: Exact normalized match.
-        // Step 2: Legal/geographical alias match.
-
-        if (!entry) {
-
-            const aliasKey = alias(name);
-            const candidates = aliasIndex.get(aliasKey);
-
-            if (!candidates || !candidates.size) {
-
-                return {
-                    status: 'missing',
-
-                    label: '? NO NAME MATCH',
-
-                    detail: [
-                        'LinkedIn company: ' + name,
-                        'No matching company name found.',
-                        'The employer may use a different trading or legal name.',
-                        'Register snapshot: ' + CONFIG.registerDate
-                    ].join('\n')
-                };
+        const base = alias(name);
+        const exact = sponsorIndex.get(exactKey);
+        const curated = curatedIndex.get(base);
+        const agency = agencyName(name);
+        const candidates = new Map();
+        function add(key, reason) {
+            if (sponsorIndex.has(key)) {
+                if (!candidates.has(key)) candidates.set(key, new Set());
+                candidates.get(key).add(reason);
             }
-
-            // Multiple possible legal entities.
-
-            if (candidates.size !== 1) {
-
-                const matches = [...candidates]
-                    .map(key => sponsorIndex.get(key))
-                    .filter(Boolean);
-
-                const skilledMatches = matches.filter(
-                    match => match.routes.has(
-                        'skilled worker'
-                    )
-                );
-
-                const preferred = skilledMatches.length
-                    ? skilledMatches
-                    : matches;
-
-                const names = preferred
-                    .flatMap(match => [...match.names]);
-
-                return {
-                    status: 'other',
-
-                    label: skilledMatches.length
-                        ? '? ' + skilledMatches.length +
-                          ' POSSIBLE SPONSOR MATCHES'
-                        : '? MULTIPLE POSSIBLE MATCHES',
-
-                    detail: [
-                        'LinkedIn company: ' + name,
-                        'Possible registered organisations:',
-                        ...names.slice(0, 20),
-                        'Verify the actual legal employer.'
-                    ].join('\n')
-                };
+        }
+        if (exact) add(exactKey, 'Exact register name');
+        for (const key of aliasIndex.get(base) || []) {
+            add(key, 'Legal/geographical name variant');
+        }
+        if (curated) {
+            for (const entity of curated.entities) {
+                add(normalizeCompany(entity), curated.confidence === 'documented'
+                    ? 'Documented brand relationship' : 'Curated candidate');
             }
-
-            entry = sponsorIndex.get(
-                [...candidates][0]
-            );
-
-            possible = true;
         }
 
-        const skilled = entry.routes.get(
-            'skilled worker'
-        );
+        // Whole-word prefix only; never substring/fuzzy matching.
+        // Prefix matches are leads, never proof of employer identity.
+        if (base.length >= 4 && !exact) {
+            for (const key of prefixIndex.get(base.split(' ')[0]) || []) {
+                const entry = sponsorIndex.get(key);
+                for (const registeredName of entry.names) {
+                    const registeredBase = alias(registeredName);
+                    if (registeredBase.startsWith(base + ' ') ||
+                        base.startsWith(registeredBase + ' ') && registeredBase.length >= 4) {
+                        add(key, 'Whole-word name overlap');
+                        break;
+                    }
+                }
+            }
+        }
 
-        const ratings = skilled
-            ? [...skilled]
-            : [];
-
-        const registeredNames = [...entry.names]
-            .join(' / ');
-
-        const ratingText = ratings.join(', ')
-            || 'Rating unavailable';
-
-        const detail = [
+        const records = [...candidates].map(([key, reasons]) => ({
+            key, entry: sponsorIndex.get(key), reasons: [...reasons]
+        })).sort((a,b) => Number(isARated(b.entry)) - Number(isARated(a.entry)) ||
+            a.key.localeCompare(b.key));
+        const rated = records.filter(r => isARated(r.entry));
+        const related = rated.filter(r => r.reasons.includes('Documented brand relationship'));
+        const details = [
             'LinkedIn company: ' + name,
+            'Register snapshot: ' + CONFIG.registerDate,
+            'Scope: full UK register; Skilled Worker / Worker (A rating).',
+            ...records.slice(0,20).map(r => describeEntry(r.entry) + ' [' + r.reasons.join('; ') + ']'),
+            records.length > 20 ? (records.length - 20) + ' additional candidates not shown' : '',
+            curated ? 'Alias evidence reviewed ' + curated.reviewed + ': ' + curated.note : '',
+            ...(curated?.sources || []),
+            'Register name/brand relationship is not proof of legal hiring entity or sponsorship for this vacancy.'
+        ].filter(Boolean);
+        const result = (status,label,extra='') => ({status,label,detail:[...details,extra].filter(Boolean).join('\n')});
 
-            'Registered organisation: ' +
-                registeredNames,
-
-            'Registered routes: ' +
-                [...entry.routes.keys()].join(', '),
-
-            'Skilled Worker rating: ' +
-                (ratings.join(', ') || 'None listed'),
-
-            'Registered towns: ' +
-                ([...entry.towns].join(', ') ||
-                    'Not specified'),
-
-            'Register snapshot: ' +
-                CONFIG.registerDate,
-
-            'Match type: ' +
-                (possible
-                    ? 'Possible legal-name match'
-                    : 'Normalized name match'),
-
-            'Confirm the legal employer and vacancy sponsorship before applying.'
-
-        ].join('\n');
-
-        // Alias matches or ambiguous names require review.
-
-        if (
-            possible ||
-            (
-                entry.names.size > 1 &&
-                !entry.names.has(name) &&
-                new Set(
-                    [...entry.names].map(words)
-                ).size > 1
-            )
-        ) {
-
-            return {
-                status: 'other',
-
-                label: skilled
-                    ? '? POSSIBLE SPONSOR: ' +
-                        registeredNames
-                    : '? OTHER ROUTE: ' +
-                        registeredNames,
-
-                detail
-            };
+        if (agency) return result('other','RECRUITMENT AGENCY · CHECK CLIENT',
+            'Known recruitment brand; even its own licence would not prove its client can sponsor.');
+        if (exact && isARated(exact)) {
+            return result('verified','✓ A-RATED · EXACT REGISTER NAME',
+                'Exact name recorded; verify that this is the same legal employer.');
         }
-
-        // Registered, but not for Skilled Worker.
-
-        if (!skilled) {
-
-            return {
-                status: 'other',
-
-                label: '! OTHER ROUTE ONLY',
-
-                detail
-            };
+        if (exact) {
+            return result('other',exact.routes.has('skilled worker')
+                ? '! EXACT NAME · NOT A-RATED' : '! EXACT NAME · OTHER ROUTE ONLY',
+                rated.length ? 'Other possible A-rated entities are listed above; do not assume they are the employer.' : '');
         }
-
-        // Check specifically for an A rating.
-
-        const aRated = ratings.some(r =>
-            /\(\s*a rating\s*\)/i.test(r) ||
-            /^a[ -]?rating$/i.test(r)
-        );
-
-        return {
-            status: aRated
-                ? 'verified'
-                : 'other',
-
-            label: aRated
-                ? '✓ SKILLED WORKER · ' + ratingText
-                : '! SKILLED WORKER · ' + ratingText,
-
-            detail
-        };
+        if (related.length) {
+            return result('other','✓ A-RATED RELATED ENTITY: ' +
+                related.map(r => [...r.entry.names].join(' / ')).join('; '),
+                'Documented relationship, but vacancy employer not confirmed.');
+        }
+        if (rated.length) {
+            const uniqueStrong = rated.length === 1 && records.length === 1 &&
+                rated[0].reasons.includes('Legal/geographical name variant') && base.length >= 4;
+            return result('other',(uniqueStrong ? 'LIKELY A-RATED: ' : 'POSSIBLE A-RATED: ') +
+                (rated.length === 1 ? [...rated[0].entry.names].join(' / ') : rated.length + ' candidates'),
+                'Name similarity only; independently verify the legal entity.');
+        }
+        if (records.length) return result('other','? MATCH CANDIDATES · NO A-RATED SKILLED WORKER',
+            'No A-rated Skilled Worker entry among these candidate names; other identities may exist.');
+        return result('missing','? UNRESOLVED · NOT A NEGATIVE RESULT',
+            'No reliable name found. The employer may use another legal or trading name.');
     }
 
     // ==========================================
@@ -615,6 +745,8 @@
 
         sponsorIndex = data.exact;
         aliasIndex = data.aliases;
+        prefixIndex = data.prefixes;
+        resultCache.clear();
 
         generation++;
 
@@ -934,11 +1066,11 @@
 
             cards.length + ' loaded job cards',
 
-            '✓ ' + verified + ' A-rated matches',
+            '✓ ' + verified + ' exact A-rated names',
 
             '? ' + other + ' require review',
 
-            '– ' + missing + ' no name match',
+            '– ' + missing + ' unresolved names',
 
             unknown
                 ? unknown + ' unreadable cards'
@@ -1098,7 +1230,7 @@
             </strong>
 
             <div id="uk-sponsor-version">
-                v1.2.0
+                v1.3.0
             </div>
 
             <div>
@@ -1281,7 +1413,7 @@
         loadRegister();
 
         log(
-            'UK Sponsor Checker v1.2.0 initialized.'
+            'UK Sponsor Checker v1.3.0 initialized.'
         );
     }
 
