@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         UK Skilled Worker Sponsor Checker
 // @namespace    https://github.com/hhaitam95/uk-sponsor-job-finder
-// @version      1.4.3
+// @version      1.4.4
 // @description  Checks LinkedIn jobs against the UK Skilled Worker sponsor register.
 // @author       Haitam
 // @match        https://www.linkedin.com/jobs/*
@@ -1131,7 +1131,7 @@
         const hint = u && linkedinHost(u) ? u.searchParams.get('currentJobId') || u.pathname.match(/^\/jobs\/view\/(\d+)\/?$/)?.[1] : null;
         return {
             schemaVersion: 1,
-            scriptVersion: '1.4.3',
+            scriptVersion: '1.4.4',
             capturedAt: new Date().toISOString(),
             registerDate: CONFIG.registerDate,
             registerLoaded: !!sponsorIndex.size,
@@ -1456,6 +1456,96 @@
         } catch(e) { alert('Could not clear identity cache: '+String(e.message||e)); }
     }
 
+
+    // Legal disclosures are leads about site operators, not hiring employers.
+    function disclosureKind(label) {
+        const s=normalizeCompany(label).replace(/[-_]+/g,' ');
+        if (/\b(?:candidate|applicant|recruitment)\b.*\bprivacy\b|\bprivacy\b.*\b(?:candidate|applicant|recruitment)\b/.test(s)) return 'candidate-privacy';
+        if (/\b(?:legal notice|legal information|company information|imprint|impressum|corporate information)\b/.test(s)) return 'legal';
+        if (/\bprivacy\b/.test(s)) return 'privacy';
+        if (/\b(?:terms of use|terms and conditions|terms of service)\b/.test(s)) return 'terms';
+        return null;
+    }
+    function disclosureLinks(html, baseHref, application) {
+        const base=permittedCareersUrl(baseHref);
+        if (!base || application?.ats || typeof html!=='string' || html.length>2_000_000) return [];
+        const priority={'candidate-privacy':0,legal:1,privacy:2,terms:3};
+        const out=new Map();
+        const inert=html.replace(/<!--[\s\S]*?-->/g,' ').replace(/<(script|style|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ');
+        for (const m of inert.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi)) {
+            const href=m[1].match(/(?:^|\s)href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+))/i);
+            if (!href) continue;
+            const raw=(href[1]??href[2]??href[3]).replace(/&amp;/gi,'&');
+            const kind=disclosureKind(chText(m[2]));
+            if (!kind || !raw || raw.startsWith('#')) continue;
+            try {
+                const u=new URL(raw,base.href);
+                if (u.origin!==base.origin || u.search || u.hash || !permittedCareersUrl(u.href) || u.href===base.href ||
+                    /\.(?:pdf|zip|docx?|png|jpg|svg)$/i.test(u.pathname) ||
+                    /(?:^|\/)(?:apply|login|sign-in|logout|delete|unsubscribe|register|account|submit)(?:\/|$)/i.test(u.pathname)) continue;
+                // Require a recognizable legal/disclosure path as well as a label.
+                if (!/(?:privacy|legal|imprint|impressum|terms|corporate-information|company-information)/i.test(u.pathname)) continue;
+                const prev=out.get(u.href);
+                if (!prev || priority[kind]<priority[prev.kind]) out.set(u.href,{url:u.href,kind});
+            } catch (_) {}
+            if (out.size>=100) break;
+        }
+        return [...out.values()].sort((a,b)=>priority[a.kind]-priority[b.kind] || a.url.localeCompare(b.url)).slice(0,2);
+    }
+    function disclosureEvidence(data, sourceUrl, kind) {
+        return {sourceUrl,kind,claims:data.claims.map(c=>({...c,field:'Disclosure.'+c.field})),
+            companyNumbers:data.companyNumbers.map(n=>({...n,field:'Disclosure.'+n.field})),legalClues:data.legalClues};
+    }
+    function disclosureNumberLead(pages) {
+        const numbers=new Map();
+        for (const p of pages) for (const n of p.companyNumbers||[]) {
+            if (!companyNumber(n.number)) continue;
+            const records=numbers.get(n.number)||[];
+            records.push({sourceUrl:p.sourceUrl,field:n.field,claimedName:n.company||null});
+            numbers.set(n.number,records);
+        }
+        if (numbers.size!==1) return {state:numbers.size?'multiple-disclosed-numbers':'no-disclosed-number',numbers:[...numbers.keys()]};
+        const [number,evidence]=[...numbers][0];
+        const names=new Set(evidence.map(x=>x.claimedName).filter(Boolean).map(legalKey));
+        if (names.size>1) return {state:'conflicting-disclosed-names',numbers:[number]};
+        return {state:'single-disclosed-number',number,evidence};
+    }
+    function disclosureProfileResult(lead,profile,source,agency) {
+        const claimed=lead.evidence.map(e=>e.claimedName).filter(Boolean);
+        const conflict=lead.number!==profile.number || claimed.some(n=>legalKey(n)!==legalKey(profile.legalName));
+        const active=normalizeCompany(profile.companyStatus)==='active';
+        const matches=!conflict&&active?careersRegisterCandidates([{name:profile.legalName,field:'Disclosure.CompaniesHouse.legalName'}])[0].matches:[];
+        return {state:conflict?'disclosure-identity-conflict':!active?'disclosed-company-not-active':'disclosed-company-record-found',
+            source,lead,profile,matches,agency,registerDate:CONFIG.registerDate,registerLoaded:!!sponsorIndex.size,
+            result:'related-entity-lead-only',note:'A public company record does not verify control of this domain or identify the vacancy employer. No automatic brand mapping, sponsor confirmation or job cache.'};
+    }
+    async function investigateDisclosures(body,data,url,obs) {
+        const links=disclosureLinks(body,url.href,obs.applyCandidates[0]);
+        const pages=[disclosureEvidence(data,url.href,'careers')], errors=[];
+        for (const link of links) {
+            try {
+                const html=await fetchCareersPage(new URL(link.url));
+                pages.push(disclosureEvidence(careersClaims(html),link.url,link.kind));
+            } catch(e) { errors.push({url:link.url,error:String(e.message||e)}); break; }
+        }
+        const lead=disclosureNumberLead(pages);
+        const result={links,pages,errors,numberLead:lead,
+            registerCandidates:careersRegisterCandidates(pages.flatMap(p=>p.claims.map(c=>({...c,sourceUrl:p.sourceUrl}))))};
+        if (lead.state!=='single-disclosed-number' || errors.length) return result;
+        let profile=readIdentityProfiles().get(lead.number);
+        let source='cached Companies House record';
+        if (!profile) {
+            try {
+                source='fresh Companies House record';
+                const html=await fetchCareersPage(new URL(chUrl(lead.number)));
+                profile={...parseCompanyProfile(html,lead.number),checkedAt:Date.now()};
+                saveIdentityProfile(profile);
+            } catch(e) { result.profileError=String(e.message||e); return result; }
+        }
+        result.identity=disclosureProfileResult(lead,profile,source,agencyName(obs.companyCandidates[0].name));
+        return result;
+    }
+
     let resolvingCareers = false;
     async function investigateSelectedCareers() {
         if (resolvingCareers) return;
@@ -1470,14 +1560,14 @@
         const key=identityJobKey(obs);
         const cached=cachedHiringIdentity(obs,key);
         if (cached) {
-            GM_setClipboard(JSON.stringify({scriptVersion:'1.4.3',selectedDetailObservation:obs,identity:cached},null,2),'text');
+            GM_setClipboard(JSON.stringify({scriptVersion:'1.4.4',selectedDetailObservation:obs,identity:cached},null,2),'text');
             alert('Cached identity evidence copied. No requests sent; sponsor register rechecked locally. Existing badges unchanged. Clear identity cache to force fresh evidence.');
             return;
         }
-        if (!confirm('Inspect public careers page for '+company.name+' (job '+obs.jobIdHint+')?\n\n'+url.href+'\n\nConfirm this is the expected public careers site and job. Up to two anonymous GETs: careers and the official Companies House profile if an explicit linked number is found. No redirects, login or applications. Results are candidates, not confirmed employers.')) return;
+        if (!confirm('Inspect public careers page for '+company.name+' (job '+obs.jobIdHint+')?\n\n'+url.href+'\n\nConfirm this is the expected public careers site and job. Up to four anonymous GETs: careers, up to two explicitly linked same-origin legal disclosures, and one official Companies House profile. No redirects, login or applications. Results are candidates, not confirmed employers.')) return;
         removeJobEvidence(key);
         resolvingCareers = true;
-        const report = {scriptVersion:'1.4.3', observedAt:new Date().toISOString(), registerDate:CONFIG.registerDate,
+        const report = {scriptVersion:'1.4.4', observedAt:new Date().toISOString(), registerDate:CONFIG.registerDate,
             registerLoaded:!!sponsorIndex.size, selectedDetailObservation:obs, sourceUrl:url.href,
             status:'unverified', note:'User-selected page; company/job binding and legal hiring entity are not independently confirmed. No badge changes.'};
         try {
@@ -1487,11 +1577,17 @@
             report.companiesHouseLinks = data.companyNumbers.map(n => ({...n,url:'https://find-and-update.company-information.service.gov.uk/company/'+n.number}));
             report.status = data.claims.length || data.legalClues.length ? 'evidence-found' : 'no-evidence';
             report.identity = await verifyHiringIdentity(data,obs,key);
+            if (report.identity.state==='insufficient-or-conflicting-structured-identity') {
+                report.disclosures=await investigateDisclosures(body,data,url,obs);
+                if (report.disclosures.pages.some(p=>p.claims.length || p.companyNumbers.length || p.legalClues.length)) report.status='evidence-found';
+            }
         } catch (e) { report.status='unavailable'; report.error=String(e.message || e); }
         finally { resolvingCareers = false; }
         GM_setClipboard(JSON.stringify(report,null,2),'text');
-        const count = report.registerCandidates?.flatMap(c=>c.matches.filter(m=>m.aRated)).length || 0;
-        alert('Careers investigation: '+report.status+'\nA-rated name leads: '+count+' (not confirmed employers)\nIdentity check: '+(report.identity?.result || report.identity?.state || 'unavailable')+'\n'+(report.error ? report.error+'\n' : '')+'Evidence JSON copied to clipboard. Existing badges unchanged.');
+        const count = new Set([...(report.registerCandidates||[]),...(report.disclosures?.registerCandidates||[])]
+            .flatMap(c=>c.matches.filter(m=>m.aRated).flatMap(m=>m.names))
+            .concat((report.disclosures?.identity?.matches||[]).filter(m=>m.aRated).flatMap(m=>m.names))).size;
+        alert('Careers investigation: '+report.status+'\nA-rated name leads: '+count+' (not confirmed employers)\nIdentity check: '+(report.identity?.result || report.identity?.state || 'unavailable')+'\nDisclosure check: '+(report.disclosures?.identity?.state || report.disclosures?.numberLead?.state || 'not needed')+'\n'+(report.error ? report.error+'\n' : '')+'Evidence JSON copied to clipboard. Existing badges unchanged.');
     }
 
     function extractCompany(card) {
@@ -1842,7 +1938,7 @@
             </strong>
 
             <div id="uk-sponsor-version">
-                v1.4.3
+                v1.4.4
             </div>
 
             <div>
@@ -2029,7 +2125,7 @@
         loadRegister();
 
         log(
-            'UK Sponsor Checker v1.4.3 initialized.'
+            'UK Sponsor Checker v1.4.4 initialized.'
         );
     }
 

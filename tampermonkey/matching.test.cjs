@@ -8,7 +8,7 @@ const source = fs.readFileSync(path.join(__dirname, 'linkedin-sponsor-checker.us
 function engine() {
     const end = /\binit\(\);\s*\}\)\(\);\s*$/;
     assert.match(source, end);
-    return vm.runInNewContext(source.replace(end, 'return {buildIndex, installIndex, getSponsorStatus, companyProfile, applicationEvidence, cardJobId, collectEvidence, careersClaims, careersRegisterCandidates, permittedCareersUrl, parseCompanyProfile, hiringIdentityLeads, profileCorroboration, cleanIdentityCache, currentIdentityResult};\n})();'), { URL });
+    return vm.runInNewContext(source.replace(end, 'return {buildIndex, installIndex, getSponsorStatus, companyProfile, applicationEvidence, cardJobId, collectEvidence, careersClaims, careersRegisterCandidates, permittedCareersUrl, parseCompanyProfile, hiringIdentityLeads, profileCorroboration, cleanIdentityCache, currentIdentityResult, disclosureKind, disclosureLinks, disclosureEvidence, disclosureNumberLead, disclosureProfileResult};\n})();'), { URL });
 }
 test('real register: documented brands, agency and uncertain identities', () => {
     const e = engine();
@@ -195,4 +195,44 @@ test('v1.4.3 cache expiry, provenance, conflicts and live register recheck', () 
     assert.equal(e.currentIdentityResult(lead,p,'cache',false).result,'corroborated-entity-register-review');
     e.installIndex(e.buildIndex(header+'Other Ltd,London,,Worker (A rating),Skilled Worker'),'test');
     assert.equal(e.currentIdentityResult(lead,p,'cache',false).matches.length,0);
+});
+
+test('v1.4.4 same-origin legal discovery, ATS exclusion and bounded link count', () => {
+    const e=engine();
+    const html='<a href="/terms">Terms of use</a><a href="/privacy">Privacy policy</a><a href="/legal">Legal notice</a><a href="/candidate-privacy">Candidate privacy notice</a><a href="https://evil.example/legal">Legal notice</a><a href="/logout">Privacy</a><a href="/legal?secret=x">Legal notice</a><a href="/legal.pdf">Legal notice</a><!-- <a href="/hidden-privacy">Candidate privacy</a> --><script>var a="<a href=/script-privacy>Candidate privacy</a>"</script>';
+    const links=e.disclosureLinks(html,'https://careers.acme.com/jobs/123',{ats:null});
+    assert.equal(links.length,2);
+    assert.equal(links[0].url,'https://careers.acme.com/candidate-privacy');
+    assert.equal(links[1].url,'https://careers.acme.com/legal');
+    assert.equal(e.disclosureLinks(html,'https://jobs.lever.co/acme/123',{ats:'lever'}).length,0);
+    assert.equal(e.disclosureLinks('<a href="https://acme.com/privacy">Privacy</a>','https://careers.acme.com/job',{ats:null}).length,0);
+});
+test('v1.4.4 disclosure provenance and multiple numbers remain unresolved', () => {
+    const e=engine();
+    const data=e.careersClaims('<footer>Company number: 01234567</footer>');
+    const p=e.disclosureEvidence(data,'https://acme.com/legal','legal');
+    assert.equal(p.companyNumbers[0].field,'Disclosure.PageLegalText');
+    assert.equal(e.disclosureNumberLead([p]).number,'01234567');
+    assert.equal(e.disclosureNumberLead([p,p]).state,'single-disclosed-number');
+    const q={...p,companyNumbers:[{number:'87654321',field:'Disclosure.PageLegalText',company:null}]};
+    assert.equal(e.disclosureNumberLead([p,q]).state,'multiple-disclosed-numbers');
+    assert.equal(e.disclosureNumberLead([]).state,'no-disclosed-number');
+    const r={...p,companyNumbers:[{number:'01234567',field:'Disclosure.PageOrganization.identifier',company:'One Ltd'},{number:'01234567',field:'Disclosure.PageOrganization.identifier',company:'Two Ltd'}]};
+    assert.equal(e.disclosureNumberLead([r]).state,'conflicting-disclosed-names');
+});
+test('v1.4.4 disclosed company register match never upgrades employer', () => {
+    const e=engine();
+    const header='Organisation Name,Town/City,County,Type & Rating,Route\n';
+    e.installIndex(e.buildIndex(header+'Example UK Ltd,London,,Worker (A rating),Skilled Worker'),'test');
+    const before=e.getSponsorStatus('Example Brand').label;
+    const profile={number:'01234567',legalName:'Example UK Limited',companyStatus:'Active'};
+    const lead={number:'01234567',evidence:[{sourceUrl:'https://example.com/privacy',claimedName:null}]};
+    const result=e.disclosureProfileResult(lead,profile,'fresh',false);
+    assert.equal(result.matches[0].aRated,true);
+    assert.equal(result.result,'related-entity-lead-only');
+    assert.equal(e.disclosureProfileResult({...lead,evidence:[{claimedName:'Other Ltd'}]},profile,'fresh',false).matches.length,0);
+    assert.equal(e.disclosureProfileResult(lead,{...profile,number:'87654321'},'fresh',false).matches.length,0);
+    assert.equal(e.disclosureProfileResult(lead,{...profile,companyStatus:'Dissolved'},'fresh',false).matches.length,0);
+    assert.equal(e.disclosureProfileResult(lead,profile,'fresh',true).agency,true);
+    assert.equal(e.getSponsorStatus('Example Brand').label,before);
 });
