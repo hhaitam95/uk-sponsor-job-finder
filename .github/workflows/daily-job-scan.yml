@@ -8,21 +8,35 @@ on:
     paths-ignore:
       - "docs/data/**"
       - "data/discovery_state.json"
+      - "data/discovery_scan_state.json"
       - "reports/**"
   schedule:
-    - cron: "25 7 * * 1-5"
+    - cron: "25 */4 * * *"
   workflow_dispatch:
     inputs:
       search_limit:
-        description: "Maximum free public-search queries to run in this refresh"
+        description: "Maximum discovery searches in this run"
         required: false
-        default: "35"
+        default: "100"
         type: string
       refresh_discovery:
         description: "Recheck sponsors already searched"
         required: false
         default: false
         type: boolean
+      search_provider:
+        description: "Search backend (Brave requires an API key and may incur charges)"
+        type: choice
+        options: [rss, brave]
+        default: rss
+      search_rps:
+        description: "Search requests per second (RSS capped at 0.5; Brave plan limit applies)"
+        type: string
+        default: "0.5"
+      scan_limit:
+        description: "Maximum due discovered feeds to scan"
+        type: string
+        default: "1000"
 
 permissions:
   contents: write
@@ -35,11 +49,16 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 330
     outputs:
       pages_artifact_name: ${{ steps.pages_artifact_name.outputs.name }}
     env:
-      DISCOVERY_LIMIT: ${{ inputs.search_limit || '35' }}
+      DISCOVERY_LIMIT: ${{ inputs.search_limit || '100' }}
+      DISCOVERY_PROVIDER: ${{ inputs.search_provider || 'rss' }}
+      DISCOVERY_RPS: ${{ inputs.search_rps || '0.5' }}
+      SCAN_LIMIT: ${{ inputs.scan_limit || '1000' }}
       DISCOVERY_REFRESH: ${{ inputs.refresh_discovery || false }}
     steps:
       - name: Check out repository
@@ -87,20 +106,22 @@ jobs:
             --csv reports/matching-jobs.csv
 
       - name: Discover company websites and careers pages
+        env:
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
         run: |
           if [ "$DISCOVERY_REFRESH" = "true" ]; then
             python -m uk_sponsor_job_finder.discovery \
               --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
               --state data/discovery_state.json \
               --out docs/data/discovery-candidates.json \
-              --limit "$DISCOVERY_LIMIT" \
+              --limit "$DISCOVERY_LIMIT" --provider "$DISCOVERY_PROVIDER" --requests-per-second "$DISCOVERY_RPS" \
               --refresh
           else
             python -m uk_sponsor_job_finder.discovery \
               --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
               --state data/discovery_state.json \
               --out docs/data/discovery-candidates.json \
-              --limit "$DISCOVERY_LIMIT"
+              --limit "$DISCOVERY_LIMIT" --provider "$DISCOVERY_PROVIDER" --requests-per-second "$DISCOVERY_RPS"
           fi
 
       - name: Scan discovered ATS boards as unverified leads
@@ -109,7 +130,9 @@ jobs:
           python scripts/scan_discoveries.py \
             --candidates docs/data/discovery-candidates.json \
             --profile config/job_profile.json \
-            --out docs/data/discovery-jobs.json
+            --out docs/data/discovery-jobs.json \
+            --state data/discovery_scan_state.json \
+            --limit "$SCAN_LIMIT" --interval-hours 24
 
       - name: Build dashboard data
         run: |
@@ -127,6 +150,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/discovery_state.json docs/data/
+          if [ -f data/discovery_scan_state.json ]; then git add data/discovery_scan_state.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Refresh London sponsor dashboard data"
             # Rebase on the current branch tip in case a human commit landed
