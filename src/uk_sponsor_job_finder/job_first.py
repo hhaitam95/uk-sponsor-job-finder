@@ -202,7 +202,7 @@ def london_job(job, profile):
 def fresh(job, now):
     end = timestamp(job.get("valid_through"))
     posted = timestamp(job.get("date_posted"))
-    return not ((end and end <= now) or (posted and posted > now + timedelta(days=1)))
+    return not ((job.get("valid_through") and not end) or (end and end <= now) or (posted and posted > now + timedelta(days=1)))
 
 
 def explicit_open_page(job, html, url, now):
@@ -250,17 +250,68 @@ def explicit_open_page(job, html, url, now):
     return None
 
 
+def workday_detail(job, now):
+    """Check a single Workday posting's public site detail interface.
+
+    Require canApply=true, the same vacancy URL/title, and an unexpired end date
+    when one is supplied. This is a best-effort, unofficial public interface.
+    """
+    source = source_for(job)
+    if not source or source["ats"] != "workday":
+        return None
+    host = urlsplit(job["url"]).hostname or ""
+    if not re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)*\.myworkdayjobs\.com", host):
+        return None
+    site = source["board"]
+    path = urlsplit(job["url"]).path
+    path = re.sub(r"^/[a-z]{2}-[a-z]{2}/", "/", path, flags=re.I)
+    prefix = f"/{site}"
+    if not path.startswith(prefix + "/job/") or not re.fullmatch(r"[A-Za-z0-9_-]+", site):
+        return None
+    endpoint = f"https://{host}/wday/cxs/{host.split('.')[0]}/{site}{path[len(prefix):]}"
+    payload = fetch_json(endpoint)
+    info = payload.get("jobPostingInfo") if isinstance(payload, dict) else None
+    if not isinstance(info, dict) or info.get("canApply") is not True:
+        return None
+    if normalise(text(info.get("title"))) != normalise(job["title"]):
+        return None
+    if not same_job(job["url"], text(info.get("externalUrl"))):
+        return None
+    description = strip_html(text(info.get("jobDescription")))
+    if CLOSED.search(description):
+        return None
+    location = location_text(info.get("location")) or job["location"]
+    additional = info.get("additionalLocations")
+    if additional:
+        location += "; " + location_text(additional)
+    result = dict(job, location=location, date_posted="", posting_date_evidence="",
+                  valid_through=text(info.get("endDate")) or job.get("valid_through", ""),
+                  description=description or job.get("description", ""),
+                  ats="workday", source_url=source["careers_url"],
+                  availability_evidence="Workday posting detail explicitly permits applications")
+    if timestamp(info.get("startDate")):
+        result["date_posted"] = timestamp(info["startDate"]).isoformat()
+        result["posting_date_evidence"] = "Employer Workday startDate"
+    return result if fresh(result, now) else None
+
+
 def validate(job, board_jobs, now):
     source = source_for(job)
+    if source and source["ats"] == "workday":
+        # A failed or negative application check is not a confirmed vacancy.
+        return workday_detail(job, now)
     if source and board_jobs is not None:
         for item in board_jobs:
             if same_job(job["url"], item.get("url", "")):
+                if not fresh(item, now) or CLOSED.search(item.get("description", "")):
+                    continue
                 if normalise(item.get("title")) != normalise(job["title"]):
                     continue
                 result = dict(job, location=item.get("location") or job["location"],
                               availability_evidence="Present in current employer ATS listings",
                               source_url=source["careers_url"], ats=source["ats"],
-                              date_posted="", posting_date_evidence="")
+                              date_posted="", posting_date_evidence="",
+                              valid_through=item.get("valid_through") or job.get("valid_through", ""))
                 # Only use known creation dates. Greenhouse updated_at is NOT posted_at.
                 if source["ats"] in {"ashby", "lever", "recruitee", "workable", "smartrecruiters", "teamtailor"} and item.get("date_posted"):
                     posted = timestamp(item["date_posted"])
@@ -409,6 +460,8 @@ def run(register, profile_path, configured_path, output_path, summary_path, *, m
                 result = dict(job, availability_evidence="Present in current configured employer ATS listings",
                               source_url=configured_source.get("careers_url", ""), ats=configured_source["ats"],
                               posting_date_evidence="")
+                if not fresh(job, now) or CLOSED.search(job.get("description", "")):
+                    return None
                 if configured_source["ats"] == "greenhouse":
                     result["date_posted"] = ""
                 elif timestamp(job.get("date_posted")):
@@ -425,7 +478,7 @@ def run(register, profile_path, configured_path, output_path, summary_path, *, m
                 continue
             result.update(last_verified_at=utcnow().isoformat(), scan_status="current",
                           source_type="job_first", first_seen_at=result.get("first_seen_at") or now.isoformat(),
-                          verified_until=(utcnow() + timedelta(hours=2)).isoformat(),
+                          verified_until=(utcnow() + timedelta(minutes=45)).isoformat(),
                           sponsorship_caveat="Employer name matched to London sponsor register; vacancy-specific sponsorship not confirmed.")
             ranked = rank_jobs([result], profile)
             if ranked:
