@@ -47,7 +47,7 @@ This is a best-effort use of a public search page, **not a supported search API*
 
 ### How discovery works
 
-- Each weekday run searches up to 35 London sponsor entities that do not already have a configured source and have not been searched in the previous 30 days. Curated high-priority employers are searched first.
+- Each scheduled run searches up to 100 London sponsor entities that do not already have a configured source and have not been searched in the previous 30 days. Curated high-priority employers are searched first.
 - The curated high-priority technology, SaaS, AI, fintech and gaming employers in `data/priority_sponsors.csv` are researched before the rest of the register.
 - Use the manual workflow input to change the batch size or force a recheck.
 - Search results are ranked using company-name matches, careers-page signals, and known ATS domains.
@@ -73,7 +73,7 @@ After checking a discovery candidate, add a mapping to `data/career_sources.json
 }
 ```
 
-The configured-source scanner supports public listings from Greenhouse, Lever (global and EU), Ashby, SmartRecruiters, Teamtailor RSS, Recruitee public offers, and Workable's documented public account endpoint. For ordinary careers pages, it makes a shallow same-domain crawl of a small number of job links and extracts Schema.org `JobPosting` JSON-LD when available. It does not execute JavaScript or crawl an employer's whole website. Workday, iCIMS, dynamic JavaScript-only portals, and other systems may still need a dedicated adapter or manual review.
+The configured-source scanner supports public listings from Greenhouse, Lever (global and EU), Ashby, SmartRecruiters, Teamtailor RSS, Recruitee public offers, and Workable's documented public account endpoint. For ordinary careers pages, it makes a shallow same-domain crawl of a small number of job links and extracts Schema.org `JobPosting` JSON-LD when available. It does not execute JavaScript or crawl an employer's whole website. Workday has a best-effort targeted listings adapter (public site interface, not a supported API). iCIMS, dynamic JavaScript-only portals, and other systems may still need a dedicated adapter or manual review.
 
 ## Job matching
 
@@ -142,12 +142,12 @@ python scripts/build_dashboard.py \\
 
 ## GitHub Actions
 
-The `London Sponsor Job Finder` workflow runs on weekdays and can also be started manually from the Actions tab. It:
+The `London Sponsor Job Finder` workflow runs every four hours and can also be started manually from the Actions tab. It:
 
 1. Runs the Python test suite.
 2. Exports all London A-rated Skilled Worker sponsors.
 3. Scans the configured public careers feeds.
-4. Searches up to 35 not-yet-researched sponsor entities, prioritising the curated employer list (using a free public RSS search page, no secret required).
+4. Searches up to 100 not-yet-researched sponsor entities, prioritising the curated employer list (using a free public RSS search page, no secret required).
 5. Rebuilds the site data and commits refreshed discovery state.
 6. Deploys the Bootstrap website to GitHub Pages.
 7. Uploads downloadable CSV reports as a workflow artifact.
@@ -158,8 +158,90 @@ The manual workflow supports a configurable discovery batch size and a force-ref
 
 - Sponsor register entries are legal entities, not necessarily public brands or the employing entity for every vacancy.
 - Search discovery uses a public RSS search page rather than a paid search API. It is best-effort, may be throttled or change without notice, and requires a human to confirm a candidate before it becomes an active scan source.
-- Some ATS platforms (notably Workday) and JavaScript-only custom career sites still need dedicated adapters. The generic careers crawler is intentionally shallow and only follows a few same-domain job links.
+- Workday is best-effort and title/location-only; some other ATS platforms and JavaScript-only custom career sites still need dedicated adapters. The generic careers crawler is intentionally shallow and only follows a few same-domain job links.
 - A vacancy appearing at a company does not mean that the employer will sponsor that particular role.
 - The scanner does not infer a SOC code or determine immigration eligibility. That requires reviewing the actual role and current UK immigration rules.
 
 The goal is to automate the repetitive research without presenting guesses as verified facts.
+
+
+## Bulk backfill and incremental refresh
+
+The register contains sponsor **records**, not vacancies. Discovery de-duplicates
+normalized employer names for network queries, keeps the full London directory,
+and prioritises previously unresearched employers before refreshing old searches.
+A missing search result is not proof that an employer has no careers page.
+
+### First pass
+
+Use Actions → London Sponsor Job Finder → Run workflow (main branch, after merge).
+Start with 100–500 employers and inspect discovery counts and errors before
+increasing the batch. The default RSS provider is paced at at most 0.5 requests
+per second and stops a batch when blocked or throttled. It is not a suitable
+guaranteed high-volume search service.
+
+For a faster backfill there is an **opt-in Brave Search API** provider. It is
+not required for normal runs and is never selected by the schedule automatically.
+Review the provider's current pricing, plan rate limits and data-storage rights
+first. Create a repository Actions secret named `BRAVE_SEARCH_API_KEY`; do not
+commit it. Select `search_provider=brave`, choose `search_limit` to cap spend,
+and set `search_rps` no higher than your plan permits. Use a small pilot first.
+One successful search request is made per selected employer (additional
+homepage requests may occur without the search API). The query strips common
+legal suffixes and tries to resolve a direct career link on a plausible
+company homepage.
+
+For local execution:
+
+```bash
+python -m uk_sponsor_job_finder.discovery \
+  --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv \
+  --state data/discovery_state.json \
+  --out docs/data/discovery-candidates.json \
+  --limit 1000 --provider rss
+```
+
+Search results and retry deadlines persist between runs. Failed searches do not
+delete an existing mapping. The initial coverage queue skips duplicate names
+and prioritises employers that have not yet been searched. State writes are
+atomic local checkpoints; GitHub Actions commits state at the end of a
+successful build. Use bounded batches so a cancelled runner does not lose an
+entire long backfill. Large-scale results may eventually require sharding
+state or migrating to an external database rather than committing a large
+JSON file to Git.
+
+### Incremental job checks
+
+`scripts/scan_discoveries.py` selects supported discovered sources, including
+alternatives, and de-duplicates shared boards. It scans up to 1,000 due
+sources per workflow using eight workers, with an overall paced source-start
+rate. A successful feed is due again after 24 hours; failures retry with
+exponential backoff. The state lives in `data/discovery_scan_state.json`.
+Matching jobs survive a temporary feed failure, are marked stale when
+necessary and are hidden after seven days without successful retrieval.
+A confirmed empty structured feed removes its previous jobs. Empty shallow
+HTML results are treated as unknown, not as confirmation of no jobs.
+
+```bash
+python scripts/scan_discoveries.py --limit 1000 --workers 8 --interval-hours 24
+```
+
+Workday uses bounded searches for support and related technical job terms.
+The public listing interface is unofficial and incomplete; it may be
+unavailable, and it does not fetch full job descriptions. Generic HTML
+crawls are shallow and respect robots rules; blocked/dynamic pages are not
+bypassed. Discovered employer mappings are not verified sponsorship offers.
+
+### Capacity planning
+
+At 100 searches per run and six scheduled runs per day, an ideal 40,000-name
+backfill requires about 67 days, before throttling and failures. At an
+authorised 5 requests/second, 40,000 search requests alone take about 2.2
+hours, excluding network overhead, source discovery, job scans and runner
+limits. These are arithmetic throughput estimates, not measured performance.
+Use a provider with sufficient quota for a fast backfill, and run in
+checkpointed batches. The 1,000-source refresh cap is also a throughput
+limit: 6,000 sources/day at the current schedule. As the source registry
+grows, increase scan capacity or move scheduling and durable state to a
+dedicated worker/database. Do not equate scanning an employer with finding
+a live matching vacancy.
