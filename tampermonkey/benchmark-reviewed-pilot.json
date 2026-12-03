@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "registerFile": "SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv",
+  "registerDate": "2026-12-02",
+  "baselineCommit": "38bb1dca1c2aec319ae4ffcd0d75df2358acb4fb",
+  "scope": "Non-random development pilot; independently sourced brand relationships, not held-out or vacancy employer ground truth. Entity lists incomplete. Do not infer false positives from unreviewed candidates or negative sponsor status from no documented A-rated entity.",
+  "relationships": [
+    {
+      "brand": "Monzo",
+      "entities": [
+        "Monzo Bank Limited"
+      ],
+      "sources": [
+        "https://monzo.com/invest/prospectus"
+      ],
+      "note": "Official bank legal identity.",
+      "reviewed": "2026-12-03",
+      "scope": "documented related entity; not vacancy employer",
+      "vacancyEmployerVerified": false
+    },
+    {
+      "brand": "Duffel",
+      "entities": [
+        "Duffel Technology Limited"
+      ],
+      "sources": [
+        "https://duffel.com/services-agreement"
+      ],
+      "note": "Official contracting entity; not vacancy-specific.",
+      "reviewed": "2026-12-03",
+      "scope": "documented related entity; not vacancy employer",
+      "vacancyEmployerVerified": false
+    },
+    {
+      "brand": "Canonical",
+      "entities": [
+        "Canonical UK Limited"
+      ],
+      "sources": [
+        "https://canonical.com/legal/companies"
+      ],
+      "note": "Official group entity list; not exhaustive.",
+      "reviewed": "2026-12-03",
+      "scope": "documented related entity; not vacancy employer",
+      "vacancyEmployerVerified": false
+    },
+    {
+      "brand": "Formula 1",
+      "entities": [
+        "Formula One Management Limited",
+        "Formula One World Championship Limited",
+        "Formula One Hospitality and Event Services Limited"
+      ],
+      "sources": [
+        "https://ticketing.formula1.com/hospitality/terms-and-conditions/"
+      ],
+      "note": "Official group legal definitions.",
+      "reviewed": "2026-12-03",
+      "scope": "documented related entity; not vacancy employer",
+      "vacancyEmployerVerified": false
+    },
+    {
+      "brand": "The Depository Trust & Clearing Corporation (DTCC)",
+      "entities": [
+        "DTCC ITP (UK) Limited",
+        "DTCC (UK) Limited"
+      ],
+      "sources": [
+        "https://www.dtcc.com/legal/businesses-and-subsidiaries"
+      ],
+      "note": "Official UK group affiliates; source uses both names, not assumed separate company numbers.",
+      "reviewed": "2026-12-03",
+      "scope": "documented related entity; not vacancy employer",
+      "vacancyEmployerVerified": false
+    },
+    {
+      "brand": "Lloyds Banking Group",
+      "entities": [
+        "Lloyds Bank plc",
+        "Bank of Scotland plc"
+      ],
+      "sources": [
+        "https://www.lloydsbankinggroup.com/who-we-are/group-overview/directors-and-governance.html"
+      ],
+      "note": "Official group subsidiary list, incomplete.",
+      "reviewed": "2026-12-03",
+      "scope": "documented related entity; not vacancy employer",
+      "vacancyEmployerVerified": false
+    },
+    {
+      "brand": "ClearScore",
+      "entities": [
+        "Clear Score Technology Limited"
+      ],
+      "sources": [
+        "https://www.clearscore.com/terms/v18",
+        "https://help.clearscore.com/hc/en-us/articles/115005318089-ClearScore-Company-Details"
+      ],
+      "note": "Prior development review.",
+      "reviewed": "2026-12-03",
+      "scope": "documented related entity; not vacancy employer",
+      "vacancyEmployerVerified": false
+    },
+    {
+      "brand": "Boston Consulting Group (BCG)",
+      "entities": [
+        "The Boston Consulting Group UK LLP"
+      ],
+      "sources": [
+        "https://www.bcg.com/united-kingdom/privacy-statement-for-processing-datasets",
+        "https://find-and-update.company-information.service.gov.uk/company/OC359103"
+      ],
+      "note": "Prior development review.",
+      "reviewed": "2026-12-03",
+      "scope": "documented related entity; not vacancy employer",
+      "vacancyEmployerVerified": false
+    },
+    {
+      "brand": "OneTrust",
+      "entities": [
+        "OneTrust Technology Limited"
+      ],
+      "sources": [
+        "https://my.onetrust.com/s/article/List-of-Subprocessors?language=en_US",
+        "https://ico.org.uk/ESDWebPages/Entry/ZA103861"
+      ],
+      "note": "Prior development review.",
+      "reviewed": "2026-12-03",
+      "scope": "documented related entity; not vacancy employer",
+      "vacancyEmployerVerified": false
+    },
+    {
+      "brand": "Cognizant",
+      "entities": [
+        "Cognizant Worldwide Limited"
+      ],
+      "sources": [
+        "https://find-and-update.company-information.service.gov.uk/company/07195160",
+        "https://find-and-update.company-information.service.gov.uk/company/04997211/persons-with-significant-control"
+      ],
+      "note": "Prior development review; group only.",
+      "reviewed": "2026-12-03",
+      "scope": "documented related entity; not vacancy employer",
+      "vacancyEmployerVerified": false
+    },
+    {
+      "brand": "LSEG",
+      "entities": [
+        "London Stock Exchange Group plc",
+        "London Stock Exchange plc"
+      ],
+      "sources": [
+        "https://www.lseg.com/en/policies/website-terms-of-use",
+        "https://find-and-update.company-information.service.gov.uk/company/02075721",
+        "https://find-and-update.company-information.service.gov.uk/company/05369106"
+      ],
+      "note": "Prior development review and known alias; not a holdout.",
+      "reviewed": "2026-12-03",
+      "scope": "documented related entity; not vacancy employer",
+      "vacancyEmployerVerified": false
+    }
+  ],
+  "agencies": [
+    {
+      "brand": "Opto Talent",
+      "sources": [
+        "https://optotalent.co.uk/terms-and-conditions"
+      ],
+      "scope": "recruitment business; vacancy/client unverified",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "brand": "Intec Select",
+      "sources": [
+        "https://select.group/intec-select/"
+      ],
+      "scope": "recruitment business; vacancy/client unverified",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "brand": "Tempest Vane Partners",
+      "sources": [
+        "https://www.tempestvanepartners.com/home"
+      ],
+      "scope": "recruitment business; vacancy/client unverified",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "brand": "Oho Group",
+      "sources": [
+        "https://www.oho.co.uk/about-us/"
+      ],
+      "scope": "recruitment business; vacancy/client unverified",
+      "reviewed": "2026-12-03"
+    },
+    {
+      "brand": "Next Ventures",
+      "sources": [
+        "https://next-ventures.com/about-us/"
+      ],
+      "scope": "recruitment business; vacancy/client unverified",
+      "reviewed": "2026-12-03"
+    }
+  ]
+}

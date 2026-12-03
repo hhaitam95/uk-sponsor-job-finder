@@ -1,0 +1,440 @@
+{
+  "baselineCommit": "38bb1dca1c2aec319ae4ffcd0d75df2358acb4fb",
+  "scriptVersion": "1.4.8",
+  "registerRows": 142569,
+  "uniqueJobIds": 286,
+  "distinctDisplayNames": 240,
+  "buildMs": 2280,
+  "lookupMs": 52,
+  "classifications": {
+    "possible": 81,
+    "unresolved": 80,
+    "related": 15,
+    "likely": 39,
+    "agency": 15,
+    "exact-name": 8,
+    "other-review": 2
+  },
+  "pilot": {
+    "reviewedBrands": 11,
+    "positiveBrands": 10,
+    "foundBrands": 6,
+    "knownEntities": 10,
+    "foundEntities": 6,
+    "reviewedAgencyBrands": 5,
+    "agencyWarnings": 4,
+    "precision": null,
+    "vacancyEmployerRecall": null,
+    "vacancySponsorshipAccuracy": null,
+    "results": [
+      {
+        "brand": "Monzo",
+        "label": "POSSIBLE A-RATED: Monzo Bank Ltd",
+        "expected": [
+          {
+            "name": "Monzo Bank Limited",
+            "rows": [
+              {
+                "name": "Monzo Bank Ltd",
+                "town": "London",
+                "rating": "Worker (A rating)",
+                "route": "Skilled Worker"
+              },
+              {
+                "name": "Monzo Bank Ltd",
+                "town": "London",
+                "rating": "Worker (A rating)",
+                "route": "Global Business Mobility: Senior or Specialist Worker"
+              },
+              {
+                "name": "Monzo Bank Ltd",
+                "town": "London",
+                "rating": "Worker (A rating)",
+                "route": "Skilled Worker"
+              }
+            ],
+            "eligible": true
+          }
+        ],
+        "knownA": [
+          "Monzo Bank Limited"
+        ],
+        "found": [
+          "Monzo Bank Limited"
+        ],
+        "missed": [],
+        "unadjudicatedCandidates": [],
+        "outcome": "all-reviewed-positive-leads-found"
+      },
+      {
+        "brand": "Duffel",
+        "label": "POSSIBLE A-RATED: Duffel Technology Ltd",
+        "expected": [
+          {
+            "name": "Duffel Technology Limited",
+            "rows": [
+              {
+                "name": "Duffel Technology Ltd",
+                "town": "London",
+                "rating": "Worker (A rating)",
+                "route": "Skilled Worker"
+              },
+              {
+                "name": "Duffel Technology Ltd",
+                "town": "London",
+                "rating": "Worker (A rating)",
+                "route": "Global Business Mobility: Senior or Specialist Worker"
+              }
+            ],
+            "eligible": true
+          }
+        ],
+        "knownA": [
+          "Duffel Technology Limited"
+        ],
+        "found": [
+          "Duffel Technology Limited"
+        ],
+        "missed": [],
+        "unadjudicatedCandidates": [],
+        "outcome": "all-reviewed-positive-leads-found"
+      },
+      {
+        "brand": "Canonical",
+        "label": "LIKELY A-RATED: Canonical UK Limited",
+        "expected": [
+          {
+            "name": "Canonical UK Limited",
+            "rows": [
+              {
+                "name": "Canonical UK Limited",
+                "town": "London",
+                "rating": "Worker (A rating)",
+                "route": "Skilled Worker"
+              }
+            ],
+            "eligible": true
+          }
+        ],
+        "knownA": [
+          "Canonical UK Limited"
+        ],
+        "found": [
+          "Canonical UK Limited"
+        ],
+        "missed": [],
+        "unadjudicatedCandidates": [],
+        "outcome": "all-reviewed-positive-leads-found"
+      },
+      {
+        "brand": "Formula 1",
+        "label": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+        "expected": [
+          {
+            "name": "Formula One Management Limited",
+            "rows": [
+              {
+                "name": "Formula One Management Limited",
+                "town": "Westerham",
+                "rating": "Worker (A rating)",
+                "route": "Global Business Mobility: Senior or Specialist Worker"
+              },
+              {
+                "name": "Formula One Management Limited",
+                "town": "Westerham",
+                "rating": "Temporary Worker (A rating)",
+                "route": "Creative Worker"
+              },
+              {
+                "name": "Formula One Management Limited",
+                "town": "Westerham",
+                "rating": "Worker (A rating)",
+                "route": "Skilled Worker"
+              }
+            ],
+            "eligible": true
+          },
+          {
+            "name": "Formula One World Championship Limited",
+            "rows": [],
+            "eligible": false
+          },
+          {
+            "name": "Formula One Hospitality and Event Services Limited",
+            "rows": [],
+            "eligible": false
+          }
+        ],
+        "knownA": [
+          "Formula One Management Limited"
+        ],
+        "found": [],
+        "missed": [
+          "Formula One Management Limited"
+        ],
+        "unadjudicatedCandidates": [],
+        "outcome": "missed-reviewed-positive-leads"
+      },
+      {
+        "brand": "The Depository Trust & Clearing Corporation (DTCC)",
+        "label": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+        "expected": [
+          {
+            "name": "DTCC ITP (UK) Limited",
+            "rows": [],
+            "eligible": false
+          },
+          {
+            "name": "DTCC (UK) Limited",
+            "rows": [],
+            "eligible": false
+          }
+        ],
+        "knownA": [],
+        "found": [],
+        "missed": [],
+        "unadjudicatedCandidates": [],
+        "outcome": "no-adjudicated-positive"
+      },
+      {
+        "brand": "Lloyds Banking Group",
+        "label": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+        "expected": [
+          {
+            "name": "Lloyds Bank plc",
+            "rows": [
+              {
+                "name": "Lloyds Bank plc",
+                "town": "London",
+                "rating": "Worker (A rating)",
+                "route": "Global Business Mobility: Senior or Specialist Worker"
+              },
+              {
+                "name": "Lloyds Bank plc",
+                "town": "London",
+                "rating": "Worker (A rating)",
+                "route": "Skilled Worker"
+              }
+            ],
+            "eligible": true
+          },
+          {
+            "name": "Bank of Scotland plc",
+            "rows": [],
+            "eligible": false
+          }
+        ],
+        "knownA": [
+          "Lloyds Bank plc"
+        ],
+        "found": [],
+        "missed": [
+          "Lloyds Bank plc"
+        ],
+        "unadjudicatedCandidates": [],
+        "outcome": "missed-reviewed-positive-leads"
+      },
+      {
+        "brand": "ClearScore",
+        "label": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+        "expected": [
+          {
+            "name": "Clear Score Technology Limited",
+            "rows": [
+              {
+                "name": "Clear Score Technology Limited",
+                "town": "London",
+                "rating": "Worker (A rating)",
+                "route": "Skilled Worker"
+              }
+            ],
+            "eligible": true
+          }
+        ],
+        "knownA": [
+          "Clear Score Technology Limited"
+        ],
+        "found": [],
+        "missed": [
+          "Clear Score Technology Limited"
+        ],
+        "unadjudicatedCandidates": [],
+        "outcome": "missed-reviewed-positive-leads"
+      },
+      {
+        "brand": "Boston Consulting Group (BCG)",
+        "label": "POSSIBLE A-RATED: Boston Limited",
+        "expected": [
+          {
+            "name": "The Boston Consulting Group UK LLP",
+            "rows": [
+              {
+                "name": "The Boston Consulting Group UK LLP",
+                "town": "London",
+                "rating": "Worker (A rating)",
+                "route": "Skilled Worker"
+              },
+              {
+                "name": "The Boston Consulting Group UK LLP",
+                "town": "London",
+                "rating": "Worker (A rating)",
+                "route": "Global Business Mobility: Senior or Specialist Worker"
+              }
+            ],
+            "eligible": true
+          }
+        ],
+        "knownA": [
+          "The Boston Consulting Group UK LLP"
+        ],
+        "found": [],
+        "missed": [
+          "The Boston Consulting Group UK LLP"
+        ],
+        "unadjudicatedCandidates": [
+          "boston limited"
+        ],
+        "outcome": "missed-reviewed-positive-leads"
+      },
+      {
+        "brand": "OneTrust",
+        "label": "POSSIBLE A-RATED: OneTrust Technology Limited",
+        "expected": [
+          {
+            "name": "OneTrust Technology Limited",
+            "rows": [
+              {
+                "name": "OneTrust Technology Limited",
+                "town": "London",
+                "rating": "Worker (A rating)",
+                "route": "Skilled Worker"
+              },
+              {
+                "name": "OneTrust Technology Limited",
+                "town": "London",
+                "rating": "Worker (A rating)",
+                "route": "Global Business Mobility: Senior or Specialist Worker"
+              }
+            ],
+            "eligible": true
+          }
+        ],
+        "knownA": [
+          "OneTrust Technology Limited"
+        ],
+        "found": [
+          "OneTrust Technology Limited"
+        ],
+        "missed": [],
+        "unadjudicatedCandidates": [],
+        "outcome": "all-reviewed-positive-leads-found"
+      },
+      {
+        "brand": "Cognizant",
+        "label": "POSSIBLE A-RATED: 2 candidates",
+        "expected": [
+          {
+            "name": "Cognizant Worldwide Limited",
+            "rows": [
+              {
+                "name": "Cognizant Worldwide Limited",
+                "town": "London",
+                "rating": "Worker (A rating)",
+                "route": "Global Business Mobility: Senior or Specialist Worker"
+              },
+              {
+                "name": "Cognizant Worldwide Limited",
+                "town": "London",
+                "rating": "Worker (A rating)",
+                "route": "Skilled Worker"
+              }
+            ],
+            "eligible": true
+          }
+        ],
+        "knownA": [
+          "Cognizant Worldwide Limited"
+        ],
+        "found": [
+          "Cognizant Worldwide Limited"
+        ],
+        "missed": [],
+        "unadjudicatedCandidates": [
+          "cognizant business logics limited"
+        ],
+        "outcome": "all-reviewed-positive-leads-found"
+      },
+      {
+        "brand": "LSEG",
+        "label": "✓ A-RATED RELATED ENTITY: London Stock Exchange Group plc",
+        "expected": [
+          {
+            "name": "London Stock Exchange Group plc",
+            "rows": [
+              {
+                "name": "London Stock Exchange Group plc",
+                "town": "London",
+                "rating": "Temporary Worker (A rating)",
+                "route": "International Agreement"
+              },
+              {
+                "name": "London Stock Exchange Group plc",
+                "town": "London",
+                "rating": "Worker (A rating)",
+                "route": "Global Business Mobility: Senior or Specialist Worker"
+              },
+              {
+                "name": "London Stock Exchange Group plc",
+                "town": "London",
+                "rating": "Worker (A rating)",
+                "route": "Skilled Worker"
+              }
+            ],
+            "eligible": true
+          },
+          {
+            "name": "London Stock Exchange plc",
+            "rows": [],
+            "eligible": false
+          }
+        ],
+        "knownA": [
+          "London Stock Exchange Group plc"
+        ],
+        "found": [
+          "London Stock Exchange Group plc"
+        ],
+        "missed": [],
+        "unadjudicatedCandidates": [],
+        "outcome": "all-reviewed-positive-leads-found"
+      }
+    ],
+    "agencyResults": [
+      {
+        "brand": "Opto Talent",
+        "label": "? UNRESOLVED · NOT A NEGATIVE RESULT",
+        "warning": false
+      },
+      {
+        "brand": "Intec Select",
+        "label": "RECRUITMENT AGENCY · CHECK CLIENT",
+        "warning": true
+      },
+      {
+        "brand": "Tempest Vane Partners",
+        "label": "RECRUITMENT AGENCY · CHECK CLIENT",
+        "warning": true
+      },
+      {
+        "brand": "Oho Group",
+        "label": "RECRUITMENT AGENCY · CHECK CLIENT",
+        "warning": true
+      },
+      {
+        "brand": "Next Ventures",
+        "label": "RECRUITMENT AGENCY · CHECK CLIENT",
+        "warning": true
+      }
+    ]
+  }
+}
