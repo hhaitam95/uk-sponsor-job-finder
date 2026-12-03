@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import json
+import time
 import re
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import quote, urljoin, urlsplit
 from urllib.request import Request, urlopen
+
+from .public_web import fetch_public_page
 
 USER_AGENT = "UKSponsorJobFinder/0.2 (+https://github.com/hhaitam95/uk-sponsor-job-finder)"
 JOB_PATH_TERMS = ("job", "career", "vacanc", "position", "opening", "opportunit")
@@ -480,7 +483,7 @@ def fetch_jsonld_site(source: dict, max_pages: int = 6) -> list[dict[str, str]]:
     if not page_url:
         raise ValueError("JSON-LD source requires page_url or careers_url")
 
-    root_html = fetch_text(page_url)
+    root_html, page_url = fetch_public_page(page_url)
     root = urlsplit(page_url)
     allowed_host = (root.hostname or "").casefold()
     collected = _jsonld_jobs(root_html, source, page_url)
@@ -503,8 +506,9 @@ def fetch_jsonld_site(source: dict, max_pages: int = 6) -> list[dict[str, str]]:
 
     for job_page in page_candidates[: max(0, max_pages - 1)]:
         try:
-            html = fetch_text(job_page)
-            collected.extend(_jsonld_jobs(html, source, job_page))
+            html, final_url = fetch_public_page(job_page)
+            if (urlsplit(final_url).hostname or "").casefold() == allowed_host:
+                collected.extend(_jsonld_jobs(html, source, final_url))
         except Exception:
             # One dead or blocked detail page must not hide other public vacancies.
             continue
@@ -554,6 +558,7 @@ def fetch_workday(source: dict) -> list[dict[str, str]]:
     for term in ("support", "technical account", "integration", "technical operations", "platform operations"):
         for offset in range(0, 1000, limit):
             payload = _workday_page(endpoint, offset, limit, term)
+            time.sleep(0.25)
             page = payload.get("jobPostings") if isinstance(payload, dict) else None
             if not isinstance(page, list) or not isinstance(payload.get("total"), int):
                 raise ValueError("Invalid Workday listing response")
