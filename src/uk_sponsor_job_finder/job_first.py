@@ -20,7 +20,7 @@ from urllib.parse import urlencode, urlsplit, unquote, parse_qsl
 from urllib.request import Request, urlopen
 
 from .bulk_discovery import legal_key, valid_key
-from .discovery import detect_ats, normalise, parse_date, write_json_atomic
+from .discovery import detect_ats, normalise, parse_date, write_json_atomic, RequestPacer
 from .jobs import fetch_source_jobs, _JsonLdExtractor, _walk_jsonld, strip_html
 from .matching import load_profile, rank_jobs, is_london_vacancy
 from .public_web import fetch_public_page
@@ -199,9 +199,12 @@ def employer_match(company, index):
 def london_job(job, profile):
     location = job.get("location", "")
     # Explicit non-UK London locations must not pass the London name check.
-    if re.search(r"\b(?:ontario|canada|kentucky|ohio|united states|usa|australia)\b", location, re.I):
-        return False
-    return is_london_vacancy(location, location_keywords=profile.get("location_keywords"))[0]
+    for part in re.split(r"[;|\n]", location):
+        if re.search(r"\b(?:ontario|canada|kentucky|ohio|united states|usa|australia)\b", part, re.I):
+            continue
+        if is_london_vacancy(part, location_keywords=profile.get("location_keywords"))[0]:
+            return True
+    return False
 
 
 def fresh(job, now):
@@ -415,8 +418,56 @@ def direct_source_key(source):
     return (source.get("ats", ""), source.get("board", ""), source.get("region", "global"))
 
 
+def watch_sources(candidate_path, previous, index, configured, now, limit=12):
+    """Reuse boards with live matches, and rotate a bounded sample of name-matched boards.
+
+    Directory mappings remain unverified. Only a unique register name match
+    qualifies for the automatic rotation; no fuzzy brand guesses.
+    """
+    used = {direct_source_key(s) for s in configured}
+    hot = []
+    for job in previous:
+        source = source_for(job) if public_job_url(job.get("url", "")) else None
+        match = employer_match(job.get("company", ""), index)
+        if not source or not match or source["ats"] == "workday":
+            continue
+        key = direct_source_key(source)
+        if key in used:
+            continue
+        used.add(key)
+        hot.append(dict(source, sponsor_name=match[0]))
+    rows = json.loads(Path(candidate_path).read_text()) if Path(candidate_path).exists() else []
+    rotating = []
+    for row in rows:
+        name = row.get("sponsor_name", "")
+        for candidate in [row.get("candidate") or {}, *row.get("alternatives", [])]:
+            if candidate.get("confidence_score", 0) < 65:
+                continue
+            company = candidate.get("result_title", "")
+            match = employer_match(company, index)
+            if not match or normalise(match[0]) != normalise(name):
+                continue
+            url = candidate.get("candidate_url", "")
+            source = source_for({"url": url, "company": company}) if public_job_url(url) else None
+            if not source or source["ats"] not in {"greenhouse", "ashby", "lever", "recruitee", "teamtailor", "workable"}:
+                continue
+            key = direct_source_key(source)
+            if key in used:
+                continue
+            used.add(key)
+            rotating.append(dict(source, sponsor_name=match[0]))
+            break
+    rotating.sort(key=direct_source_key)
+    if rotating:
+        slot = int(now.timestamp() // 900)
+        offset = (slot * limit) % len(rotating)
+        rotating = (rotating[offset:] + rotating[:offset])[:limit]
+    return hot[:20] + rotating
+
+
 def run(register, profile_path, configured_path, output_path, summary_path, *, max_checks=150,
-        snapshot_cache="data/job_snapshot_cache.json"):
+        snapshot_cache="data/job_snapshot_cache.json",
+        candidate_path="docs/data/discovery-candidates.json"):
     if not 1 <= max_checks <= 200:
         raise ValueError("max_checks must be 1..200")
     started = time.monotonic()
@@ -431,8 +482,12 @@ def run(register, profile_path, configured_path, output_path, summary_path, *, m
     direct_sources = [s for s in configured if s.get("ats") in ATS - {"workday"}
                       and s.get("board") and normalise(s.get("sponsor_name")) in index[0]]
     direct_sources = direct_sources[:25]
+    configured_count = len(direct_sources)
+    direct_sources += watch_sources(candidate_path, previous, index, direct_sources, now)
+    pacer = RequestPacer(4)
 
     def read_board(source):
+        pacer.wait()
         try:
             return source, fetch_source_jobs(source), None
         except Exception as exc:
@@ -494,6 +549,7 @@ def run(register, profile_path, configured_path, output_path, summary_path, *, m
             key = direct_source_key(source)
             if key in fetched_boards:
                 return source["careers_url"], fetched_boards[key]
+            pacer.wait()
             return source["careers_url"], fetch_source_jobs(source)
         except Exception:
             return source["careers_url"], None
@@ -543,7 +599,8 @@ def run(register, profile_path, configured_path, output_path, summary_path, *, m
     summary = {"source_rows": len(raw), "source_errors": errors,
                "configured_board_rows": direct_count, "configured_board_errors": direct_errors,
                "snapshot_rows": snapshot_count, "snapshot_matched_leads": len(snapshot),
-               "snapshot_error": snapshot_error,
+               "snapshot_error": snapshot_error, "direct_boards": len(direct_sources),
+               "configured_boards": configured_count, "additional_boards": len(direct_sources) - configured_count,
                "matched_leads": len(leads),
                "checked": len(ordered), "verified_open": len(verified), "finished_at": utcnow().isoformat(),
                "elapsed_seconds": round(time.monotonic() - started, 2)}
@@ -561,8 +618,9 @@ def main():
     parser.add_argument("--summary", default="data/fresh_jobs_summary.json")
     parser.add_argument("--max-checks", type=int, default=150)
     parser.add_argument("--snapshot-cache", default="data/job_snapshot_cache.json")
+    parser.add_argument("--candidates", default="docs/data/discovery-candidates.json")
     args = parser.parse_args()
-    run(args.register, args.profile, args.configured, args.out, args.summary, max_checks=args.max_checks, snapshot_cache=args.snapshot_cache)
+    run(args.register, args.profile, args.configured, args.out, args.summary, max_checks=args.max_checks, snapshot_cache=args.snapshot_cache, candidate_path=args.candidates)
     return 0
 
 
