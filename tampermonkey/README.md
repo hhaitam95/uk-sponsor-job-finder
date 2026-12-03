@@ -4,9 +4,9 @@
 
 ## Source and installation
 
-The canonical installable file will be `tampermonkey/linkedin-sponsor-checker.user.js`. The current working v1.2.0 must be imported verbatim before making changes; the full source has not yet been recovered. Do not treat this README as an installable script.
+The canonical installable file is [`linkedin-sponsor-checker.user.js`](linkedin-sponsor-checker.user.js). The working v1.2.0 source is present on main and is the baseline for subsequent updates.
 
-Once the source is committed:
+To install or update:
 1. Open the userscript on GitHub and select Raw or Copy raw file.
 2. Open the existing script in the Tampermonkey dashboard.
 3. Replace its entire contents and save.
