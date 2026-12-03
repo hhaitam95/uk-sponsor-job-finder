@@ -47,6 +47,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data/fresh-jobs.json data/fresh_jobs_summary.json
+          if [ -f data/job_snapshot_cache.json ]; then git add data/job_snapshot_cache.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "Refresh verified London support jobs"
             git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

@@ -113,15 +113,24 @@
   function renderJobs() {
     const body = byId("jobs-body");
     body.replaceChildren();
-    const jobs = activeJobs();
-    byId("stat-jobs").textContent = number(jobs.length);
-    byId("fresh-status").textContent = !freshAvailable ? "Fresh scan unavailable. Historical jobs are hidden." : jobs.length ? `Latest verification: ${safeDate(jobs.map(j => j.last_verified_at).sort().at(-1))}.` : "No recently verified matches to display.";
+    const allActive = activeJobs();
+    const ageFilter = byId("job-age").value;
+    const jobs = allActive.filter(job => {
+      if (ageFilter === "all") return true;
+      const date = Date.parse(job.date_posted || "");
+      if (ageFilter === "unknown") return !Number.isFinite(date);
+      const age = Date.now() - date;
+      return Number.isFinite(date) && age >= 0 && age <= Number(ageFilter) * 86400000;
+    });
+    byId("stat-jobs").textContent = number(allActive.length);
+    byId("job-age-count").textContent = `${number(jobs.length)} of ${number(allActive.length)} active matches`;
+    byId("fresh-status").textContent = !freshAvailable ? "Fresh scan unavailable. Historical jobs are hidden." : allActive.length ? `Latest verification: ${safeDate(allActive.map(j => j.last_verified_at).sort().at(-1))}.` : "No recently verified matches to display.";
     const counts = new Map();
-    for (const job of jobs) { const key = (job.sponsor_name || "").toLowerCase(); counts.set(key, (counts.get(key) || 0) + 1); }
+    for (const job of allActive) { const key = (job.sponsor_name || "").toLowerCase(); counts.set(key, (counts.get(key) || 0) + 1); }
     for (const sponsor of dashboard.sponsors || []) sponsor.matching_job_count = counts.get((sponsor.sponsor_name || "").toLowerCase()) || 0;
     if (!jobs.length) {
       const tr = make("tr");
-      const td = make("td", "No currently verified vacancies to show. Expired and unverified listings are hidden.", "text-center text-secondary py-4");
+      const td = make("td", allActive.length ? "No verified jobs match this posting-age filter. Try all recently verified." : "No currently verified vacancies to show. Expired and unverified listings are hidden.", "text-center text-secondary py-4");
       td.colSpan = 5;
       tr.append(td);
       body.append(tr);
@@ -206,6 +215,7 @@
   }
 
   async function init() {
+    byId("job-age").addEventListener("change", renderJobs);
     await loadFresh();
     setInterval(() => { renderJobs(); if (filteredSponsors.length) renderSponsors(); }, 60000);
     setInterval(loadFresh, 300000);

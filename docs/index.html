@@ -60,6 +60,16 @@
           <h2 class="h4 mb-1">Currently listed vacancies</h2>
           <p class="text-secondary small mb-0">Newest confirmed posting dates first. Undated but currently listed roles appear below. Listings disappear when their last successful check is over 45 minutes old.</p>
         </div>
+        <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+          <label for="job-age" class="small fw-semibold">Posting age</label>
+          <select id="job-age" class="form-select form-select-sm w-auto">
+            <option value="all">All recently verified</option>
+            <option value="1">Posted within 24 hours</option>
+            <option value="7">Posted within 7 days</option>
+            <option value="unknown">Posting date unknown</option>
+          </select>
+          <span id="job-age-count" class="small text-secondary"></span>
+        </div>
         <p id="fresh-status" class="small text-secondary" role="status">Checking fresh vacancy data…</p>
         <div class="table-responsive">
           <table class="table table-hover align-middle mb-0">
@@ -145,6 +155,7 @@
       <div class="mt-1">Project: <a href="https://github.com/hhaitam95/uk-sponsor-job-finder" target="_blank" rel="noopener">github.com/hhaitam95/uk-sponsor-job-finder</a></div>
       <p class="mb-1">Career-directory data: <a href="https://github.com/kalil0321/ats-scrapers">ATS Scrapers</a> (including <a href="https://huggingface.co/datasets/latmay/ats-career-page-urls">Latmay</a> and <a href="https://commoncrawl.org/">Common Crawl</a>), <a href="https://github.com/fyrosofttech/lastroundai-hiring-data/tree/main/ats-directory">LastRound AI</a> (<a href="https://lastroundai.com/blog/salary-transparency-study-2026">Pay Transparency Study</a>, CC BY 4.0), and <a href="https://docs.overturemaps.org/attribution/">Overture Maps Foundation</a>. Candidate matches are not verified employer mappings.</p>
       <p>Data by <a href="https://yubhub.co">YubHub</a> (CC BY 4.0); checked independently against employer listings. Posting dates are shown only when supported by employer evidence.</p>
+      <p>Additional discovery leads: <a href="https://github.com/ConorsCode/open-jobs-data">Open Jobs Data</a>. All displayed roles are independently checked against the original employer source.</p>
     </footer>
   </main>
   <script src="./app.js"></script>

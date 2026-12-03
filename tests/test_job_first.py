@@ -83,3 +83,53 @@ def test_non_uk_london_and_invalid_expiry_are_rejected():
     assert not jf.london_job(dict(JOB, location="London, Ontario, Canada"), {})
     assert jf.london_job(JOB, {})
     assert not jf.fresh(dict(JOB, valid_through="unknown deadline"), NOW)
+
+
+def test_ashby_application_url_matches_posting():
+    assert jf.same_job(JOB["url"], JOB["url"] + "/application")
+    assert not jf.same_job(JOB["url"], JOB["url"].replace("/123", "/456") + "/application")
+
+
+def test_london_multilocation():
+    assert jf.london_job(dict(JOB, location="London, United Kingdom; New York, USA"), {})
+    assert not jf.london_job(dict(JOB, location="London, Ontario, Canada; New York, USA"), {})
+
+
+def test_snapshot_cache_filters_old_and_unmatched_rows(tmp_path, monkeypatch):
+    from io import BytesIO
+    payload = (
+        "company,platform,jobId,title,locations,applyUrl,postedAt,scrapedAt\n"
+        "Acme,ashby,123,Product Support Engineer,London,https://jobs.ashbyhq.com/acme/123,2026-12-01,2026-12-03T08:00:00Z\n"
+        "Acme,ashby,456,Product Support Engineer,London,https://jobs.ashbyhq.com/acme/456,2026-11-01,2026-11-01T08:00:00Z\n"
+        "Other,ashby,123,Product Support Engineer,London,https://jobs.ashbyhq.com/other/123,2026-12-01,2026-12-03T08:00:00Z\n"
+    ).encode()
+    calls = []
+    def fetch(*args, **kwargs):
+        calls.append(True)
+        return BytesIO(payload)
+    monkeypatch.setattr(jf, "urlopen", fetch)
+    index = ({"acme ltd": "Acme Ltd"}, {"acme": {"Acme Ltd"}}, {})
+    profile = {"primary_title_keywords": ["product support engineer"]}
+    cache = tmp_path / "cache.json"
+    jobs, count, error = jf.snapshot_leads(cache, index, profile, NOW)
+    assert count == 3 and not error and len(jobs) == 1
+    assert jobs[0]["date_posted"] == ""  # never promote a snapshot date to posted date
+    assert jobs[0]["source_reported_date"] == "2026-12-01"
+    assert jf.snapshot_leads(cache, index, profile, NOW)[0] == jobs
+    assert len(calls) == 1
+
+
+def test_watchlist_prioritizes_previous_board_and_skips_ambiguous_names(tmp_path):
+    import json
+    candidates = [
+        {"sponsor_name": "Acme Ltd", "candidate": {"confidence_score": 65, "result_title": "Acme",
+            "candidate_url": "https://jobs.ashbyhq.com/acme"}},
+        {"sponsor_name": "Other Ltd", "candidate": {"confidence_score": 65, "result_title": "Other",
+            "candidate_url": "https://jobs.lever.co/other"}},
+    ]
+    file = tmp_path / "candidates.json"
+    file.write_text(json.dumps(candidates))
+    index = ({"acme ltd": "Acme Ltd", "other ltd": "Other Ltd"},
+             {"acme": {"Acme Ltd"}, "other": {"Other Ltd", "Other Plc"}}, {})
+    sources = jf.watch_sources(file, [JOB], index, [], NOW)
+    assert len(sources) == 1 and sources[0]["board"] == "acme"

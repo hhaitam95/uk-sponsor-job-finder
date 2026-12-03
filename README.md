@@ -309,3 +309,8 @@ tests, commit and Pages deployment. These were not six newly posted roles.
 Coverage is limited to the available free sources; additional job boards
 can be integrated where automated access and republication are permitted.
 The optional slow directory workflow is now manual-only.
+
+
+### Expanded free source coverage
+
+The fast scanner also uses the daily [Open Jobs Data](https://github.com/ConorsCode/open-jobs-data) snapshot as discovery input. It filters the CSV locally, caches only relevant leads for six hours and independently verifies them against current employer listings. Snapshot age is never treated as proof of availability or a confirmed original posting date. The scanner rechecks productive employer boards and rotates 12 additional unique, conservative directory matches each 15-minute run. It does not poll all 842 candidates every 15 minutes. All source errors are recorded in the scan summary. The website supports 24-hour and 7-day posting filters, plus undated or all recently verified roles.
