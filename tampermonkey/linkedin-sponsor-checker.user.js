@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         UK Skilled Worker Sponsor Checker
 // @namespace    https://github.com/hhaitam95/uk-sponsor-job-finder
-// @version      1.4.5
+// @version      1.4.6
 // @description  Checks LinkedIn jobs against the UK Skilled Worker sponsor register.
 // @author       Haitam
 // @match        https://www.linkedin.com/jobs/*
@@ -619,9 +619,72 @@
         'EVEREC' // https://www.everec.co.uk/
     ].map(alias));
 
+    // Independently reviewed recruitment brands. Exact normalized display names only:
+    // no substring expansion and no inference about the employer of any individual job.
+    const REVIEWED_AGENCIES = [
+    {
+        "brand": "Oho Group",
+        "names": [
+            "Oho Group",
+            "Oho Group Ltd",
+            "Oho Group Limited"
+        ],
+        "source": "https://www.oho.co.uk/about-us/",
+        "note": "Specialist technology and engineering recruitment agency."
+    },
+    {
+        "brand": "Intec Select",
+        "names": [
+            "Intec Select"
+        ],
+        "source": "https://select.group/intec-select/",
+        "note": "Technology recruitment arm of Select Group."
+    },
+    {
+        "brand": "Mondrian Alpha",
+        "names": [
+            "Mondrian Alpha",
+            "Mondrian Alpha Recruitment Solutions Limited",
+            "Mondrian Alpha Recruitment Solutions Ltd"
+        ],
+        "source": "https://www.mondrian-alpha.com/privacy",
+        "note": "Executive search for client businesses; legal entity differs from some name candidates."
+    },
+    {
+        "brand": "Next Ventures",
+        "names": [
+            "Next Ventures",
+            "Next Ventures Ltd",
+            "Next Ventures Limited"
+        ],
+        "source": "https://next-ventures.com/about-us/",
+        "note": "Technology recruitment agency; also offers professional services."
+    },
+    {
+        "brand": "Arcus Search",
+        "names": [
+            "Arcus Search"
+        ],
+        "source": "https://arcussearch.com/about/",
+        "note": "Talent placement for permanent, contract and executive roles."
+    },
+    {
+        "brand": "Tempest Vane Partners",
+        "names": [
+            "Tempest Vane Partners",
+            "Tempest Vane Partners Ltd",
+            "Tempest Vane Partners Limited"
+        ],
+        "source": "https://www.tempestvanepartners.com/home",
+        "note": "Specialist recruitment for financial markets."
+    }
+];
+    const reviewedAgencyIndex = new Map(REVIEWED_AGENCIES.flatMap(r =>
+        r.names.map(name => [normalizeCompany(name), r])));
+
     function agencyName(name) {
         const base = alias(name);
-        return AGENCIES.has(base) ||
+        return reviewedAgencyIndex.has(normalizeCompany(name)) || AGENCIES.has(base) ||
             /^maze executive\s*[-–—]/i.test(String(name));
     }
 
@@ -650,6 +713,7 @@
         const exact = sponsorIndex.get(exactKey);
         const curated = curatedIndex.get(exactKey);
         const agency = agencyName(name);
+        const agencyEvidence = reviewedAgencyIndex.get(exactKey);
         const candidates = new Map();
         function add(key, reason) {
             if (sponsorIndex.has(key)) {
@@ -706,6 +770,8 @@
             records.length > 20 ? (records.length - 20) + ' additional candidates not shown' : '',
             curated ? 'Alias evidence reviewed ' + curated.reviewed + ': ' + curated.note : '',
             ...(curated?.sources || []),
+            agencyEvidence ? 'Recruitment brand evidence (reviewed 2026-12-03): ' + agencyEvidence.note : '',
+            agencyEvidence?.source || '',
             'Register name/brand relationship is not proof of legal hiring entity or sponsorship for this vacancy.'
         ].filter(Boolean);
         const result = (status,label,extra='') => ({
@@ -718,7 +784,7 @@
         });
 
         if (agency) return result('other','RECRUITMENT AGENCY · CHECK CLIENT',
-            'Known recruitment brand; even its own licence would not prove its client can sponsor.');
+            'Known recruitment brand; check whether this vacancy is an internal hire or a client placement. Its own licence does not prove a client can sponsor.');
         if (exact && isARated(exact) && exact.routes.get('skilled worker').size > 1) {
             return result('other','? EXACT NAME · CONFLICTING SKILLED WORKER RATINGS',
                 'The register contains conflicting ratings for this name; verify the precise employer.');
@@ -1187,7 +1253,7 @@
         }
         return {
             schemaVersion: 2,
-            scriptVersion: '1.4.5',
+            scriptVersion: '1.4.6',
             capturedAt: new Date().toISOString(),
             registerDate: CONFIG.registerDate,
             registerLoaded: !!sponsorIndex.size,
@@ -1625,14 +1691,14 @@
         const key=identityJobKey(obs);
         const cached=cachedHiringIdentity(obs,key);
         if (cached) {
-            GM_setClipboard(JSON.stringify({scriptVersion:'1.4.5',selectedDetailObservation:obs,identity:cached},null,2),'text');
+            GM_setClipboard(JSON.stringify({scriptVersion:'1.4.6',selectedDetailObservation:obs,identity:cached},null,2),'text');
             alert('Cached identity evidence copied. No requests sent; sponsor register rechecked locally. Existing badges unchanged. Clear identity cache to force fresh evidence.');
             return;
         }
         if (!confirm('Inspect public careers page for '+company.name+' (job '+obs.jobIdHint+')?\n\n'+url.href+'\n\nConfirm this is the expected public careers site and job. Unbound observations are not cached by vacancy. Up to four anonymous GETs: careers, up to two explicitly linked same-origin legal disclosures, and one official Companies House profile. No redirects, login or applications. Results are candidates, not confirmed employers.')) return;
         removeJobEvidence(key);
         resolvingCareers = true;
-        const report = {scriptVersion:'1.4.5', observedAt:new Date().toISOString(), registerDate:CONFIG.registerDate,
+        const report = {scriptVersion:'1.4.6', observedAt:new Date().toISOString(), registerDate:CONFIG.registerDate,
             registerLoaded:!!sponsorIndex.size, selectedDetailObservation:obs, sourceUrl:url.href,
             status:'unverified', note:'User-selected page; company/job binding and legal hiring entity are not independently confirmed. No badge changes.'};
         try {
@@ -2003,7 +2069,7 @@
             </strong>
 
             <div id="uk-sponsor-version">
-                v1.4.5
+                v1.4.6
             </div>
 
             <div>
@@ -2190,7 +2256,7 @@
         loadRegister();
 
         log(
-            'UK Sponsor Checker v1.4.5 initialized.'
+            'UK Sponsor Checker v1.4.6 initialized.'
         );
     }
 

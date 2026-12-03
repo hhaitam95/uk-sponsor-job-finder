@@ -276,3 +276,18 @@ test('v1.4.5 unbound Apply observations cannot read or write vacancy cache', () 
     assert.equal(e.identityJobKey({...obs,applyCandidates:[{...a,domJobId:null}]}),null);
     assert.equal(e.identityJobKey({...obs,profileBinding:undefined}),null);
 });
+
+
+test('v1.4.6 reviewed recruitment brands preserve register candidates and avoid substring expansion', () => {
+    const e=engine();
+    const csv='Organisation Name,Town/City,County,Type & Rating,Route\\nOho Group Limited,London,,Worker (A rating),Skilled Worker\\nOho Group Consulting Limited,London,,Worker (A rating),Skilled Worker'.replaceAll('\\\\n','\\n');
+    e.installIndex(e.buildIndex(csv),'test');
+    for (const [name,source] of [["Oho Group","https://www.oho.co.uk/about-us/"],["Intec Select","https://select.group/intec-select/"],["Mondrian Alpha","https://www.mondrian-alpha.com/privacy"],["Next Ventures","https://next-ventures.com/about-us/"],["Arcus Search","https://arcussearch.com/about/"],["Tempest Vane Partners","https://www.tempestvanepartners.com/home"]]) {
+        const result=e.getSponsorStatus(name);
+        assert.equal(result.label,'RECRUITMENT AGENCY · CHECK CLIENT');
+        assert.ok(result.detail.includes(source));
+    }
+    assert.ok(e.getSponsorStatus('Oho Group').candidates.some(c=>c.skilledWorkerRatings.includes('Worker (A rating)')));
+    assert.match(e.getSponsorStatus('Oho Group Consulting Limited').label,/EXACT REGISTER NAME/);
+    for(const name of ['Arcus','Tempest Vane','DNS Info Ltd','Next Ventures Software','Intec Selective']) assert.doesNotMatch(e.getSponsorStatus(name).label,/RECRUITMENT AGENCY/);
+});

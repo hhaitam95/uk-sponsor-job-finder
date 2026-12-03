@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 2,
+  "scriptVersion": "1.4.5",
+  "registerDate": "2026-12-02",
+  "capturedAt": [
+    "2026-12-03T17:56:39.491Z",
+    "2026-12-03T17:56:58.526Z"
+  ],
+  "notes": "Condensed manual transcription of user-provided live exports; exact candidate strings not retained. All 48 non-selected card profiles null, no profile ambiguity. Two positive selected-profile observations, no external Apply candidates. Not independently adjudicated sponsor truth.",
+  "rows": [
+    {
+      "jobId": "4491596156",
+      "kind": "U",
+      "company": "DNS Info Ltd",
+      "page": 1
+    },
+    {
+      "jobId": "4493828149",
+      "kind": "P",
+      "company": "Infosys",
+      "page": 1
+    },
+    {
+      "jobId": "4491873332",
+      "kind": "U",
+      "company": "Cantor Fitzgerald",
+      "page": 1
+    },
+    {
+      "jobId": "4494857762",
+      "kind": "U",
+      "company": "Intec Select",
+      "page": 1
+    },
+    {
+      "jobId": "4497671761",
+      "kind": "U",
+      "company": "Ben",
+      "page": 1
+    },
+    {
+      "jobId": "4495811592",
+      "kind": "L",
+      "company": "Avanade",
+      "page": 1
+    },
+    {
+      "jobId": "4494840259",
+      "kind": "L",
+      "company": "Mondrian Alpha",
+      "page": 1
+    },
+    {
+      "jobId": "4486708377",
+      "kind": "P",
+      "company": "Ekco",
+      "page": 1
+    },
+    {
+      "jobId": "4495882709",
+      "kind": "U",
+      "company": "Infinity Group UK",
+      "page": 1
+    },
+    {
+      "jobId": "4497082991",
+      "kind": "P",
+      "company": "Sky",
+      "page": 1
+    },
+    {
+      "jobId": "4480259815",
+      "kind": "U",
+      "company": "CHAOS Industries",
+      "page": 1
+    },
+    {
+      "jobId": "4493654791",
+      "kind": "P",
+      "company": "Wabtec Corporation",
+      "page": 1
+    },
+    {
+      "jobId": "4496213064",
+      "kind": "U",
+      "company": "Cantor Fitzgerald",
+      "page": 1
+    },
+    {
+      "jobId": "4478624401",
+      "kind": "E",
+      "company": "MHA",
+      "page": 1
+    },
+    {
+      "jobId": "4486261277",
+      "kind": "U",
+      "company": "Ben",
+      "page": 1
+    },
+    {
+      "jobId": "4465069566",
+      "kind": "L",
+      "company": "Objectway",
+      "page": 1
+    },
+    {
+      "jobId": "4494861620",
+      "kind": "P",
+      "company": "Methods",
+      "page": 1
+    },
+    {
+      "jobId": "4493618709",
+      "kind": "U",
+      "company": "Penta Consulting",
+      "page": 1
+    },
+    {
+      "jobId": "4488508188",
+      "kind": "U",
+      "company": "Arcus Search",
+      "page": 1
+    },
+    {
+      "jobId": "4463061283",
+      "kind": "L",
+      "company": "Reply",
+      "page": 1
+    },
+    {
+      "jobId": "4496772496",
+      "kind": "P",
+      "company": "Kerv",
+      "page": 1
+    },
+    {
+      "jobId": "4473075684",
+      "kind": "U",
+      "company": "Red Nucleus",
+      "page": 1
+    },
+    {
+      "jobId": "4497307305",
+      "kind": "U",
+      "company": "Arc",
+      "page": 1
+    },
+    {
+      "jobId": "4498139011",
+      "kind": "U",
+      "company": "BCN",
+      "page": 1
+    },
+    {
+      "jobId": "4496322860",
+      "kind": "P",
+      "company": "eight&four",
+      "page": 1
+    },
+    {
+      "jobId": "4494380978",
+      "kind": "L",
+      "company": "Oho Group",
+      "page": 2
+    },
+    {
+      "jobId": "4466935491",
+      "kind": "P",
+      "company": "Convene",
+      "page": 2
+    },
+    {
+      "jobId": "4485815281",
+      "kind": "P",
+      "company": "Hyve Group",
+      "page": 2
+    },
+    {
+      "jobId": "4469030548",
+      "kind": "U",
+      "company": "LSEG",
+      "page": 2
+    },
+    {
+      "jobId": "4478560678",
+      "kind": "P",
+      "company": "Vitesse",
+      "page": 2
+    },
+    {
+      "jobId": "4480462498",
+      "kind": "U",
+      "company": "LSEG",
+      "page": 2
+    },
+    {
+      "jobId": "4494018503",
+      "kind": "P",
+      "company": "UFORCE",
+      "page": 2
+    },
+    {
+      "jobId": "4496348313",
+      "kind": "U",
+      "company": "Referment",
+      "page": 2
+    },
+    {
+      "jobId": "4496233231",
+      "kind": "P",
+      "company": "Otis Elevator Co.",
+      "page": 2
+    },
+    {
+      "jobId": "4495180385",
+      "kind": "U",
+      "company": "Randstad Enterprise",
+      "page": 2
+    },
+    {
+      "jobId": "4455779826",
+      "kind": "U",
+      "company": "Amazon Web Services (AWS)",
+      "page": 2
+    },
+    {
+      "jobId": "4486236454",
+      "kind": "P",
+      "company": "Bloomberg",
+      "page": 2
+    },
+    {
+      "jobId": "4487294415",
+      "kind": "L",
+      "company": "Zopa Bank",
+      "page": 2
+    },
+    {
+      "jobId": "4485775881",
+      "kind": "L",
+      "company": "Aareon UK",
+      "page": 2
+    },
+    {
+      "jobId": "4496354584",
+      "kind": "U",
+      "company": "Tempest Vane Partners",
+      "page": 2
+    },
+    {
+      "jobId": "4493462484",
+      "kind": "L",
+      "company": "Bird & Bird",
+      "page": 2
+    },
+    {
+      "jobId": "4492624123",
+      "kind": "L",
+      "company": "Next Ventures",
+      "page": 2
+    },
+    {
+      "jobId": "4491610435",
+      "kind": "P",
+      "company": "Sword Group",
+      "page": 2
+    },
+    {
+      "jobId": "4495590694",
+      "kind": "P",
+      "company": "Box",
+      "page": 2
+    },
+    {
+      "jobId": "4487068015",
+      "kind": "P",
+      "company": "Forvis Mazars in the UK",
+      "page": 2
+    },
+    {
+      "jobId": "4496704526",
+      "kind": "P",
+      "company": "Reiss",
+      "page": 2
+    },
+    {
+      "jobId": "4455762814",
+      "kind": "P",
+      "company": "UNIQLO",
+      "page": 2
+    },
+    {
+      "jobId": "4492181588",
+      "kind": "L",
+      "company": "Carey Olsen",
+      "page": 2
+    },
+    {
+      "jobId": "4488676797",
+      "kind": "P",
+      "company": "Cognizant",
+      "page": 2
+    },
+    {
+      "jobId": "4487312029",
+      "kind": "L",
+      "company": "Mountain Warehouse",
+      "page": 2
+    }
+  ],
+  "selected": [
+    {
+      "jobId": "4491596156",
+      "name": "DNS Info Ltd",
+      "slug": "dns-info-ltd",
+      "url": "https://www.linkedin.com/company/dns-info-ltd/",
+      "domJobId": "4491596156",
+      "profileSource": "selected-detail-dom-corroborated",
+      "profileBinding": {
+        "state": "dom-corroborated-profile",
+        "jobId": "4491596156",
+        "reason": "url-company-component-id-and-card-name-agree"
+      },
+      "applyCandidates": [],
+      "applyBinding": {
+        "state": "unbound",
+        "reason": "profile-or-apply-ambiguity"
+      }
+    },
+    {
+      "jobId": "4494380978",
+      "name": "Oho Group",
+      "slug": "oho-group-ltd",
+      "url": "https://www.linkedin.com/company/oho-group-ltd/",
+      "domJobId": "4494380978",
+      "profileSource": "selected-detail-dom-corroborated",
+      "profileBinding": {
+        "state": "dom-corroborated-profile",
+        "jobId": "4494380978",
+        "reason": "url-company-component-id-and-card-name-agree"
+      },
+      "applyCandidates": [],
+      "applyBinding": {
+        "state": "unbound",
+        "reason": "profile-or-apply-ambiguity"
+      }
+    }
+  ],
+  "reviewedAgencies": [
+    {
+      "brand": "Oho Group",
+      "names": [
+        "Oho Group",
+        "Oho Group Ltd",
+        "Oho Group Limited"
+      ],
+      "source": "https://www.oho.co.uk/about-us/",
+      "note": "Specialist technology and engineering recruitment agency."
+    },
+    {
+      "brand": "Intec Select",
+      "names": [
+        "Intec Select"
+      ],
+      "source": "https://select.group/intec-select/",
+      "note": "Technology recruitment arm of Select Group."
+    },
+    {
+      "brand": "Mondrian Alpha",
+      "names": [
+        "Mondrian Alpha",
+        "Mondrian Alpha Recruitment Solutions Limited",
+        "Mondrian Alpha Recruitment Solutions Ltd"
+      ],
+      "source": "https://www.mondrian-alpha.com/privacy",
+      "note": "Executive search for client businesses; legal entity differs from some name candidates."
+    },
+    {
+      "brand": "Next Ventures",
+      "names": [
+        "Next Ventures",
+        "Next Ventures Ltd",
+        "Next Ventures Limited"
+      ],
+      "source": "https://next-ventures.com/about-us/",
+      "note": "Technology recruitment agency; also offers professional services."
+    },
+    {
+      "brand": "Arcus Search",
+      "names": [
+        "Arcus Search"
+      ],
+      "source": "https://arcussearch.com/about/",
+      "note": "Talent placement for permanent, contract and executive roles."
+    },
+    {
+      "brand": "Tempest Vane Partners",
+      "names": [
+        "Tempest Vane Partners",
+        "Tempest Vane Partners Ltd",
+        "Tempest Vane Partners Limited"
+      ],
+      "source": "https://www.tempestvanepartners.com/home",
+      "note": "Specialist recruitment for financial markets."
+    }
+  ],
+  "mixedBusinessReview": {
+    "brand": "DNS Info Ltd",
+    "sources": [
+      "https://dns-info.co.uk/",
+      "https://dns-info.co.uk/recruitment",
+      "https://find-and-update.company-information.service.gov.uk/company/12273794"
+    ],
+    "note": "IT consultancy, managed services and recruitment; do not assume every vacancy is an agency placement or classify it as a non-sponsor."
+  },
+  "combinedLiveUniqueJobIds": 286,
+  "combinedLiveDisplayNames": 240
+}
