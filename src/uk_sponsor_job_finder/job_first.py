@@ -20,7 +20,7 @@ from urllib.request import Request, urlopen
 from .bulk_discovery import legal_key, valid_key
 from .discovery import detect_ats, normalise, parse_date, write_json_atomic
 from .jobs import fetch_source_jobs, _JsonLdExtractor, _walk_jsonld, strip_html
-from .matching import load_profile, rank_jobs
+from .matching import load_profile, rank_jobs, is_london_vacancy
 from .public_web import fetch_public_page
 from .sponsors import read_register, filter_sponsor_rows
 
@@ -191,6 +191,14 @@ def employer_match(company, index):
     return None
 
 
+def london_job(job, profile):
+    location = job.get("location", "")
+    # Explicit non-UK London locations must not pass the London name check.
+    if re.search(r"\b(?:ontario|canada|kentucky|ohio|united states|usa|australia)\b", location, re.I):
+        return False
+    return is_london_vacancy(location, location_keywords=profile.get("location_keywords"))[0]
+
+
 def fresh(job, now):
     end = timestamp(job.get("valid_through"))
     posted = timestamp(job.get("date_posted"))
@@ -303,6 +311,10 @@ def discover():
     return rows, failures
 
 
+def direct_source_key(source):
+    return (source.get("ats", ""), source.get("board", ""), source.get("region", "global"))
+
+
 def run(register, profile_path, configured_path, output_path, summary_path, *, max_checks=100):
     if not 1 <= max_checks <= 200:
         raise ValueError("max_checks must be 1..200")
@@ -313,16 +325,51 @@ def run(register, profile_path, configured_path, output_path, summary_path, *, m
     profile = load_profile(profile_path)
     output = Path(output_path)
     previous = json.loads(output.read_text()) if output.exists() else []
-    raw, errors = discover()
+    # Search public job feeds and check the small, curated set of official
+    # employer ATS boards in parallel. Never wait for the full sponsor crawl.
+    direct_sources = [s for s in configured if s.get("ats") in ATS - {"workday"}
+                      and s.get("board") and normalise(s.get("sponsor_name")) in index[0]]
+    direct_sources = direct_sources[:25]
+
+    def read_board(source):
+        try:
+            return source, fetch_source_jobs(source), None
+        except Exception as exc:
+            return source, [], str(exc)[:180]
+
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        search_task = pool.submit(discover)
+        direct = list(pool.map(read_board, direct_sources))
+        raw, errors = search_task.result()
+
+    direct_jobs = []
+    direct_by_url = {}
+    fetched_boards = {}
+    direct_errors = []
+    direct_count = 0
+    for source, rows, error in direct:
+        if error:
+            direct_errors.append(source.get("company_name", "") + ": " + error)
+            continue
+        direct_count += len(rows)
+        fetched_boards[direct_source_key(source)] = rows
+        for row in rows:
+            if not public_job_url(row.get("url", "")):
+                continue
+            if not london_job(row, profile) or not rank_jobs([row], profile):
+                continue
+            job = dict(row, company=source["company_name"], discovery_provider="Employer ATS")
+            direct_jobs.append(job)
+            direct_by_url[canonical(job["url"])] = (source, rows)
     leads = {}
     prior_by_url = {canonical(j["url"]): j for j in previous if public_job_url(j.get("url", ""))}
-    for item in [*(decode_row(row) for row in raw), *previous]:
+    for item in [*direct_jobs, *(decode_row(row) for row in raw), *previous]:
         if not item or not fresh(item, now):
             continue
         match = employer_match(item["company"], index)
         if not match:
             continue
-        if not public_job_url(item.get("url", "")) or not rank_jobs([item], profile):
+        if not public_job_url(item.get("url", "")) or not london_job(item, profile) or not rank_jobs([item], profile):
             continue
         key = canonical(item["url"])
         if key in leads:
@@ -341,6 +388,9 @@ def run(register, profile_path, configured_path, output_path, summary_path, *, m
             sources[source["careers_url"]] = source
     def board_fetch(source):
         try:
+            key = direct_source_key(source)
+            if key in fetched_boards:
+                return source["careers_url"], fetched_boards[key]
             return source["careers_url"], fetch_source_jobs(source)
         except Exception:
             return source["careers_url"], None
@@ -351,13 +401,27 @@ def run(register, profile_path, configured_path, output_path, summary_path, *, m
     def verify(job):
         source = source_for(job)
         try:
+            known = direct_by_url.get(canonical(job["url"]))
+            if known and not source:
+                # Configured sources may expose a custom application URL. The
+                # vacancy itself was returned by the configured public ATS.
+                configured_source, _ = known
+                result = dict(job, availability_evidence="Present in current configured employer ATS listings",
+                              source_url=configured_source.get("careers_url", ""), ats=configured_source["ats"],
+                              posting_date_evidence="")
+                if configured_source["ats"] == "greenhouse":
+                    result["date_posted"] = ""
+                elif timestamp(job.get("date_posted")):
+                    result["date_posted"] = timestamp(job["date_posted"]).isoformat()
+                    result["posting_date_evidence"] = "Employer ATS publication/creation date"
+                return result
             return validate(job, boards.get(source["careers_url"]) if source else None, now)
         except Exception:
             return None
     verified = []
     with ThreadPoolExecutor(max_workers=12) as pool:
         for result in pool.map(verify, ordered):
-            if not result or not fresh(result, now):
+            if not result or not fresh(result, now) or not london_job(result, profile):
                 continue
             result.update(last_verified_at=utcnow().isoformat(), scan_status="current",
                           source_type="job_first", first_seen_at=result.get("first_seen_at") or now.isoformat(),
@@ -366,9 +430,14 @@ def run(register, profile_path, configured_path, output_path, summary_path, *, m
             ranked = rank_jobs([result], profile)
             if ranked:
                 verified.append(ranked[0])
+    # Drop raw descriptions: this is a link-out job finder, not a copied job board.
+    for job in verified:
+        job.pop("description", None)
     verified.sort(key=lambda j: (timestamp(j.get("date_posted")) or datetime.min.replace(tzinfo=timezone.utc), j["match_score"]), reverse=True)
     write_json_atomic(output, verified)
-    summary = {"source_rows": len(raw), "source_errors": errors, "matched_leads": len(leads),
+    summary = {"source_rows": len(raw), "source_errors": errors,
+               "configured_board_rows": direct_count, "configured_board_errors": direct_errors,
+               "matched_leads": len(leads),
                "checked": len(ordered), "verified_open": len(verified), "finished_at": utcnow().isoformat(),
                "elapsed_seconds": round(time.monotonic() - started, 2)}
     write_json_atomic(Path(summary_path), summary)
