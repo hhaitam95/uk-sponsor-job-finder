@@ -3,6 +3,13 @@
   let dashboard = { summary: {}, sponsors: [], jobs: [], discovery_candidates: [] };
   let filteredSponsors = [];
   let page = 0;
+  let freshJobs = [];
+  let freshAvailable = false;
+  const activeJobs = () => freshJobs.filter(job => {
+    const until = Date.parse(job.verified_until || "");
+    const expires = job.valid_through ? Date.parse(job.valid_through) : Infinity;
+    return job.scan_status === "current" && Number.isFinite(until) && until > Date.now() && expires > Date.now();
+  });
 
   const byId = (id) => document.getElementById(id);
   const number = (value) => new Intl.NumberFormat().format(value || 0);
@@ -43,7 +50,7 @@
     byId("stat-configured").textContent = number(summary.configured_sources);
     byId("stat-candidates").textContent = number(summary.candidate_pages);
     byId("stat-research").textContent = number(summary.needs_research);
-    byId("stat-jobs").textContent = number(summary.matching_jobs);
+    byId("stat-jobs").textContent = number(activeJobs().length);
     byId("updated-at").textContent = safeDate(dashboard.generated_at);
     byId("register-file").textContent = dashboard.register_file || "";
   }
@@ -106,10 +113,15 @@
   function renderJobs() {
     const body = byId("jobs-body");
     body.replaceChildren();
-    const jobs = dashboard.jobs || [];
+    const jobs = activeJobs();
+    byId("stat-jobs").textContent = number(jobs.length);
+    byId("fresh-status").textContent = !freshAvailable ? "Fresh scan unavailable. Historical jobs are hidden." : jobs.length ? `Latest verification: ${safeDate(jobs.map(j => j.last_verified_at).sort().at(-1))}.` : "No recently verified matches to display.";
+    const counts = new Map();
+    for (const job of jobs) { const key = (job.sponsor_name || "").toLowerCase(); counts.set(key, (counts.get(key) || 0) + 1); }
+    for (const sponsor of dashboard.sponsors || []) sponsor.matching_job_count = counts.get((sponsor.sponsor_name || "").toLowerCase()) || 0;
     if (!jobs.length) {
       const tr = make("tr");
-      const td = make("td", "No matching vacancies yet. The next scan will populate this section.", "text-center text-secondary py-4");
+      const td = make("td", "No currently verified vacancies to show. Expired and unverified listings are hidden.", "text-center text-secondary py-4");
       td.colSpan = 5;
       tr.append(td);
       body.append(tr);
@@ -123,7 +135,13 @@
       const position = make("td");
       position.append(make("div", job.title, "fw-semibold"));
       const sourceLabel = job.source_type === "manual" ? "Manually researched" : job.source_type === "discovery" ? "Discovered feed · unverified" : "Configured careers feed";
-      position.append(make("span", sourceLabel, "small text-secondary"));
+      position.append(make("span", "Checked employer listing", "small text-secondary"));
+      if (job.date_posted) {
+        const age = Date.now() - Date.parse(job.date_posted);
+        if (age >= 0 && age <= 86400000) position.append(make("div", "Posted within 24 hours", "small fw-semibold text-success"));
+        position.append(make("div", `Posted: ${safeDate(job.date_posted)}`, "small text-secondary"));
+      } else position.append(make("div", "Posting date unknown", "small text-secondary"));
+      position.append(make("div", `Checked: ${safeDate(job.last_verified_at)}`, "small text-secondary"));
       const location = make("td", job.location || "Not specified", "small text-secondary");
       const match = make("td");
       if (job.match_score !== null && job.match_score !== undefined) {
@@ -132,7 +150,8 @@
         match.append(make("span", job.priority || "Manual lead", "badge text-bg-info"));
       }
       const apply = make("td");
-      apply.append(safeLink(job.url, "View vacancy"));
+      apply.append(safeLink(job.url, "Apply on employer site"));
+      apply.append(make("div", job.availability_evidence || "", "small text-secondary"));
       if (job.careers_source) apply.append(make("div", "Careers source", "small text-secondary mt-1"));
       tr.append(employer, position, location, match, apply);
       body.append(tr);
@@ -174,14 +193,30 @@
     }
   }
 
+  async function loadFresh() {
+    try {
+      const response = await fetch("./data/fresh-jobs.json", { cache: "no-store" });
+      if (!response.ok) throw new Error("Fresh scan unavailable");
+      const rows = await response.json();
+      if (!Array.isArray(rows)) throw new Error("Invalid fresh scan");
+      freshJobs = rows;
+      freshAvailable = true;
+    } catch (error) { freshJobs = []; freshAvailable = false; }
+    renderJobs();
+  }
+
   async function init() {
+    await loadFresh();
+    setInterval(() => { renderJobs(); if (filteredSponsors.length) renderSponsors(); }, 60000);
+    setInterval(loadFresh, 300000);
+    // Fetch the larger sponsor directory separately; applications render first.
     try {
       const response = await fetch("./data/dashboard.json", { cache: "no-store" });
       if (!response.ok) throw new Error(`Dashboard data unavailable (${response.status})`);
       dashboard = await response.json();
       renderSummary();
-      applyFilters();
       renderJobs();
+      applyFilters();
       renderReviewList();
     } catch (error) {
       byId("sponsors-body").replaceChildren();
