@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         UK Skilled Worker Sponsor Checker
 // @namespace    https://github.com/hhaitam95/uk-sponsor-job-finder
-// @version      1.3.0
+// @version      1.3.1
 // @description  Checks LinkedIn jobs against the UK Skilled Worker sponsor register.
 // @author       Haitam
 // @match        https://www.linkedin.com/jobs/*
@@ -480,6 +480,45 @@
         "note": "Register-name lead only; employer unresolved.",
         "sources": [],
         "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "Omnea",
+        "entities": [
+            "Omnea Limited"
+        ],
+        "confidence": "documented",
+        "note": "Official privacy policy identifies Omnea Limited as Omnea and covers job applicants.",
+        "sources": [
+            "https://www.omnea.co/documents/privacy-policy"
+        ],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "JAGGAER",
+        "entities": [
+            "BravoSolution UK Limited",
+            "BravoSolution UK Ltd"
+        ],
+        "confidence": "documented",
+        "note": "Official affiliate list names the UK entity; the vacancy employer must still be checked.",
+        "sources": [
+            "https://www.jaggaer.com/trustcenter/subprocessors"
+        ],
+        "reviewed": "2026-12-03"
+    },
+    {
+        "brand": "Bluebeam",
+        "entities": [
+            "Bluebeam Limited UK Ltd",
+            "Bluebeam Ltd. UK"
+        ],
+        "confidence": "documented",
+        "note": "Official legal terms identify UK affiliate/contracting entity; exact registered spelling may differ.",
+        "sources": [
+            "https://www.bluebeam.com/legal/data-processing-addendum/",
+            "https://www.bluebeam.com/legal/terms-of-use/"
+        ],
+        "reviewed": "2026-12-03"
     }
 ];
     const curatedIndex = new Map(COMPANY_ALIASES.map(a => [alias(a.brand), a]));
@@ -596,6 +635,8 @@
         }
         if (records.length) return result('other','? MATCH CANDIDATES · NO A-RATED SKILLED WORKER',
             'No A-rated Skilled Worker entry among these candidate names; other identities may exist.');
+        if (curated?.confidence === 'documented') return result('other','? DOCUMENTED ENTITY · NO REGISTER MATCH',
+            'Searched documented name(s): ' + curated.entities.join('; ') + '. No exact entry in this snapshot; other legal names or entities may exist.');
         return result('missing','? UNRESOLVED · NOT A NEGATIVE RESULT',
             'No reliable name found. The employer may use another legal or trading name.');
     }
@@ -1230,7 +1271,7 @@
             </strong>
 
             <div id="uk-sponsor-version">
-                v1.3.0
+                v1.3.1
             </div>
 
             <div>
@@ -1413,7 +1454,7 @@
         loadRegister();
 
         log(
-            'UK Sponsor Checker v1.3.0 initialized.'
+            'UK Sponsor Checker v1.3.1 initialized.'
         );
     }
 
