@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         UK Skilled Worker Sponsor Checker
 // @namespace    https://github.com/hhaitam95/uk-sponsor-job-finder
-// @version      1.4.9
+// @version      1.4.10
 // @description  Checks LinkedIn jobs against the UK Skilled Worker sponsor register.
 // @author       Haitam
 // @match        https://www.linkedin.com/jobs/*
@@ -516,9 +516,13 @@
         "entities": [
             "La Fosse Associates Ltd"
         ],
-        "confidence": "candidate",
-        "note": "Register-name lead only; agency.",
-        "sources": [],
+        "confidence": "documented",
+        "note": "Official website terms identify La Fosse Associates Limited as operator; Companies House 06729790 confirms active recruitment company. Does not identify this vacancy's employer.",
+        "sources": [
+            "https://www.lafosse.com/terms_and_conditions/",
+            "https://www.lafosse.com/privacy/",
+            "https://find-and-update.company-information.service.gov.uk/company/06729790"
+        ],
         "reviewed": "2026-12-03"
     },
     {
@@ -693,6 +697,12 @@
     // no substring expansion and no inference about the employer of any individual job.
     const REVIEWED_AGENCIES = [
     {
+        "brand": "La Fosse",
+        "names": ["La Fosse", "La Fosse Associates Ltd", "La Fosse Associates Limited"],
+        "source": "https://find-and-update.company-information.service.gov.uk/company/06729790",
+        "note": "Temporary employment agency activities; internal or client hire must be checked."
+    },
+    {
     "brand": "Opto Talent",
     "names": [
         "Opto Talent"
@@ -866,8 +876,12 @@
             agencyEvidence?.source || '',
             'Register name/brand relationship is not proof of legal hiring entity or sponsorship for this vacancy.'
         ].filter(Boolean);
+        // A recruitment warning is supplementary, never a substitute for
+        // the register result. The existing sponsor status and badge style stay.
         const result = (status,label,extra='') => ({
-            status,label,detail:[...details,extra].filter(Boolean).join('\n'),
+            status,
+            label: agency ? label + ' · RECRUITMENT AGENCY · CHECK CLIENT' : label,
+            detail:[...details,extra,agency ? 'Known recruitment brand; check whether this vacancy is an internal hire or a client placement. Its own licence does not prove a client can sponsor.' : ''].filter(Boolean).join('\n'),
             candidates: records.map(r => ({
                 names: [...r.entry.names], towns: [...r.entry.towns],
                 skilledWorkerRatings: [...(r.entry.routes.get('skilled worker') || [])],
@@ -875,8 +889,6 @@
             }))
         });
 
-        if (agency) return result('other','RECRUITMENT AGENCY · CHECK CLIENT',
-            'Known recruitment brand; check whether this vacancy is an internal hire or a client placement. Its own licence does not prove a client can sponsor.');
         if (exact && isARated(exact) && exact.routes.get('skilled worker').size > 1) {
             return result('other','? EXACT NAME · CONFLICTING SKILLED WORKER RATINGS',
                 'The register contains conflicting ratings for this name; verify the precise employer.');
@@ -1346,7 +1358,7 @@
         }
         return {
             schemaVersion: 2,
-            scriptVersion: '1.4.9',
+            scriptVersion: '1.4.10',
             capturedAt: new Date().toISOString(),
             registerDate: CONFIG.registerDate,
             registerLoaded: !!sponsorIndex.size,
@@ -1902,14 +1914,14 @@
         const key=identityJobKey(obs);
         const cached=cachedHiringIdentity(obs,key);
         if (cached) {
-            GM_setClipboard(JSON.stringify({scriptVersion:'1.4.9',selectedDetailObservation:obs,identity:cached},null,2),'text');
+            GM_setClipboard(JSON.stringify({scriptVersion:'1.4.10',selectedDetailObservation:obs,identity:cached},null,2),'text');
             alert('Cached identity evidence copied. No requests sent; sponsor register rechecked locally. Existing badges unchanged. Clear identity cache to force fresh evidence.');
             return;
         }
         if (!confirm('Inspect public careers page for '+company.name+' (job '+obs.jobIdHint+')?\n\n'+url.href+'\n\nConfirm this is the expected public careers site and job. Unbound observations are not cached by vacancy. Up to four anonymous GETs: careers, then either a Companies House name search and profile, or up to two explicitly linked same-origin legal disclosures and one Companies House profile. The public search sends only the structured company name to Companies House. No redirects, login or applications. Results are candidates, not confirmed employers.')) return;
         removeJobEvidence(key);
         resolvingCareers = true;
-        const report = {scriptVersion:'1.4.9', observedAt:new Date().toISOString(), registerDate:CONFIG.registerDate,
+        const report = {scriptVersion:'1.4.10', observedAt:new Date().toISOString(), registerDate:CONFIG.registerDate,
             registerLoaded:!!sponsorIndex.size, selectedDetailObservation:obs, sourceUrl:url.href,
             status:'unverified', note:'User-selected page; company/job binding and legal hiring entity are not independently confirmed. No badge changes.'};
         try {
@@ -2287,7 +2299,7 @@
             </strong>
 
             <div id="uk-sponsor-version">
-                v1.4.9
+                v1.4.10
             </div>
 
             <div>
@@ -2474,7 +2486,7 @@
         loadRegister();
 
         log(
-            'UK Sponsor Checker v1.4.9 initialized.'
+            'UK Sponsor Checker v1.4.10 initialized.'
         );
     }
 
