@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         UK Skilled Worker Sponsor Checker
 // @namespace    https://github.com/hhaitam95/uk-sponsor-job-finder
-// @version      1.4.2
+// @version      1.4.3
 // @description  Checks LinkedIn jobs against the UK Skilled Worker sponsor register.
 // @author       Haitam
 // @match        https://www.linkedin.com/jobs/*
@@ -12,6 +12,7 @@
 // @grant        GM_registerMenuCommand
 // @grant        GM_setClipboard
 // @connect      raw.githubusercontent.com
+// @connect      find-and-update.company-information.service.gov.uk
 // @connect      *
 // @run-at       document-idle
 // ==/UserScript==
@@ -1130,7 +1131,7 @@
         const hint = u && linkedinHost(u) ? u.searchParams.get('currentJobId') || u.pathname.match(/^\/jobs\/view\/(\d+)\/?$/)?.[1] : null;
         return {
             schemaVersion: 1,
-            scriptVersion: '1.4.2',
+            scriptVersion: '1.4.3',
             capturedAt: new Date().toISOString(),
             registerDate: CONFIG.registerDate,
             registerLoaded: !!sponsorIndex.size,
@@ -1294,6 +1295,167 @@
         });
     }
 
+
+    const IDENTITY_CACHE_KEY = 'uk_sponsor_identity_v1';
+    const IDENTITY_TTL = 7 * 24 * 60 * 60 * 1000;
+    const CH_ORIGIN = 'https://find-and-update.company-information.service.gov.uk';
+    const companyNumber = n => typeof n === 'string' && /^(?:\d{8}|[A-Z]{2}\d{6})$/.test(n);
+    function chUrl(number) {
+        if (!companyNumber(number)) throw Error('Invalid UK company number');
+        return CH_ORIGIN + '/company/' + number;
+    }
+    function chText(html) {
+        return html.replace(/<!--[\s\S]*?-->/g,' ').replace(/<(script|style|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ')
+            .replace(/<[^>]*>/g,' ').replace(/&(?:nbsp|#160);/gi,' ')
+            .replace(/&amp;/gi,'&').replace(/&(?:apos|#39);/gi,"'").replace(/&quot;/gi,'"')
+            .replace(/\s+/g,' ').trim();
+    }
+    // Require a single page heading, explicit company number, and the status
+    // field. Unknown markup, blocks, and wrong numbers fail closed.
+    function parseCompanyProfile(html, expectedNumber) {
+        if (!companyNumber(expectedNumber) || typeof html !== 'string' || html.length > 2_000_000) throw Error('Invalid Companies House response');
+        html = html.replace(/<!--[\s\S]*?-->/g,' ').replace(/<(script|style|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,' ');
+        const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1\s*>/gi)].map(m=>chText(m[1])).filter(Boolean);
+        const text = chText(html);
+        const numbers = [...new Set([...text.matchAll(/\bCompany number\s+([A-Z]{2}\d{6}|\d{8})\b/gi)].map(m=>m[1].toUpperCase()))];
+        const states = [...new Set([...text.matchAll(/\bCompany status\s+(.{1,100}?)\s+Company type\b/gi)].map(m=>m[1].trim()))];
+        if (headings.length !== 1 || headings[0].length > 250 || numbers.length !== 1 || numbers[0] !== expectedNumber || states.length !== 1) throw Error('Companies House page identity or markup could not be verified');
+        return {number:expectedNumber, legalName:headings[0], companyStatus:states[0], sourceUrl:chUrl(expectedNumber)};
+    }
+
+    // Only explicit structured hiring-organization legal names with a linked
+    // UK identifier qualify. Page publisher/footer numbers never qualify.
+    function hiringIdentityLeads(data) {
+        if (data.jobPostingCount !== 1) return [];
+        const names = new Set(data.claims.filter(c=>c.field==='JobPosting.hiringOrganization.legalName').map(c=>legalKey(c.name)));
+        if (names.size !== 1) return [];
+        const leads = new Map();
+        for (const n of data.companyNumbers) {
+            if (n.field!=='JobPosting.hiringOrganization.identifier' || !companyNumber(n.number) || !names.has(legalKey(n.company))) continue;
+            leads.set(n.number,{number:n.number,claimedLegalName:n.company});
+        }
+        // Conflicting numbers require review; do not pick a convenient one.
+        return leads.size === 1 ? [...leads.values()] : [];
+    }
+    function profileCorroboration(lead, profile) {
+        if (!profile || profile.number!==lead.number) return 'number-conflict';
+        if (legalKey(profile.legalName)!==legalKey(lead.claimedLegalName)) return 'name-conflict';
+        if (normalizeCompany(profile.companyStatus)!=='active') return 'not-active';
+        return 'active-name-and-number-corroborated';
+    }
+
+    function validIdentityRecord(r, now=Date.now()) {
+        return !!r && companyNumber(r.number) && typeof r.legalName==='string' && r.legalName.trim().length>0 && r.legalName.length<=250 &&
+            typeof r.companyStatus==='string' && r.companyStatus.length<=100 && r.sourceUrl===chUrl(r.number) &&
+            Number.isFinite(r.checkedAt) && r.checkedAt<=now && now-r.checkedAt<IDENTITY_TTL;
+    }
+    function cleanIdentityCache(raw, now=Date.now()) {
+        const rows = Array.isArray(raw?.profiles) ? raw.profiles : [];
+        const out = new Map(), conflicts = new Set();
+        for (const r of rows.slice(0,2000)) {
+            if (!validIdentityRecord(r,now) || conflicts.has(r.number)) continue;
+            const prev = out.get(r.number);
+            if (prev && (legalKey(prev.legalName)!==legalKey(r.legalName) || normalizeCompany(prev.companyStatus)!==normalizeCompany(r.companyStatus))) {
+                out.delete(r.number); conflicts.add(r.number); continue;
+            }
+            if (!prev || r.checkedAt>prev.checkedAt) out.set(r.number,{number:r.number,legalName:r.legalName,companyStatus:r.companyStatus,sourceUrl:r.sourceUrl,checkedAt:r.checkedAt});
+        }
+        return out;
+    }
+    function readIdentityProfiles() {
+        try { return cleanIdentityCache(GM_getValue(IDENTITY_CACHE_KEY,null)); }
+        catch (_) { return new Map(); }
+    }
+    function saveIdentityProfile(record) {
+        // Merge with latest persisted data; storage errors do not imply identity failure.
+        try {
+            const rows=readIdentityProfiles();
+            if (!validIdentityRecord(record)) return false;
+            rows.set(record.number,record);
+            GM_setValue(IDENTITY_CACHE_KEY,{schemaVersion:1,profiles:[...rows.values()].sort((a,b)=>b.checkedAt-a.checkedAt).slice(0,1000)});
+            return true;
+        } catch (_) { return false; }
+    }
+
+    // Vacancy evidence is scoped to the exact job, LinkedIn slug and Apply URL.
+    // Never use a group-wide brand mapping to assert a hiring entity.
+    const JOB_IDENTITY_KEY='uk_sponsor_job_identity_v1';
+    function identityJobKey(obs) {
+        if (!/^\d+$/.test(obs?.jobIdHint||'') || obs.companyCandidates?.length!==1 || obs.applyCandidates?.length!==1) return null;
+        const c=obs.companyCandidates[0], a=obs.applyCandidates[0];
+        if (!/^[a-z0-9][a-z0-9_-]*$/.test(c.slug||'') || !normalizeCompany(c.name) || !permittedCareersUrl(a.url)) return null;
+        return JSON.stringify([obs.jobIdHint,c.slug,normalizeCompany(c.name),a.url]);
+    }
+    function readJobEvidence(key, now=Date.now()) {
+        try {
+            const rows=GM_getValue(JOB_IDENTITY_KEY,[]);
+            if (!Array.isArray(rows) || !key) return null;
+            const same=rows.filter(r=>r?.key===key && Number.isFinite(r.checkedAt) && r.checkedAt<=now && now-r.checkedAt<IDENTITY_TTL);
+            if (same.length!==1) return null;
+            const r=same[0];
+            if (!companyNumber(r.number) || typeof r.claimedLegalName!=='string' || !r.claimedLegalName.trim() || r.claimedLegalName.length>250) return null;
+            return r;
+        } catch (_) { return null; }
+    }
+    function saveJobEvidence(key,lead,checkedAt) {
+        if (!key) return false;
+        try {
+            let rows=GM_getValue(JOB_IDENTITY_KEY,[]);
+            if (!Array.isArray(rows)) rows=[];
+            const now=Date.now();
+            rows=rows.filter(r=>r?.key!==key && Number.isFinite(r?.checkedAt) && r.checkedAt<=now && now-r.checkedAt<IDENTITY_TTL);
+            rows.unshift({key,number:lead.number,claimedLegalName:lead.claimedLegalName,checkedAt});
+            GM_setValue(JOB_IDENTITY_KEY,rows.slice(0,1000));
+            return true;
+        } catch (_) { return false; }
+    }
+    function removeJobEvidence(key) {
+        try { const rows=GM_getValue(JOB_IDENTITY_KEY,[]); if (Array.isArray(rows)) GM_setValue(JOB_IDENTITY_KEY,rows.filter(r=>r?.key!==key)); } catch (_) {}
+    }
+    function currentIdentityResult(lead,profile,source,agency) {
+        const state=profileCorroboration(lead,profile);
+        const matches=state==='active-name-and-number-corroborated' ? careersRegisterCandidates([{name:profile.legalName,field:'CompaniesHouse.legalName'}])[0].matches : [];
+        const uniqueA=matches.length===1 && matches[0].aRated && !matches[0].ambiguous;
+        return {lead,profile,source,state,agency,registerLoaded:!!sponsorIndex.size,registerDate:CONFIG.registerDate,matches,
+            result: state!=='active-name-and-number-corroborated'?'identity-unresolved':agency?'agency-client-unconfirmed':!sponsorIndex.size?'register-unavailable':uniqueA?'corroborated-entity-a-rated-candidate':'corroborated-entity-register-review',
+            note:'Companies House corroborates the registered entity, not ownership of the careers site, authenticity of the vacancy or the actual hiring entity. Register lacks company numbers; an exact name is still a candidate.'};
+    }
+    async function verifyHiringIdentity(data,obs,key) {
+        const leads=hiringIdentityLeads(data);
+        if (leads.length!==1) return {state:'insufficient-or-conflicting-structured-identity',note:'Requires one job posting with one explicit hiring legal name and linked UK company number. Footer numbers and brand names are leads only.'};
+        const lead=leads[0];
+        let profile=readIdentityProfiles().get(lead.number);
+        let source='cached Companies House record', cacheSaved=null;
+        if (!profile) {
+            source='fresh Companies House record';
+            try {
+                const url=new URL(chUrl(lead.number));
+                const html=await fetchCareersPage(url);
+                profile={...parseCompanyProfile(html,lead.number),checkedAt:Date.now()};
+                cacheSaved=saveIdentityProfile(profile);
+            } catch(e) { return {state:'companies-house-unavailable',lead,error:String(e.message||e),sourceUrl:chUrl(lead.number)}; }
+        }
+        const result=currentIdentityResult(lead,profile,source,agencyName(obs.companyCandidates[0].name));
+        result.profileCacheSaved=cacheSaved;
+        if (result.state==='active-name-and-number-corroborated' && !result.agency) result.jobCacheSaved=saveJobEvidence(key,lead,Date.now());
+        return result;
+    }
+    function cachedHiringIdentity(obs,key) {
+        const r=readJobEvidence(key);
+        if (!r) return null;
+        const profile=readIdentityProfiles().get(r.number);
+        if (!profile || profileCorroboration(r,profile)!=='active-name-and-number-corroborated' || agencyName(obs.companyCandidates[0].name)) return null;
+        return currentIdentityResult({number:r.number,claimedLegalName:r.claimedLegalName},profile,'cached vacancy and Companies House evidence',false);
+    }
+    function clearIdentityCache() {
+        if (!confirm('Clear locally stored Companies House and vacancy identity evidence? Sponsor register cache is unchanged.')) return;
+        try {
+            GM_setValue(IDENTITY_CACHE_KEY,{schemaVersion:1,profiles:[]});
+            GM_setValue(JOB_IDENTITY_KEY,[]);
+            alert('Identity cache cleared.');
+        } catch(e) { alert('Could not clear identity cache: '+String(e.message||e)); }
+    }
+
     let resolvingCareers = false;
     async function investigateSelectedCareers() {
         if (resolvingCareers) return;
@@ -1305,9 +1467,17 @@
         const company = obs.companyCandidates[0];
         const url = permittedCareersUrl(obs.applyCandidates[0].url);
         if (!url) { alert('Unsupported careers URL. No request sent.'); return; }
-        if (!confirm('Inspect public careers page for '+company.name+' (job '+obs.jobIdHint+')?\n\n'+url.href+'\n\nConfirm this is the expected public careers site and job. One anonymous GET; no redirects, login or applications. Results are unverified leads.')) return;
+        const key=identityJobKey(obs);
+        const cached=cachedHiringIdentity(obs,key);
+        if (cached) {
+            GM_setClipboard(JSON.stringify({scriptVersion:'1.4.3',selectedDetailObservation:obs,identity:cached},null,2),'text');
+            alert('Cached identity evidence copied. No requests sent; sponsor register rechecked locally. Existing badges unchanged. Clear identity cache to force fresh evidence.');
+            return;
+        }
+        if (!confirm('Inspect public careers page for '+company.name+' (job '+obs.jobIdHint+')?\n\n'+url.href+'\n\nConfirm this is the expected public careers site and job. Up to two anonymous GETs: careers and the official Companies House profile if an explicit linked number is found. No redirects, login or applications. Results are candidates, not confirmed employers.')) return;
+        removeJobEvidence(key);
         resolvingCareers = true;
-        const report = {scriptVersion:'1.4.2', observedAt:new Date().toISOString(), registerDate:CONFIG.registerDate,
+        const report = {scriptVersion:'1.4.3', observedAt:new Date().toISOString(), registerDate:CONFIG.registerDate,
             registerLoaded:!!sponsorIndex.size, selectedDetailObservation:obs, sourceUrl:url.href,
             status:'unverified', note:'User-selected page; company/job binding and legal hiring entity are not independently confirmed. No badge changes.'};
         try {
@@ -1316,11 +1486,12 @@
             Object.assign(report,data,{registerCandidates:careersRegisterCandidates(data.claims)});
             report.companiesHouseLinks = data.companyNumbers.map(n => ({...n,url:'https://find-and-update.company-information.service.gov.uk/company/'+n.number}));
             report.status = data.claims.length || data.legalClues.length ? 'evidence-found' : 'no-evidence';
+            report.identity = await verifyHiringIdentity(data,obs,key);
         } catch (e) { report.status='unavailable'; report.error=String(e.message || e); }
         finally { resolvingCareers = false; }
         GM_setClipboard(JSON.stringify(report,null,2),'text');
         const count = report.registerCandidates?.flatMap(c=>c.matches.filter(m=>m.aRated)).length || 0;
-        alert('Careers investigation: '+report.status+'\nA-rated name leads: '+count+' (not confirmed employers)\n'+(report.error ? report.error+'\n' : '')+'Evidence JSON copied to clipboard. Existing badges unchanged.');
+        alert('Careers investigation: '+report.status+'\nA-rated name leads: '+count+' (not confirmed employers)\nIdentity check: '+(report.identity?.result || report.identity?.state || 'unavailable')+'\n'+(report.error ? report.error+'\n' : '')+'Evidence JSON copied to clipboard. Existing badges unchanged.');
     }
 
     function extractCompany(card) {
@@ -1671,7 +1842,7 @@
             </strong>
 
             <div id="uk-sponsor-version">
-                v1.4.2
+                v1.4.3
             </div>
 
             <div>
@@ -1851,13 +2022,14 @@
 
         GM_registerMenuCommand('Copy loaded job evidence (JSON)', exportEvidence);
         GM_registerMenuCommand('Investigate selected careers page (JSON)', investigateSelectedCareers);
+        GM_registerMenuCommand('Clear verified identity evidence cache', clearIdentityCache);
 
         startObserver();
 
         loadRegister();
 
         log(
-            'UK Sponsor Checker v1.4.2 initialized.'
+            'UK Sponsor Checker v1.4.3 initialized.'
         );
     }
 

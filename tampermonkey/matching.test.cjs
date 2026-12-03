@@ -8,7 +8,7 @@ const source = fs.readFileSync(path.join(__dirname, 'linkedin-sponsor-checker.us
 function engine() {
     const end = /\binit\(\);\s*\}\)\(\);\s*$/;
     assert.match(source, end);
-    return vm.runInNewContext(source.replace(end, 'return {buildIndex, installIndex, getSponsorStatus, companyProfile, applicationEvidence, cardJobId, collectEvidence, careersClaims, careersRegisterCandidates, permittedCareersUrl};\n})();'), { URL });
+    return vm.runInNewContext(source.replace(end, 'return {buildIndex, installIndex, getSponsorStatus, companyProfile, applicationEvidence, cardJobId, collectEvidence, careersClaims, careersRegisterCandidates, permittedCareersUrl, parseCompanyProfile, hiringIdentityLeads, profileCorroboration, cleanIdentityCache, currentIdentityResult};\n})();'), { URL });
 }
 test('real register: documented brands, agency and uncertain identities', () => {
     const e = engine();
@@ -151,4 +151,48 @@ test('v1.4.2 rejects non-public or unsanitized careers destinations', () => {
     const e=engine();
     for (const url of ['https://127.0.0.1/','https://[::1]/','https://localhost/','https://foo.internal/','https://www.linkedin.com/jobs/','https://acme.com/job?token=1','https://user:pass@acme.com/','http://acme.com/']) assert.equal(e.permittedCareersUrl(url),null,url);
     assert.equal(e.permittedCareersUrl('https://jobs.acme.com/123').hostname,'jobs.acme.com');
+});
+
+test('v1.4.3 Companies House profile identity and status fail closed', () => {
+    const e=engine();
+    const html='<h1>EXAMPLE UK LIMITED</h1><p>Company number <strong>01234567</strong></p><dl><dt>Company status</dt><dd>Active</dd><dt>Company type</dt><dd>Private limited Company</dd></dl>';
+    const p=e.parseCompanyProfile(html,'01234567');
+    assert.equal(p.legalName,'EXAMPLE UK LIMITED');
+    assert.equal(p.companyStatus,'Active');
+    assert.equal(e.profileCorroboration({number:'01234567',claimedLegalName:'Example UK Ltd'},p),'active-name-and-number-corroborated');
+    assert.equal(e.profileCorroboration({number:'01234567',claimedLegalName:'Different Ltd'},p),'name-conflict');
+    assert.equal(e.profileCorroboration({number:'01234567',claimedLegalName:'Example UK Ltd'},{...p,companyStatus:'Dissolved'}),'not-active');
+    assert.throws(()=>e.parseCompanyProfile(html,'87654321'),/could not be verified/);
+    assert.throws(()=>e.parseCompanyProfile('<h1>Access denied</h1>','01234567'),/could not be verified/);
+    assert.throws(()=>e.parseCompanyProfile(html+'<h1>Another name</h1>','01234567'),/could not be verified/);
+});
+test('v1.4.3 explicit structured hiring identity only, conflicts abstain', () => {
+    const e=engine();
+    const data={jobPostingCount:1,claims:[{name:'Example UK Limited',field:'JobPosting.hiringOrganization.legalName'}],
+        companyNumbers:[{number:'01234567',field:'JobPosting.hiringOrganization.identifier',company:'Example UK Limited'},
+            {number:'87654321',field:'PageLegalText',company:null}]};
+    assert.equal(e.hiringIdentityLeads(data)[0].number,'01234567');
+    assert.equal(e.hiringIdentityLeads({...data,jobPostingCount:2}).length,0);
+    assert.equal(e.hiringIdentityLeads({...data,claims:[]}).length,0);
+    assert.equal(e.hiringIdentityLeads({...data,companyNumbers:[data.companyNumbers[1]]}).length,0);
+    assert.equal(e.hiringIdentityLeads({...data,companyNumbers:[...data.companyNumbers,{...data.companyNumbers[0],number:'87654321'}]}).length,0);
+    assert.equal(e.hiringIdentityLeads({...data,claims:[...data.claims,{name:'Other Ltd',field:data.claims[0].field}]}).length,0);
+});
+test('v1.4.3 cache expiry, provenance, conflicts and live register recheck', () => {
+    const e=engine(), now=Date.now();
+    const p={number:'01234567',legalName:'Example UK Limited',companyStatus:'Active',sourceUrl:'https://find-and-update.company-information.service.gov.uk/company/01234567',checkedAt:now};
+    assert.equal(e.cleanIdentityCache({profiles:[p]},now).size,1);
+    assert.equal(e.cleanIdentityCache({profiles:[{...p,checkedAt:now-8*86400000}]},now).size,0);
+    assert.equal(e.cleanIdentityCache({profiles:[{...p,checkedAt:now+1}]},now).size,0);
+    assert.equal(e.cleanIdentityCache({profiles:[{...p,sourceUrl:'https://evil.example/'}]},now).size,0);
+    assert.equal(e.cleanIdentityCache({profiles:[p,{...p,legalName:'Other Ltd'}]},now).size,0);
+    const lead={number:p.number,claimedLegalName:'Example UK Ltd'};
+    const header='Organisation Name,Town/City,County,Type & Rating,Route\n';
+    e.installIndex(e.buildIndex(header+'Example UK Ltd,London,,Worker (A rating),Skilled Worker'),'test');
+    assert.equal(e.currentIdentityResult(lead,p,'cache',false).result,'corroborated-entity-a-rated-candidate');
+    assert.equal(e.currentIdentityResult(lead,p,'cache',true).result,'agency-client-unconfirmed');
+    e.installIndex(e.buildIndex(header+'Example UK Ltd,London,,Worker (B rating),Skilled Worker'),'test');
+    assert.equal(e.currentIdentityResult(lead,p,'cache',false).result,'corroborated-entity-register-review');
+    e.installIndex(e.buildIndex(header+'Other Ltd,London,,Worker (A rating),Skilled Worker'),'test');
+    assert.equal(e.currentIdentityResult(lead,p,'cache',false).matches.length,0);
 });
