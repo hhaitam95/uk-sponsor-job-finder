@@ -8,7 +8,7 @@ const source = fs.readFileSync(path.join(__dirname, 'linkedin-sponsor-checker.us
 function engine() {
     const end = /\binit\(\);\s*\}\)\(\);\s*$/;
     assert.match(source, end);
-    return vm.runInNewContext(source.replace(end, 'return {buildIndex, installIndex, getSponsorStatus, companyProfile, applicationEvidence, cardJobId, collectEvidence, careersClaims, careersRegisterCandidates, permittedCareersUrl, parseCompanyProfile, hiringIdentityLeads, profileCorroboration, cleanIdentityCache, currentIdentityResult, disclosureKind, disclosureLinks, disclosureEvidence, disclosureNumberLead, disclosureProfileResult, detailComponentJobId, selectedJobHint, selectedProfileBinding, selectedApplyBinding, identityJobKey};\n})();'), { URL });
+    return vm.runInNewContext(source.replace(end, 'return {buildIndex, installIndex, getSponsorStatus, companyProfile, applicationEvidence, cardJobId, collectEvidence, careersClaims, careersRegisterCandidates, permittedCareersUrl, parseCompanyProfile, hiringIdentityLeads, profileCorroboration, cleanIdentityCache, currentIdentityResult, disclosureKind, disclosureLinks, disclosureEvidence, disclosureNumberLead, disclosureProfileResult, detailComponentJobId, selectedJobHint, selectedProfileBinding, selectedApplyBinding, identityJobKey, careersRelatedEntityLeads};\n})();'), { URL });
 }
 test('real register: documented brands, agency and uncertain identities', () => {
     const e = engine();
@@ -290,4 +290,30 @@ test('v1.4.6 reviewed recruitment brands preserve register candidates and avoid 
     assert.ok(e.getSponsorStatus('Oho Group').candidates.some(c=>c.skilledWorkerRatings.includes('Worker (A rating)')));
     assert.match(e.getSponsorStatus('Oho Group Consulting Limited').label,/EXACT REGISTER NAME/);
     for(const name of ['Arcus','Tempest Vane','DNS Info Ltd','Next Ventures Software','Intec Selective']) assert.doesNotMatch(e.getSponsorStatus(name).label,/RECRUITMENT AGENCY/);
+});
+
+
+test('v1.4.7 LSEG related license does not become an exact hiring entity match', () => {
+    const e=engine();
+    const header='Organisation Name,Town/City,County,Type & Rating,Route\n';
+    const parent='London Stock Exchange Group plc,London,London,Worker (A rating),Skilled Worker';
+    const data={jobPostingCount:1,claims:[{name:'London Stock Exchange Plc',field:'JobPosting.hiringOrganization.name',jobTitle:'Technical Account Manager (Analyst)'}]};
+    e.installIndex(e.buildIndex(header+parent),'test');
+    assert.equal(e.careersRegisterCandidates(data.claims)[0].matches.length,0);
+    const leads=e.careersRelatedEntityLeads('LSEG',data);
+    assert.equal(leads.length,1);
+    assert.equal(leads[0].name,'London Stock Exchange Group plc');
+    assert.equal(leads[0].matches[0].aRated,true);
+    assert.equal(leads[0].claimedHiringOrganization,'London Stock Exchange Plc');
+    assert.match(e.getSponsorStatus('LSEG').label,/RELATED ENTITY/);
+    assert.equal(e.careersRelatedEntityLeads('LSEG',{...data,jobPostingCount:2}).length,0);
+    assert.equal(e.careersRelatedEntityLeads('LSEG',{...data,claims:[...data.claims,{name:'Other Ltd',field:'JobPosting.hiringOrganization.legalName'}]}).length,0);
+    assert.equal(e.careersRelatedEntityLeads('LSEG',{...data,claims:[{name:'Other Ltd',field:'JobPosting.hiringOrganization.name'}]}).length,0);
+    assert.equal(e.careersRelatedEntityLeads('LSEG',{...data,claims:[{name:'London Stock Exchange Plc',field:'PageOrganization.name'}]}).length,0);
+    assert.equal(e.careersRelatedEntityLeads('Other',data).length,0);
+    assert.equal(e.careersRelatedEntityLeads('Clay',{...data,claims:[{name:'Clay',field:'JobPosting.hiringOrganization.name'}]}).length,0);
+    e.installIndex(e.buildIndex(header+parent.replace('A rating','B rating')),'test');
+    assert.equal(e.careersRelatedEntityLeads('LSEG',data)[0].matches[0].aRated,false);
+    e.installIndex(e.buildIndex(header+parent+'\nLondon Stock Exchange Group plc,London,London,Worker (B rating),Skilled Worker'),'test');
+    assert.equal(e.careersRelatedEntityLeads('LSEG',data)[0].matches[0].aRated,false);
 });

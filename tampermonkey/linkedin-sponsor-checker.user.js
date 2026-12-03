@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         UK Skilled Worker Sponsor Checker
 // @namespace    https://github.com/hhaitam95/uk-sponsor-job-finder
-// @version      1.4.6
+// @version      1.4.7
 // @description  Checks LinkedIn jobs against the UK Skilled Worker sponsor register.
 // @author       Haitam
 // @match        https://www.linkedin.com/jobs/*
@@ -321,6 +321,22 @@
     // Evidence is shipped with the userscript: no external lookup per card.
     // Documented brand relationships do NOT identify the vacancy's legal employer.
     const COMPANY_ALIASES = [
+    {
+    "brand": "LSEG",
+    "entities": [
+        "London Stock Exchange Group plc",
+        "London Stock Exchange plc"
+    ],
+    "confidence": "documented",
+    "note": "Official LSEG announcement identifies London Stock Exchange plc as a regulated subsidiary of London Stock Exchange Group plc. Separate company numbers 02075721 and 05369106. A group licence does not establish a subsidiary's entitlement or this vacancy's employer.",
+    "sources": [
+        "https://www.lseg.com/en/media-centre/press-releases/2020/lseg-announces-new-ceo-london-stock-exchange-plc",
+        "https://www.lseg.com/en/policies/website-terms-of-use",
+        "https://find-and-update.company-information.service.gov.uk/company/02075721",
+        "https://find-and-update.company-information.service.gov.uk/company/05369106"
+    ],
+    "reviewed": "2026-12-03"
+},
     {
         "brand": "HiBob",
         "entities": [
@@ -1253,7 +1269,7 @@
         }
         return {
             schemaVersion: 2,
-            scriptVersion: '1.4.6',
+            scriptVersion: '1.4.7',
             capturedAt: new Date().toISOString(),
             registerDate: CONFIG.registerDate,
             registerLoaded: !!sponsorIndex.size,
@@ -1374,6 +1390,28 @@
                     ambiguous:keys.size > 1 || ratings.length > 1 || e.towns.size > 1};
             })};
         });
+    }
+
+    // A documented group relationship is a separate discovery lead, never an
+    // exact hiring-entity match. Require a single structured hiring name to
+    // agree with a reviewed brand/entity; do not infer relationships from ATS host,
+    // publisher, loose aliases, a missing name, or conflicting postings.
+    function careersRelatedEntityLeads(brand, data) {
+        const entry = curatedIndex.get(normalizeCompany(brand));
+        if (entry?.confidence !== 'documented' || data?.jobPostingCount !== 1) return [];
+        const hiring = (data.claims || []).filter(c =>
+            c.field === 'JobPosting.hiringOrganization.name' ||
+            c.field === 'JobPosting.hiringOrganization.legalName');
+        const keys = new Set(hiring.map(c => legalKey(c.name)).filter(Boolean));
+        if (keys.size !== 1) return [];
+        const named = [...keys][0];
+        const allowed = new Set([entry.brand,...entry.entities].map(legalKey));
+        if (!allowed.has(named)) return [];
+        return careersRegisterCandidates(entry.entities.filter(n => legalKey(n) !== named)
+            .map(name => ({name,field:'DocumentedBrandRelationship',jobTitle:null})))
+            .map(c => ({...c,brand:entry.brand,claimedHiringOrganization:hiring[0].name,
+                sources:[...entry.sources],reviewed:entry.reviewed,
+                note:'Related entity only; not a match for the named hiring organization or proof of vacancy sponsorship.'}));
     }
 
     function permittedCareersUrl(value) {
@@ -1691,20 +1729,21 @@
         const key=identityJobKey(obs);
         const cached=cachedHiringIdentity(obs,key);
         if (cached) {
-            GM_setClipboard(JSON.stringify({scriptVersion:'1.4.6',selectedDetailObservation:obs,identity:cached},null,2),'text');
+            GM_setClipboard(JSON.stringify({scriptVersion:'1.4.7',selectedDetailObservation:obs,identity:cached},null,2),'text');
             alert('Cached identity evidence copied. No requests sent; sponsor register rechecked locally. Existing badges unchanged. Clear identity cache to force fresh evidence.');
             return;
         }
         if (!confirm('Inspect public careers page for '+company.name+' (job '+obs.jobIdHint+')?\n\n'+url.href+'\n\nConfirm this is the expected public careers site and job. Unbound observations are not cached by vacancy. Up to four anonymous GETs: careers, up to two explicitly linked same-origin legal disclosures, and one official Companies House profile. No redirects, login or applications. Results are candidates, not confirmed employers.')) return;
         removeJobEvidence(key);
         resolvingCareers = true;
-        const report = {scriptVersion:'1.4.6', observedAt:new Date().toISOString(), registerDate:CONFIG.registerDate,
+        const report = {scriptVersion:'1.4.7', observedAt:new Date().toISOString(), registerDate:CONFIG.registerDate,
             registerLoaded:!!sponsorIndex.size, selectedDetailObservation:obs, sourceUrl:url.href,
             status:'unverified', note:'User-selected page; company/job binding and legal hiring entity are not independently confirmed. No badge changes.'};
         try {
             const body = await fetchCareersPage(url);
             const data = careersClaims(body);
-            Object.assign(report,data,{registerCandidates:careersRegisterCandidates(data.claims)});
+            Object.assign(report,data,{registerCandidates:careersRegisterCandidates(data.claims),
+                relatedEntityLeads:careersRelatedEntityLeads(company.name,data)});
             report.companiesHouseLinks = data.companyNumbers.map(n => ({...n,url:'https://find-and-update.company-information.service.gov.uk/company/'+n.number}));
             report.status = data.claims.length || data.legalClues.length ? 'evidence-found' : 'no-evidence';
             report.identity = await verifyHiringIdentity(data,obs,key);
@@ -1718,7 +1757,9 @@
         const count = new Set([...(report.registerCandidates||[]),...(report.disclosures?.registerCandidates||[])]
             .flatMap(c=>c.matches.filter(m=>m.aRated).flatMap(m=>m.names))
             .concat((report.disclosures?.identity?.matches||[]).filter(m=>m.aRated).flatMap(m=>m.names))).size;
-        alert('Careers investigation: '+report.status+'\nA-rated name leads: '+count+' (not confirmed employers)\nIdentity check: '+(report.identity?.result || report.identity?.state || 'unavailable')+'\nDisclosure check: '+(report.disclosures?.identity?.state || report.disclosures?.numberLead?.state || 'not needed')+'\n'+(report.error ? report.error+'\n' : '')+'Evidence JSON copied to clipboard. Existing badges unchanged.');
+        const relatedCount = new Set((report.relatedEntityLeads||[])
+            .flatMap(c=>c.matches.filter(m=>m.aRated && !m.ambiguous).flatMap(m=>m.names))).size;
+        alert('Careers investigation: '+report.status+'\nA-rated name leads: '+count+' (not confirmed employers)\nDocumented A-rated related entities: '+relatedCount+' (not the named employer)\nIdentity check: '+(report.identity?.result || report.identity?.state || 'unavailable')+'\nDisclosure check: '+(report.disclosures?.identity?.state || report.disclosures?.numberLead?.state || 'not needed')+'\n'+(report.error ? report.error+'\n' : '')+'Evidence JSON copied to clipboard. Existing badges unchanged.');
     }
 
     function extractCompany(card) {
@@ -2069,7 +2110,7 @@
             </strong>
 
             <div id="uk-sponsor-version">
-                v1.4.6
+                v1.4.7
             </div>
 
             <div>
@@ -2256,7 +2297,7 @@
         loadRegister();
 
         log(
-            'UK Sponsor Checker v1.4.6 initialized.'
+            'UK Sponsor Checker v1.4.7 initialized.'
         );
     }
 
