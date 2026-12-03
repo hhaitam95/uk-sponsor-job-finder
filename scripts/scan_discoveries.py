@@ -17,7 +17,7 @@ from uk_sponsor_job_finder.discovery import (
 
 SUPPORTED_DISCOVERY_ATS = {
     "greenhouse", "lever", "ashby", "smartrecruiters",
-    "teamtailor", "recruitee", "workable",
+    "teamtailor", "recruitee", "workable", "workday",
 }
 
 CAVEAT = (
@@ -59,6 +59,7 @@ def source_queue(candidates, configured):
                 "ats": ats, "careers_url": url,
                 "discovery_confidence": candidate.get("confidence", "medium"),
                 "confidence_score": score,
+                "region": "eu" if parsed.hostname == "jobs.eu.lever.co" else "global",
             }
             previous = sources.get(key)
             if previous is None or previous["confidence_score"] < score:
