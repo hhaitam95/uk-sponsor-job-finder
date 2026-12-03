@@ -280,11 +280,11 @@ test('v1.4.5 unbound Apply observations cannot read or write vacancy cache', () 
 
 test('v1.4.6 reviewed recruitment brands preserve register candidates and avoid substring expansion', () => {
     const e=engine();
-    const csv='Organisation Name,Town/City,County,Type & Rating,Route\\nOho Group Limited,London,,Worker (A rating),Skilled Worker\\nOho Group Consulting Limited,London,,Worker (A rating),Skilled Worker'.replaceAll('\\\\n','\\n');
+    const csv=['Organisation Name,Town/City,County,Type & Rating,Route','Oho Group Limited,London,,Worker (A rating),Skilled Worker','Oho Group Consulting Limited,London,,Worker (A rating),Skilled Worker'].join('\n');
     e.installIndex(e.buildIndex(csv),'test');
     for (const [name,source] of [["Oho Group","https://www.oho.co.uk/about-us/"],["Intec Select","https://select.group/intec-select/"],["Mondrian Alpha","https://www.mondrian-alpha.com/privacy"],["Next Ventures","https://next-ventures.com/about-us/"],["Arcus Search","https://arcussearch.com/about/"],["Tempest Vane Partners","https://www.tempestvanepartners.com/home"]]) {
         const result=e.getSponsorStatus(name);
-        assert.equal(result.label,'RECRUITMENT AGENCY · CHECK CLIENT');
+        assert.match(result.label,/ · RECRUITMENT AGENCY · CHECK CLIENT$/);
         assert.ok(result.detail.includes(source));
     }
     assert.ok(e.getSponsorStatus('Oho Group').candidates.some(c=>c.skilledWorkerRatings.includes('Worker (A rating)')));
@@ -395,4 +395,42 @@ test('v1.4.9 normalized discovery is one-way, bounded and never legal identity',
     assert.match(e.getSponsorStatus('Clear Score Technology Limited').label,/EXACT REGISTER NAME/);
     e.installIndex(e.buildIndex(header+row('Clear Score Technology Limited','Worker (B rating)')),'test');
     assert.doesNotMatch(e.getSponsorStatus('ClearScore').label,/POSSIBLE A-RATED|LIKELY A-RATED|EXACT REGISTER NAME/);
+});
+
+
+test('v1.4.10 sponsor result survives recruitment warnings for every register outcome', () => {
+    const e=engine();
+    const header='Organisation Name,Town/City,County,Type & Rating,Route\n';
+    const row=(name,rating='Worker (A rating)',route='Skilled Worker')=>[name,'London','',rating,route].join(',');
+    const csv=header+[
+        row('La Fosse Associates Ltd'),row('Oho Group Limited'),
+        row('Intec Select'),row('Next Ventures','Worker (B rating)'),
+        row('Arcus Search','Worker (A rating)','Global Business Mobility: Senior or Specialist Worker'),
+        row('Tempest Vane Partners'),row('Tempest Vane Partners','Worker (B rating)'),
+        row('Hanson Lee Consulting Ltd'),row('Hanson Lee Services Ltd'),
+        row('Ordinary Company Ltd')
+    ].join('\n');
+    e.installIndex(e.buildIndex(csv),'test');
+    for(const [name,expected] of [
+        ['La Fosse','A-RATED RELATED ENTITY: La Fosse Associates Ltd'],
+        ['La Fosse Associates Ltd','EXACT REGISTER NAME'],
+        ['Oho Group','LIKELY A-RATED'],
+        ['Intec Select','EXACT REGISTER NAME'],
+        ['Next Ventures','NOT A-RATED'],
+        ['Arcus Search','OTHER ROUTE ONLY'],
+        ['Tempest Vane Partners','CONFLICTING SKILLED WORKER RATINGS'],
+        ['Hanson Lee','POSSIBLE A-RATED'],
+        ['Opto Talent','UNRESOLVED']
+    ]) {
+        const r=e.getSponsorStatus(name);
+        assert.ok(r.label.includes(expected),name+': '+r.label);
+        assert.match(r.label,/ · RECRUITMENT AGENCY · CHECK CLIENT$/);
+        assert.match(r.detail,/internal hire or a client placement/);
+    }
+    assert.equal(e.getSponsorStatus('Ordinary Company Ltd').label,'✓ A-RATED · EXACT REGISTER NAME');
+    assert.doesNotMatch(e.getSponsorStatus('La Fosse Consulting').label,/RECRUITMENT AGENCY/);
+    e.installIndex(e.buildIndex(header+row('La Fosse Associates Ltd','Worker (B rating)')),'test');
+    const changed=e.getSponsorStatus('La Fosse');
+    assert.match(changed.label,/NO A-RATED SKILLED WORKER/);
+    assert.match(changed.label,/RECRUITMENT AGENCY/);
 });
