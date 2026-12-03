@@ -9,7 +9,6 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import os
 import threading
 from concurrent.futures import ThreadPoolExecutor
 import re
@@ -96,25 +95,6 @@ def free_search(query: str) -> list[dict[str, str]]:
     with urlopen(request, timeout=30) as response:
         payload = response.read()
     return parse_rss_results(payload)
-
-
-def brave_search(query: str) -> list[dict[str, str]]:
-    key = os.environ.get("BRAVE_SEARCH_API_KEY")
-    if not key:
-        raise ValueError("BRAVE_SEARCH_API_KEY is required for Brave discovery")
-    params = urlencode({"q": query, "country": "GB", "search_lang": "en", "count": 10})
-    request = Request(
-        f"https://api.search.brave.com/res/v1/web/search?{params}",
-        headers={"X-Subscription-Token": key, "Accept": "application/json", "User-Agent": USER_AGENT},
-    )
-    with urlopen(request, timeout=30) as response:
-        payload = json.load(response)
-    if not isinstance(payload.get("web"), dict):
-        return []
-    return [
-        {"title": item.get("title", ""), "url": item["url"], "snippet": item.get("description", "")}
-        for item in payload["web"].get("results", []) if item.get("url")
-    ]
 
 
 def write_json_atomic(path: Path, value) -> None:
@@ -432,7 +412,6 @@ def discover_register(
     limit: int = 25,
     recheck_days: int = 30,
     refresh: bool = False,
-    provider: str = "rss",
     workers: int = 4,
     requests_per_second: float = 0.5,
 ) -> tuple[int, int]:
@@ -448,13 +427,11 @@ def discover_register(
     sponsors = filter_sponsor_rows(all_rows)
     pending = []
     seen = set()
-    if provider not in {"rss", "brave"} or not 1 <= workers <= 32:
-        raise ValueError("Invalid provider or worker count")
-    if provider == "brave" and not os.environ.get("BRAVE_SEARCH_API_KEY"):
-        raise ValueError("BRAVE_SEARCH_API_KEY is required for Brave discovery")
+    if not 1 <= workers <= 32:
+        raise ValueError("Invalid worker count")
     # Never increase concurrency against the unsupported public RSS endpoint.
-    pacer = RequestPacer(min(requests_per_second, 0.5) if provider == "rss" else requests_per_second)
-    search = free_search if provider == "rss" else brave_search
+    pacer = RequestPacer(min(requests_per_second, 0.5))
+    search = free_search
     halted = threading.Event()
     priority_metadata = {}
     priority_path = Path("data/priority_sponsors.csv")
@@ -534,7 +511,7 @@ def discover_register(
                     record.pop("retry_after", None)
                     record.pop("search_error", None)
                     record["search_query"] = query
-                    record["search_provider"] = "Brave Search API" if provider == "brave" else "Bing RSS"
+                    record["search_provider"] = "Bing RSS"
                     record.update(priority_metadata.get(key, {}))
                     checked[key] = record
                     print(f"[{record['status']}] {name}")
@@ -572,7 +549,6 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--recheck-days", type=int, default=30)
     parser.add_argument("--refresh", action="store_true")
-    parser.add_argument("--provider", choices=("rss", "brave"), default="rss")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--requests-per-second", type=float, default=0.5)
     args = parser.parse_args()
@@ -583,7 +559,6 @@ def main() -> int:
         limit=args.limit,
         recheck_days=args.recheck_days,
         refresh=args.refresh,
-        provider=args.provider,
         workers=args.workers,
         requests_per_second=args.requests_per_second,
     )
