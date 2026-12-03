@@ -14,12 +14,12 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlencode, urlsplit, unquote
+from urllib.parse import urlencode, urlsplit, unquote, parse_qsl
 from urllib.request import Request, urlopen
 
 from .bulk_discovery import legal_key, valid_key
-from .discovery import detect_ats, normalise, parse_date, write_json_atomic, RequestPacer
-from .jobs import fetch_source_jobs, _jsonld_jobs, _JsonLdExtractor, _walk_jsonld, strip_html
+from .discovery import detect_ats, normalise, parse_date, write_json_atomic
+from .jobs import fetch_source_jobs, _JsonLdExtractor, _walk_jsonld, strip_html
 from .matching import load_profile, rank_jobs
 from .public_web import fetch_public_page
 from .sponsors import read_register, filter_sponsor_rows
@@ -150,7 +150,9 @@ def canonical(url):
         path = re.sub(r"^/[a-z]{2}-[a-z]{2}/", "/", path, flags=re.I)
     if host == "boards.greenhouse.io":
         host = "job-boards.greenhouse.io"
-    return host, path
+    # A query-only job identifier must not be collapsed into another vacancy.
+    identity = tuple(sorted((k.casefold(), v) for k, v in parse_qsl(p.query) if k.casefold() in {"jobid", "job_id", "gh_jid", "id", "job", "reqid", "requisitionid", "postingid"}))
+    return host, path, identity
 
 
 def same_job(url, other):
@@ -226,9 +228,11 @@ def explicit_open_page(job, html, url, now):
             original_company = text(item.get("hiringOrganization"))
             if original_company and legal_key(original_company) != legal_key(job["company"]):
                 continue
-            result = dict(job, url=url, availability_evidence="Matching employer job page and application evidence")
+            result = dict(job, url=url, date_posted="", posting_date_evidence="",
+                          availability_evidence="Matching employer job page and application evidence")
             if item.get("datePosted"):
                 result["date_posted"] = str(item["datePosted"])
+                result["posting_date_evidence"] = "Employer JobPosting datePosted"
             if item.get("validThrough"):
                 result["valid_through"] = str(item["validThrough"])
             location = location_text(item.get("jobLocation"))
@@ -247,12 +251,14 @@ def validate(job, board_jobs, now):
                     continue
                 result = dict(job, location=item.get("location") or job["location"],
                               availability_evidence="Present in current employer ATS listings",
-                              source_url=source["careers_url"], ats=source["ats"])
+                              source_url=source["careers_url"], ats=source["ats"],
+                              date_posted="", posting_date_evidence="")
                 # Only use known creation dates. Greenhouse updated_at is NOT posted_at.
                 if source["ats"] in {"ashby", "lever", "recruitee", "workable", "smartrecruiters", "teamtailor"} and item.get("date_posted"):
                     posted = timestamp(item["date_posted"])
                     if posted:
                         result["date_posted"] = posted.isoformat()
+                        result["posting_date_evidence"] = "Employer ATS publication/creation date"
                 if item.get("description"):
                     result["description"] = item["description"]
                 return result
@@ -298,6 +304,8 @@ def discover():
 
 
 def run(register, profile_path, configured_path, output_path, summary_path, *, max_checks=100):
+    if not 1 <= max_checks <= 200:
+        raise ValueError("max_checks must be 1..200")
     started = time.monotonic()
     now = utcnow()
     configured = json.loads(Path(configured_path).read_text()).get("sources", [])
@@ -307,18 +315,22 @@ def run(register, profile_path, configured_path, output_path, summary_path, *, m
     previous = json.loads(output.read_text()) if output.exists() else []
     raw, errors = discover()
     leads = {}
-    for item in [*previous, *(decode_row(row) for row in raw)]:
+    prior_by_url = {canonical(j["url"]): j for j in previous if public_job_url(j.get("url", ""))}
+    for item in [*(decode_row(row) for row in raw), *previous]:
         if not item or not fresh(item, now):
             continue
         match = employer_match(item["company"], index)
         if not match:
             continue
-        if not rank_jobs([item], profile):
+        if not public_job_url(item.get("url", "")) or not rank_jobs([item], profile):
             continue
         key = canonical(item["url"])
         if key in leads:
             continue
-        item = dict(item, sponsor_name=match[0], sponsor_match_method=match[1])
+        prior = prior_by_url.get(key, {})
+        item = dict(item, sponsor_name=match[0], sponsor_match_method=match[1],
+                    first_seen_at=prior.get("first_seen_at") or now.isoformat(),
+                    source_reported_date=item.get("source_reported_date") or item.get("date_posted", ""))
         leads[key] = item
     # Prefer newest known posting dates, never use discovery dates as posting dates.
     ordered = sorted(leads.values(), key=lambda j: timestamp(j.get("date_posted")) or datetime.min.replace(tzinfo=timezone.utc), reverse=True)[:max_checks]
@@ -332,8 +344,10 @@ def run(register, profile_path, configured_path, output_path, summary_path, *, m
             return source["careers_url"], fetch_source_jobs(source)
         except Exception:
             return source["careers_url"], None
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        boards = dict(pool.map(board_fetch, sources.values()))
+    # Avoid an expensive whole-board Workday query in the fast lane. Verify its
+    # individual posting page instead; if inconclusive, hide it.
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        boards = dict(pool.map(board_fetch, [s for s in sources.values() if s["ats"] != "workday"]))
     def verify(job):
         source = source_for(job)
         try:
@@ -341,12 +355,13 @@ def run(register, profile_path, configured_path, output_path, summary_path, *, m
         except Exception:
             return None
     verified = []
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=12) as pool:
         for result in pool.map(verify, ordered):
             if not result or not fresh(result, now):
                 continue
             result.update(last_verified_at=utcnow().isoformat(), scan_status="current",
                           source_type="job_first", first_seen_at=result.get("first_seen_at") or now.isoformat(),
+                          verified_until=(utcnow() + timedelta(hours=2)).isoformat(),
                           sponsorship_caveat="Employer name matched to London sponsor register; vacancy-specific sponsorship not confirmed.")
             ranked = rank_jobs([result], profile)
             if ranked:
