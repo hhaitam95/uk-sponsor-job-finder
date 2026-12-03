@@ -314,3 +314,9 @@ The optional slow directory workflow is now manual-only.
 ### Expanded free source coverage
 
 The fast scanner also uses the daily [Open Jobs Data](https://github.com/ConorsCode/open-jobs-data) snapshot as discovery input. It filters the CSV locally, caches only relevant leads for six hours and independently verifies them against current employer listings. Snapshot age is never treated as proof of availability or a confirmed original posting date. The scanner rechecks productive employer boards and rotates 12 additional unique, conservative directory matches each 15-minute run. It does not poll all 842 candidates every 15 minutes. All source errors are recorded in the scan summary. The website supports 24-hour and 7-day posting filters, plus undated or all recently verified roles.
+
+## LinkedIn Tampermonkey sponsor checker
+
+Install the [userscript](tampermonkey/linkedin-sponsor-checker.user.js) in Tampermonkey. See [project handover](tampermonkey/PROJECT_CONTEXT.md) for the separate LinkedIn workflow. v1.4.9 uses the full pinned UK register locally, conservative indexed name discovery (possible leads only), documented group links and recruitment warnings. Exact register names and group relationships do not prove the vacancy employer or sponsorship. No additional per-card network calls or paid APIs.
+
+Run `node --test tampermonkey/matching.test.cjs` and `node tampermonkey/benchmark.cjs` from the repository root. [v1.4.9 development benchmark](tampermonkey/benchmark-v1.4.9-2026-12-03.json) recovered 10/10 reviewed leads and 5/5 recruitment warnings; this is not an independent accuracy estimate. 8 unadjudicated leads became unresolved after removal of reverse-prefix matching; see the report and handover for follow-up. Browser integration and independent holdout validation remain pending.
