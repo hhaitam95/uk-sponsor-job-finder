@@ -1,0 +1,1312 @@
+{
+  "schemaVersion": 1,
+  "scriptVersion": "1.4.2",
+  "registerDate": "2026-12-02",
+  "capturedAt": [
+    "2026-12-03T17:52:00.793Z",
+    "2026-12-03T17:52:15.831Z",
+    "2026-12-03T17:52:30.573Z",
+    "2026-12-03T17:52:43.060Z",
+    "2026-12-03T17:53:05.822Z",
+    "2026-12-03T17:53:22.083Z",
+    "2026-12-03T17:53:38.842Z",
+    "2026-12-03T17:53:58.394Z"
+  ],
+  "notes": "Condensed manual transcription of eight user-provided schema-1 exports: job ID, exact displayed company, observed category and page only; exact label text/candidate names not retained. All card profiles were null, ambiguity false. Selected detail observations remain unbound. Not ground truth and not a v1.4.5 validation. Keep as development data; no claim of precision/recall. No new HTML or tracking parameters.",
+  "kindLegend": {
+    "A": "recruitment agency",
+    "R": "A-rated related entity",
+    "U": "unresolved",
+    "P": "possible A-rated",
+    "L": "likely A-rated",
+    "E": "exact A-rated register name",
+    "N": "match candidates, no A-rated Skilled Worker"
+  },
+  "rows": [
+    {
+      "jobId": "4497682108",
+      "company": "Hanson Lee",
+      "kind": "A",
+      "page": 1
+    },
+    {
+      "jobId": "4474530302",
+      "company": "Iru",
+      "kind": "R",
+      "page": 1
+    },
+    {
+      "jobId": "4494929691",
+      "company": "Insycle",
+      "kind": "U",
+      "page": 1
+    },
+    {
+      "jobId": "4480770762",
+      "company": "Omnea",
+      "kind": "R",
+      "page": 1
+    },
+    {
+      "jobId": "4483693002",
+      "company": "Intapp",
+      "kind": "R",
+      "page": 1
+    },
+    {
+      "jobId": "4495506764",
+      "company": "Global Payments Inc.",
+      "kind": "R",
+      "page": 1
+    },
+    {
+      "jobId": "4494819920",
+      "company": "Miller Maxwell Ltd",
+      "kind": "A",
+      "page": 1
+    },
+    {
+      "jobId": "4498142285",
+      "company": "Jumpstart",
+      "kind": "P",
+      "page": 1
+    },
+    {
+      "jobId": "4465822417",
+      "company": "Dassault Systèmes",
+      "kind": "R",
+      "page": 1
+    },
+    {
+      "jobId": "4464246306",
+      "company": "Medidata Solutions",
+      "kind": "R",
+      "page": 1
+    },
+    {
+      "jobId": "4492674406",
+      "company": "Profound",
+      "kind": "P",
+      "page": 1
+    },
+    {
+      "jobId": "4475082410",
+      "company": "Factory",
+      "kind": "P",
+      "page": 1
+    },
+    {
+      "jobId": "4493425501",
+      "company": "Molo",
+      "kind": "P",
+      "page": 1
+    },
+    {
+      "jobId": "4495540338",
+      "company": "British Transport Police",
+      "kind": "U",
+      "page": 1
+    },
+    {
+      "jobId": "4489636647",
+      "company": "Maze Executive - investment banking, finance & accountancy recruitment experts with a difference",
+      "kind": "A",
+      "page": 1
+    },
+    {
+      "jobId": "4482221268",
+      "company": "JAGGAER",
+      "kind": "R",
+      "page": 1
+    },
+    {
+      "jobId": "4490361095",
+      "company": "Global Relay",
+      "kind": "L",
+      "page": 1
+    },
+    {
+      "jobId": "4496766981",
+      "company": "Investigo",
+      "kind": "A",
+      "page": 1
+    },
+    {
+      "jobId": "4497803633",
+      "company": "UK National Audit Office",
+      "kind": "R",
+      "page": 1
+    },
+    {
+      "jobId": "4495516814",
+      "company": "SS&C Technologies",
+      "kind": "P",
+      "page": 1
+    },
+    {
+      "jobId": "4497621766",
+      "company": "EVEREC",
+      "kind": "A",
+      "page": 1
+    },
+    {
+      "jobId": "4492531080",
+      "company": "Magnite",
+      "kind": "R",
+      "page": 1
+    },
+    {
+      "jobId": "4496740154",
+      "company": "Saffery",
+      "kind": "L",
+      "page": 1
+    },
+    {
+      "jobId": "4494194334",
+      "company": "Attentive",
+      "kind": "P",
+      "page": 1
+    },
+    {
+      "jobId": "4485824041",
+      "company": "CMC Markets",
+      "kind": "L",
+      "page": 1
+    },
+    {
+      "jobId": "4479063531",
+      "company": "Dassault Systèmes",
+      "kind": "R",
+      "page": 2
+    },
+    {
+      "jobId": "4487839097",
+      "company": "Universal Music Group",
+      "kind": "P",
+      "page": 2
+    },
+    {
+      "jobId": "4494822636",
+      "company": "Sword Group",
+      "kind": "P",
+      "page": 2
+    },
+    {
+      "jobId": "4417609859",
+      "company": "Quant Capital",
+      "kind": "A",
+      "page": 2
+    },
+    {
+      "jobId": "4496911726",
+      "company": "La Fosse",
+      "kind": "A",
+      "page": 2
+    },
+    {
+      "jobId": "4492177036",
+      "company": "Brightsmith",
+      "kind": "P",
+      "page": 2
+    },
+    {
+      "jobId": "4498156590",
+      "company": "Paragon Alpha - Hedge Fund Talent Business",
+      "kind": "U",
+      "page": 2
+    },
+    {
+      "jobId": "4490129426",
+      "company": "Stanford Black Limited",
+      "kind": "U",
+      "page": 2
+    },
+    {
+      "jobId": "4494634892",
+      "company": "Selby Jennings",
+      "kind": "A",
+      "page": 2
+    },
+    {
+      "jobId": "4480983433",
+      "company": "PTC",
+      "kind": "R",
+      "page": 2
+    },
+    {
+      "jobId": "4486507672",
+      "company": "NexGen Cloud",
+      "kind": "U",
+      "page": 2
+    },
+    {
+      "jobId": "4489263392",
+      "company": "Insight Global",
+      "kind": "L",
+      "page": 2
+    },
+    {
+      "jobId": "4496977734",
+      "company": "Addition",
+      "kind": "U",
+      "page": 2
+    },
+    {
+      "jobId": "4468784619",
+      "company": "ExtraHop",
+      "kind": "P",
+      "page": 2
+    },
+    {
+      "jobId": "4490398872",
+      "company": "Kobalt Music",
+      "kind": "R",
+      "page": 2
+    },
+    {
+      "jobId": "4485797241",
+      "company": "Clay",
+      "kind": "P",
+      "page": 2
+    },
+    {
+      "jobId": "4495510404",
+      "company": "HiBob",
+      "kind": "R",
+      "page": 2
+    },
+    {
+      "jobId": "4496716483",
+      "company": "Reiss",
+      "kind": "P",
+      "page": 2
+    },
+    {
+      "jobId": "4494641526",
+      "company": "Client Server",
+      "kind": "U",
+      "page": 2
+    },
+    {
+      "jobId": "4487008255",
+      "company": "Coinbase",
+      "kind": "R",
+      "page": 2
+    },
+    {
+      "jobId": "4471977813",
+      "company": "Talan",
+      "kind": "P",
+      "page": 2
+    },
+    {
+      "jobId": "4491923823",
+      "company": "Saragossa",
+      "kind": "L",
+      "page": 2
+    },
+    {
+      "jobId": "4492576184",
+      "company": "DGH Recruitment",
+      "kind": "A",
+      "page": 2
+    },
+    {
+      "jobId": "4498150103",
+      "company": "Clay",
+      "kind": "P",
+      "page": 2
+    },
+    {
+      "jobId": "4490481365",
+      "company": "William Blair",
+      "kind": "R",
+      "page": 2
+    },
+    {
+      "jobId": "4492867186",
+      "company": "Insycle",
+      "kind": "U",
+      "page": 3
+    },
+    {
+      "jobId": "4468585732",
+      "company": "Saragossa",
+      "kind": "L",
+      "page": 3
+    },
+    {
+      "jobId": "4346342807",
+      "company": "Thought Machine",
+      "kind": "P",
+      "page": 3
+    },
+    {
+      "jobId": "4474332733",
+      "company": "Spacelabs Healthcare",
+      "kind": "U",
+      "page": 3
+    },
+    {
+      "jobId": "4486922617",
+      "company": "Canoe Intelligence",
+      "kind": "U",
+      "page": 3
+    },
+    {
+      "jobId": "4487506834",
+      "company": "Formula 1",
+      "kind": "U",
+      "page": 3
+    },
+    {
+      "jobId": "4392295086",
+      "company": "Quant Capital",
+      "kind": "A",
+      "page": 3
+    },
+    {
+      "jobId": "4488154836",
+      "company": "The Depository Trust & Clearing Corporation (DTCC)",
+      "kind": "U",
+      "page": 3
+    },
+    {
+      "jobId": "4496913508",
+      "company": "Bending Spoons",
+      "kind": "P",
+      "page": 3
+    },
+    {
+      "jobId": "4488138434",
+      "company": "limitless",
+      "kind": "P",
+      "page": 3
+    },
+    {
+      "jobId": "4457693236",
+      "company": "Serval",
+      "kind": "U",
+      "page": 3
+    },
+    {
+      "jobId": "4494881437",
+      "company": "Atech Cloud",
+      "kind": "U",
+      "page": 3
+    },
+    {
+      "jobId": "4476573815",
+      "company": "JPMorganChase",
+      "kind": "U",
+      "page": 3
+    },
+    {
+      "jobId": "4495815021",
+      "company": "HiBob",
+      "kind": "R",
+      "page": 3
+    },
+    {
+      "jobId": "4495438333",
+      "company": "Onnec",
+      "kind": "P",
+      "page": 3
+    },
+    {
+      "jobId": "4495644220",
+      "company": "Martin Veasey Talent Solutions",
+      "kind": "U",
+      "page": 3
+    },
+    {
+      "jobId": "4498145253",
+      "company": "Jumpstart",
+      "kind": "P",
+      "page": 3
+    },
+    {
+      "jobId": "4439834564",
+      "company": "Objectway",
+      "kind": "L",
+      "page": 3
+    },
+    {
+      "jobId": "4495497043",
+      "company": "Light",
+      "kind": "P",
+      "page": 3
+    },
+    {
+      "jobId": "4487487794",
+      "company": "Stott and May",
+      "kind": "P",
+      "page": 3
+    },
+    {
+      "jobId": "4497646716",
+      "company": "Tempest Vane Partners",
+      "kind": "U",
+      "page": 3
+    },
+    {
+      "jobId": "4463509564",
+      "company": "Savills",
+      "kind": "L",
+      "page": 3
+    },
+    {
+      "jobId": "4494123816",
+      "company": "Verisk",
+      "kind": "P",
+      "page": 3
+    },
+    {
+      "jobId": "4491823739",
+      "company": "BGC Group",
+      "kind": "U",
+      "page": 3
+    },
+    {
+      "jobId": "4487840095",
+      "company": "Universal Music Group UK",
+      "kind": "U",
+      "page": 3
+    },
+    {
+      "jobId": "4454802317",
+      "company": "Isomorphic Labs",
+      "kind": "L",
+      "page": 4
+    },
+    {
+      "jobId": "4496569451",
+      "company": "QuantumLoopAi",
+      "kind": "U",
+      "page": 4
+    },
+    {
+      "jobId": "4491363202",
+      "company": "Retool",
+      "kind": "L",
+      "page": 4
+    },
+    {
+      "jobId": "4495419377",
+      "company": "Shieldpay",
+      "kind": "L",
+      "page": 4
+    },
+    {
+      "jobId": "4481206709",
+      "company": "Norton Rose Fulbright",
+      "kind": "L",
+      "page": 4
+    },
+    {
+      "jobId": "4482740419",
+      "company": "Canonical",
+      "kind": "L",
+      "page": 4
+    },
+    {
+      "jobId": "4495841847",
+      "company": "SailGP",
+      "kind": "U",
+      "page": 4
+    },
+    {
+      "jobId": "4494604791",
+      "company": "Charles Russell Speechlys",
+      "kind": "L",
+      "page": 4
+    },
+    {
+      "jobId": "4495994335",
+      "company": "Monzo",
+      "kind": "P",
+      "page": 4
+    },
+    {
+      "jobId": "4478819054",
+      "company": "Morae",
+      "kind": "P",
+      "page": 4
+    },
+    {
+      "jobId": "4416740104",
+      "company": "Lightning AI",
+      "kind": "U",
+      "page": 4
+    },
+    {
+      "jobId": "4495537558",
+      "company": "British Transport Police",
+      "kind": "U",
+      "page": 4
+    },
+    {
+      "jobId": "4494879370",
+      "company": "URBN (Urban Outfitters, Anthropologie Group, Free People & Nuuly)",
+      "kind": "U",
+      "page": 4
+    },
+    {
+      "jobId": "4482003796",
+      "company": "Vantor",
+      "kind": "P",
+      "page": 4
+    },
+    {
+      "jobId": "4453412596",
+      "company": "Meta",
+      "kind": "P",
+      "page": 4
+    },
+    {
+      "jobId": "4493427806",
+      "company": "Liquidnet",
+      "kind": "P",
+      "page": 4
+    },
+    {
+      "jobId": "4437603376",
+      "company": "Legora",
+      "kind": "U",
+      "page": 4
+    },
+    {
+      "jobId": "4491160037",
+      "company": "Foster + Partners",
+      "kind": "L",
+      "page": 4
+    },
+    {
+      "jobId": "4485363433",
+      "company": "ReliaQuest",
+      "kind": "L",
+      "page": 4
+    },
+    {
+      "jobId": "4487298659",
+      "company": "CBSbutler",
+      "kind": "U",
+      "page": 4
+    },
+    {
+      "jobId": "4494379444",
+      "company": "nimbus",
+      "kind": "P",
+      "page": 4
+    },
+    {
+      "jobId": "4488215596",
+      "company": "Eutelsat",
+      "kind": "L",
+      "page": 4
+    },
+    {
+      "jobId": "4493002737",
+      "company": "DVF Recruitment",
+      "kind": "U",
+      "page": 4
+    },
+    {
+      "jobId": "4492994286",
+      "company": "Amazon",
+      "kind": "P",
+      "page": 4
+    },
+    {
+      "jobId": "4468853934",
+      "company": "United Talent Agency",
+      "kind": "P",
+      "page": 4
+    },
+    {
+      "jobId": "4493693767",
+      "company": "Amazon",
+      "kind": "P",
+      "page": 5
+    },
+    {
+      "jobId": "4496937482",
+      "company": "Clover",
+      "kind": "P",
+      "page": 5
+    },
+    {
+      "jobId": "4494692871",
+      "company": "Tradeweb",
+      "kind": "P",
+      "page": 5
+    },
+    {
+      "jobId": "4483762487",
+      "company": "Fireworks AI",
+      "kind": "U",
+      "page": 5
+    },
+    {
+      "jobId": "4491391716",
+      "company": "Manolo Blahnik",
+      "kind": "P",
+      "page": 5
+    },
+    {
+      "jobId": "4492183208",
+      "company": "Latham & Watkins",
+      "kind": "P",
+      "page": 5
+    },
+    {
+      "jobId": "4488235717",
+      "company": "develop",
+      "kind": "P",
+      "page": 5
+    },
+    {
+      "jobId": "4487906407",
+      "company": "STS Digital Group",
+      "kind": "U",
+      "page": 5
+    },
+    {
+      "jobId": "4485609019",
+      "company": "ICE",
+      "kind": "U",
+      "page": 5
+    },
+    {
+      "jobId": "4491701547",
+      "company": "Jellycat",
+      "kind": "L",
+      "page": 5
+    },
+    {
+      "jobId": "4490654690",
+      "company": "Fiserv",
+      "kind": "P",
+      "page": 5
+    },
+    {
+      "jobId": "4482733658",
+      "company": "Canonical",
+      "kind": "L",
+      "page": 5
+    },
+    {
+      "jobId": "4495592450",
+      "company": "Cpl",
+      "kind": "U",
+      "page": 5
+    },
+    {
+      "jobId": "4491933731",
+      "company": "NET-A-PORTER",
+      "kind": "P",
+      "page": 5
+    },
+    {
+      "jobId": "4488843365",
+      "company": "Howden",
+      "kind": "P",
+      "page": 5
+    },
+    {
+      "jobId": "4494320620",
+      "company": "Bruin",
+      "kind": "U",
+      "page": 5
+    },
+    {
+      "jobId": "4482706268",
+      "company": "Xurrent",
+      "kind": "P",
+      "page": 5
+    },
+    {
+      "jobId": "4491703649",
+      "company": "Kingfisher plc",
+      "kind": "E",
+      "page": 5
+    },
+    {
+      "jobId": "4491145933",
+      "company": "Monsoon Accessorize",
+      "kind": "P",
+      "page": 5
+    },
+    {
+      "jobId": "4486955551",
+      "company": "Cegal",
+      "kind": "U",
+      "page": 5
+    },
+    {
+      "jobId": "4486767278",
+      "company": "BGC Group",
+      "kind": "U",
+      "page": 5
+    },
+    {
+      "jobId": "4493775980",
+      "company": "The Wendy's Company",
+      "kind": "U",
+      "page": 5
+    },
+    {
+      "jobId": "4490748824",
+      "company": "Duffel",
+      "kind": "P",
+      "page": 5
+    },
+    {
+      "jobId": "4492610426",
+      "company": "RM plc",
+      "kind": "U",
+      "page": 5
+    },
+    {
+      "jobId": "4494824576",
+      "company": "James Adams",
+      "kind": "U",
+      "page": 5
+    },
+    {
+      "jobId": "4486255466",
+      "company": "Fever",
+      "kind": "U",
+      "page": 6
+    },
+    {
+      "jobId": "4478710763",
+      "company": "Amazon",
+      "kind": "P",
+      "page": 6
+    },
+    {
+      "jobId": "4487259178",
+      "company": "Claranet",
+      "kind": "L",
+      "page": 6
+    },
+    {
+      "jobId": "4491502522",
+      "company": "SEFE Marketing & Trading Ltd",
+      "kind": "L",
+      "page": 6
+    },
+    {
+      "jobId": "4389926940",
+      "company": "Tower Research Capital",
+      "kind": "P",
+      "page": 6
+    },
+    {
+      "jobId": "4458703512",
+      "company": "Man Group",
+      "kind": "P",
+      "page": 6
+    },
+    {
+      "jobId": "4495054374",
+      "company": "Finova",
+      "kind": "E",
+      "page": 6
+    },
+    {
+      "jobId": "4401288835",
+      "company": "Quant Capital",
+      "kind": "A",
+      "page": 6
+    },
+    {
+      "jobId": "4478908120",
+      "company": "Clearwater Analytics",
+      "kind": "L",
+      "page": 6
+    },
+    {
+      "jobId": "4496750547",
+      "company": "Prevail Partners Limited",
+      "kind": "U",
+      "page": 6
+    },
+    {
+      "jobId": "4489264112",
+      "company": "Tyk",
+      "kind": "N",
+      "page": 6
+    },
+    {
+      "jobId": "4495992470",
+      "company": "Stagwell",
+      "kind": "P",
+      "page": 6
+    },
+    {
+      "jobId": "4496098655",
+      "company": "TipTopJob",
+      "kind": "U",
+      "page": 6
+    },
+    {
+      "jobId": "4491569442",
+      "company": "Project Recruit",
+      "kind": "U",
+      "page": 6
+    },
+    {
+      "jobId": "4399946875",
+      "company": "Duffel",
+      "kind": "P",
+      "page": 6
+    },
+    {
+      "jobId": "4489947255",
+      "company": "Selby Jennings",
+      "kind": "A",
+      "page": 6
+    },
+    {
+      "jobId": "4486231393",
+      "company": "Clarksons",
+      "kind": "L",
+      "page": 6
+    },
+    {
+      "jobId": "4494870203",
+      "company": "Methods",
+      "kind": "P",
+      "page": 6
+    },
+    {
+      "jobId": "4475453208",
+      "company": "Fox's Burton's Companies (FBC) UK",
+      "kind": "L",
+      "page": 6
+    },
+    {
+      "jobId": "4492106244",
+      "company": "Cantor Fitzgerald",
+      "kind": "U",
+      "page": 6
+    },
+    {
+      "jobId": "4494658786",
+      "company": "Charterhouse Group",
+      "kind": "P",
+      "page": 6
+    },
+    {
+      "jobId": "4497304504",
+      "company": "Arc",
+      "kind": "U",
+      "page": 6
+    },
+    {
+      "jobId": "4492384917",
+      "company": "ARC IT Recruitment",
+      "kind": "U",
+      "page": 6
+    },
+    {
+      "jobId": "4496978541",
+      "company": "Fitch Ratings",
+      "kind": "L",
+      "page": 6
+    },
+    {
+      "jobId": "4498146172",
+      "company": "Breed Staffing",
+      "kind": "U",
+      "page": 6
+    },
+    {
+      "jobId": "4461732261",
+      "company": "ICE",
+      "kind": "U",
+      "page": 7
+    },
+    {
+      "jobId": "4493692598",
+      "company": "Amazon",
+      "kind": "P",
+      "page": 7
+    },
+    {
+      "jobId": "4497306607",
+      "company": "Wipro",
+      "kind": "P",
+      "page": 7
+    },
+    {
+      "jobId": "4492160146",
+      "company": "Giacom",
+      "kind": "P",
+      "page": 7
+    },
+    {
+      "jobId": "4493629814",
+      "company": "Whitespace",
+      "kind": "U",
+      "page": 7
+    },
+    {
+      "jobId": "4489594886",
+      "company": "GE Vernova",
+      "kind": "P",
+      "page": 7
+    },
+    {
+      "jobId": "4494117910",
+      "company": "Opus 2",
+      "kind": "P",
+      "page": 7
+    },
+    {
+      "jobId": "4440980822",
+      "company": "Objectway",
+      "kind": "L",
+      "page": 7
+    },
+    {
+      "jobId": "4488635005",
+      "company": "CHAOS Industries",
+      "kind": "U",
+      "page": 7
+    },
+    {
+      "jobId": "4473044763",
+      "company": "DRW",
+      "kind": "U",
+      "page": 7
+    },
+    {
+      "jobId": "4483120681",
+      "company": "Canonical",
+      "kind": "L",
+      "page": 7
+    },
+    {
+      "jobId": "4491851532",
+      "company": "FMX",
+      "kind": "U",
+      "page": 7
+    },
+    {
+      "jobId": "4465517923",
+      "company": "Methods",
+      "kind": "P",
+      "page": 7
+    },
+    {
+      "jobId": "4469219775",
+      "company": "RIB Software",
+      "kind": "U",
+      "page": 7
+    },
+    {
+      "jobId": "4483132270",
+      "company": "Canonical",
+      "kind": "L",
+      "page": 7
+    },
+    {
+      "jobId": "4494165640",
+      "company": "Light & Wonder",
+      "kind": "U",
+      "page": 7
+    },
+    {
+      "jobId": "4494913897",
+      "company": "Ekco",
+      "kind": "P",
+      "page": 7
+    },
+    {
+      "jobId": "4495189137",
+      "company": "Tony Blair Institute for Global Change",
+      "kind": "P",
+      "page": 7
+    },
+    {
+      "jobId": "4447526624",
+      "company": "Motorola Solutions",
+      "kind": "L",
+      "page": 7
+    },
+    {
+      "jobId": "4491944755",
+      "company": "mthree",
+      "kind": "P",
+      "page": 7
+    },
+    {
+      "jobId": "4493842513",
+      "company": "Kennedy Pearce Consulting",
+      "kind": "U",
+      "page": 7
+    },
+    {
+      "jobId": "4496973923",
+      "company": "Fitch Ratings",
+      "kind": "L",
+      "page": 7
+    },
+    {
+      "jobId": "4490742175",
+      "company": "Anker Innovations",
+      "kind": "U",
+      "page": 7
+    },
+    {
+      "jobId": "4467063773",
+      "company": "Clarivate",
+      "kind": "P",
+      "page": 7
+    },
+    {
+      "jobId": "4490811758",
+      "company": "Boeing",
+      "kind": "P",
+      "page": 7
+    },
+    {
+      "jobId": "4485517401",
+      "company": "Sensor Tower",
+      "kind": "L",
+      "page": 8
+    },
+    {
+      "jobId": "4496360397",
+      "company": "Lloyds Banking Group",
+      "kind": "U",
+      "page": 8
+    },
+    {
+      "jobId": "4493902339",
+      "company": "Amazon",
+      "kind": "P",
+      "page": 8
+    },
+    {
+      "jobId": "4479111517",
+      "company": "CHAOS Industries",
+      "kind": "U",
+      "page": 8
+    },
+    {
+      "jobId": "4495821623",
+      "company": "MUFG",
+      "kind": "P",
+      "page": 8
+    },
+    {
+      "jobId": "4479339689",
+      "company": "La Fosse",
+      "kind": "A",
+      "page": 8
+    },
+    {
+      "jobId": "4489508007",
+      "company": "JUARA IT SOLUTIONS",
+      "kind": "U",
+      "page": 8
+    },
+    {
+      "jobId": "4494848790",
+      "company": "Quant Capital",
+      "kind": "A",
+      "page": 8
+    },
+    {
+      "jobId": "4481318584",
+      "company": "Humanoid",
+      "kind": "U",
+      "page": 8
+    },
+    {
+      "jobId": "4492982404",
+      "company": "Amazon",
+      "kind": "P",
+      "page": 8
+    },
+    {
+      "jobId": "4487056099",
+      "company": "Pinpoint",
+      "kind": "P",
+      "page": 8
+    },
+    {
+      "jobId": "4496916179",
+      "company": "Apexon",
+      "kind": "U",
+      "page": 8
+    },
+    {
+      "jobId": "4476787182",
+      "company": "Betway Global",
+      "kind": "U",
+      "page": 8
+    },
+    {
+      "jobId": "4493782868",
+      "company": "Tata Consultancy Services",
+      "kind": "E",
+      "page": 8
+    },
+    {
+      "jobId": "4494772535",
+      "company": "Arsenal Football Club",
+      "kind": "E",
+      "page": 8
+    },
+    {
+      "jobId": "4488181368",
+      "company": "Cegal Norway",
+      "kind": "U",
+      "page": 8
+    },
+    {
+      "jobId": "4420145611",
+      "company": "Hyperlayer",
+      "kind": "L",
+      "page": 8
+    },
+    {
+      "jobId": "4490475191",
+      "company": "Ultima",
+      "kind": "P",
+      "page": 8
+    },
+    {
+      "jobId": "4491800200",
+      "company": "Stripe",
+      "kind": "P",
+      "page": 8
+    },
+    {
+      "jobId": "4458630295",
+      "company": "OpenTable",
+      "kind": "P",
+      "page": 8
+    },
+    {
+      "jobId": "4495721150",
+      "company": "Infosys",
+      "kind": "P",
+      "page": 8
+    },
+    {
+      "jobId": "4494075183",
+      "company": "NoBlue2",
+      "kind": "L",
+      "page": 8
+    },
+    {
+      "jobId": "4473600885",
+      "company": "Crypto.com",
+      "kind": "U",
+      "page": 8
+    },
+    {
+      "jobId": "4451983139",
+      "company": "Atlas Technica",
+      "kind": "L",
+      "page": 8
+    },
+    {
+      "jobId": "4496313988",
+      "company": "Equiniti",
+      "kind": "L",
+      "page": 8
+    }
+  ],
+  "selectedDetailObservations": [
+    {
+      "page": 1,
+      "jobIdHint": "4497682108",
+      "company": "Hanson Lee",
+      "slug": "hanson-lee-ltd",
+      "applyUrl": null,
+      "binding": "unverified"
+    },
+    {
+      "page": 2,
+      "jobIdHint": "4479063531",
+      "company": "Dassault Systèmes",
+      "slug": "dassaultsystemes",
+      "applyUrl": "https://www.3ds.com/careers/jobs/technical-support-engineer-550349",
+      "binding": "unverified"
+    },
+    {
+      "page": 3,
+      "jobIdHint": "4492867186",
+      "company": "Insycle",
+      "slug": "insycle",
+      "applyUrl": "https://www.comeet.com/jobs/Insycle/D3.002/customer-success-engineer-united-kingdom/B8.57F",
+      "binding": "unverified"
+    },
+    {
+      "page": 4,
+      "jobIdHint": "4454802317",
+      "company": "Isomorphic Labs",
+      "slug": "isomorphic-labs",
+      "applyUrl": "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6144041004",
+      "binding": "unverified"
+    },
+    {
+      "page": 5,
+      "jobIdHint": "4493693767",
+      "company": "Amazon",
+      "slug": "amazon",
+      "applyUrl": "https://www.amazon.jobs/jobs/10602812/security-support-engineer-identity-and-access-management",
+      "binding": "unverified"
+    },
+    {
+      "page": 6,
+      "jobIdHint": "4486255466",
+      "company": "Fever",
+      "slug": "fever-up",
+      "applyUrl": null,
+      "binding": "unverified"
+    },
+    {
+      "page": 7,
+      "jobIdHint": "4461732261",
+      "company": "ICE",
+      "slug": "icemarkets",
+      "applyUrl": "https://careers.ice.com/jobs/13666",
+      "binding": "unverified"
+    },
+    {
+      "page": 8,
+      "jobIdHint": "4485517401",
+      "company": "Sensor Tower",
+      "slug": "sensor-tower",
+      "applyUrl": "https://jobs.ashbyhq.com/sensor-tower/ee3518ff-2e27-4b88-9662-411b7474806b/application",
+      "binding": "unverified"
+    }
+  ],
+  "stats": {
+    "rows": 200,
+    "distinctDisplayNames": 173,
+    "counts": {
+      "A": 14,
+      "R": 16,
+      "U": 62,
+      "P": 68,
+      "L": 35,
+      "E": 4,
+      "N": 1
+    },
+    "overlappingJobIds": 43,
+    "newJobIds": 157,
+    "overlappingDisplayNames": 47,
+    "combinedUniqueJobIds": 257,
+    "combinedDisplayNames": 215,
+    "conflicts": []
+  }
+}
