@@ -8,7 +8,7 @@ const source = fs.readFileSync(path.join(__dirname, 'linkedin-sponsor-checker.us
 function engine() {
     const end = /\binit\(\);\s*\}\)\(\);\s*$/;
     assert.match(source, end);
-    return vm.runInNewContext(source.replace(end, 'return {buildIndex, installIndex, getSponsorStatus};\n})();'));
+    return vm.runInNewContext(source.replace(end, 'return {buildIndex, installIndex, getSponsorStatus, companyProfile, applicationEvidence, cardJobId, collectEvidence};\n})();'), { URL });
 }
 test('real register: documented brands, agency and uncertain identities', () => {
     const e = engine();
@@ -57,4 +57,52 @@ test('evidence-backed sample relationships still resolve on the pinned register'
     for (const row of sample.rows.filter(r => r.review)) {
         assert.ok(e.getSponsorStatus(row.company).label.includes('RELATED ENTITY'), row.company);
     }
+});
+
+
+test('v1.4.1 HiBob redirect, canonical profile, ATS and URL safeguards', () => {
+    const e = engine();
+    const target = 'https://hibob-fa0ad69d0cb34a.careers.hibob.com/jobs/4c632b4d-d0c5-4794-913a-ab898560c0bd';
+    const p = e.companyProfile('https://www.linkedin.com/company/hibob/life/?trk=foo');
+    assert.equal(p.slug, 'hibob');
+    assert.equal(p.url, 'https://www.linkedin.com/company/hibob/');
+    assert.equal(e.companyProfile('https://linkedin.com.evil.example/company/hibob/'), null);
+    const a = e.applicationEvidence('https://www.linkedin.com/safety/go/?url=' + encodeURIComponent(target + '?tracking=secret') + '&mt=secret');
+    assert.equal(a.host, 'hibob-fa0ad69d0cb34a.careers.hibob.com');
+    assert.equal(a.url, target);
+    assert.equal(a.ats, null);
+    for (const [url, ats, account] of [
+        ['https://boards.greenhouse.io/acme/jobs/5','greenhouse','acme'],
+        ['https://jobs.lever.co/acme/abc','lever','acme'],
+        ['https://jobs.ashbyhq.com/acme/abc','ashby','acme'],
+        ['https://acme.wd3.myworkdayjobs.com/en-US/jobs/123','workday','acme'],
+        ['https://apply.workable.com/acme/j/123','workable','acme'],
+        ['https://jobs.smartrecruiters.com/acme/123','smartrecruiters','acme'],
+        ['https://jobs.lever.co.evil.example/acme',null,null],
+        ['https://boards.greenhouse.io/embed/job_app','greenhouse',null]
+    ]) {
+        const got = e.applicationEvidence(url);
+        assert.equal(got.ats, ats);
+        assert.equal(got.account, account);
+    }
+    for (const url of [null, '', 'javascript:alert(1)', 'http://acme.com', 'https://user:pass@acme.com',
+        'https://www.linkedin.com/safety/go/?url=https%3A%2F%2Fexample.com&url=https%3A%2F%2Fevil.com',
+        'https://www.linkedin.com/safety/go/?url=%2Fjobs%2Fview%2F123']) {
+        assert.equal(e.applicationEvidence(url), null);
+    }
+    const card = (key, links) => ({getAttribute: () => key, querySelectorAll: () => links.map(href => ({getAttribute: () => href}))});
+    assert.equal(e.cardJobId(card('job-card-component-ref-123',['/jobs/view/example-123/'])), '123');
+    assert.equal(e.cardJobId(card('job-card-component-ref-123',['/jobs/view/456/'])), null);
+});
+
+test('v1.4.1 HiBob is a documented affiliate, not a confirmed vacancy employer', () => {
+    const e = engine();
+    const header = 'Organisation Name,Town/City,County,Type & Rating,Route\n';
+    e.installIndex(e.buildIndex(header + 'Hi Bob (UK) Limited,London,,Worker (A rating),Skilled Worker'), 'test');
+    const result = e.getSponsorStatus('HiBob');
+    assert.equal(result.status, 'other');
+    assert.match(result.label, /RELATED ENTITY/);
+    assert.doesNotMatch(e.getSponsorStatus('HiBob Consulting Ltd').label, /RELATED ENTITY/);
+    e.installIndex(e.buildIndex(header + 'Hi Bob (UK) Limited,London,,Worker (A rating),Global Business Mobility: Senior or Specialist Worker'), 'test');
+    assert.doesNotMatch(e.getSponsorStatus('HiBob').label, /RELATED ENTITY/);
 });

@@ -4,7 +4,9 @@
 
 ## Source and installation
 
-The canonical installable file is [`linkedin-sponsor-checker.user.js`](linkedin-sponsor-checker.user.js). Current version: **v1.4.0**.
+The canonical installable file is [`linkedin-sponsor-checker.user.js`](linkedin-sponsor-checker.user.js). Current version: **v1.4.1**.
+
+For cross-chat continuity, read [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md) before making changes.
 
 To install or update:
 1. Open the userscript on GitHub and select Raw or Copy raw file.
@@ -19,7 +21,7 @@ Commit each subsequent change to the same file on main, bump the userscript vers
 Reuse the existing Home Office CSV at the repository root:
 `SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv`.
 
-Match Worker (A rating) and Skilled Worker entries, not Temporary Worker routes. A London vacancy can belong to an employer registered elsewhere in the UK. Preserve the existing userscript's actual filtering behavior during baseline import; review geographic scope separately. Display the register snapshot date and do not claim the snapshot is live.
+Match Worker (A rating) and Skilled Worker entries, not Temporary Worker routes. A London vacancy can belong to an employer registered elsewhere in the UK. The userscript indexes the full UK snapshot; job location filtering remains on LinkedIn. Display the register snapshot date and do not claim the snapshot is live.
 
 ## Matching accuracy roadmap
 
@@ -53,7 +55,7 @@ Recruitment-agency examples for regression tests: Hanson Lee, Miller Maxwell, Qu
 
 ## Acceptance checks
 
-- Re-run the same 50-card sample and log matches, unmatched cards, candidate entities, and reasons for changes.
+- Re-run the same 25-card development sample and log matches, unmatched cards, candidate entities, and reasons for changes.
 - Measure precision and recall only against independently labelled employer relationships, not the percentage of cards receiving a badge.
 - Include ambiguous and unrelated-name negative cases; ensure no unverified token match is promoted to a confirmed register match.
 - Verify CSV download, cache behavior, LinkedIn pagination and dynamic card updates; measure cold and warm lookup times.
@@ -71,3 +73,7 @@ node tampermonkey/benchmark.cjs
 ```
 
 The 25-card development sample is in `accuracy-sample.json`. Both saved HTML formats contain the same 25 job IDs, not two independent samples. This is a classification baseline and targeted regression set, not a precision/recall benchmark with independently identified legal employers. Six relationships were newly researched using official company pages, Companies House and SEC filings. The licence is checked against the pinned CSV, not assumed from the alias. Explicit legal-name differences are not promoted to likely matches; curated evidence uses the exact brand name, with conservative Ltd/Limited equivalence for register spelling; conflicting Skilled Worker ratings are flagged. No per-card requests or UI redesign. Next: collect 100–200 distinct employers including a held-out sample and verified legal hiring entities, then measure precision, recall and unresolved rate. Job-description analysis and register refresh automation remain pending.
+
+## v1.4.1 identity evidence collection
+
+After updating, open LinkedIn Jobs and let the register load. From the Tampermonkey extension menu, choose **Copy loaded job evidence (JSON)**, then paste into a local JSON file. Repeat across search terms/pages until 100–200 distinct employers are captured. Deduplicate job IDs and independently resolve employer identities; the observed label is not ground truth. The selected detail observation contains unbound company and application candidates plus an optional URL job-ID hint: verify the binding manually before merging into a sample. Export only reads loaded DOM, strips URL queries/fragments, and makes no requests or automatic applications. Review JSON before sharing; do not commit private data, tracking links, or raw authenticated HTML. ATS accounts and hostnames are discovery leads, not proof of identity. HiBob's independently documented UK affiliate is added to the existing alias engine; its licence depends on the loaded register and hiring entity remains unconfirmed. Live browser testing and the full real-register regression rerun are pending.

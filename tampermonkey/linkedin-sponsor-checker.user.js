@@ -2,13 +2,15 @@
 // ==UserScript==
 // @name         UK Skilled Worker Sponsor Checker
 // @namespace    https://github.com/hhaitam95/uk-sponsor-job-finder
-// @version      1.4.0
+// @version      1.4.1
 // @description  Checks LinkedIn jobs against the UK Skilled Worker sponsor register.
 // @author       Haitam
 // @match        https://www.linkedin.com/jobs/*
 // @grant        GM_xmlhttpRequest
 // @grant        GM_getValue
 // @grant        GM_setValue
+// @grant        GM_registerMenuCommand
+// @grant        GM_setClipboard
 // @connect      raw.githubusercontent.com
 // @run-at       document-idle
 // ==/UserScript==
@@ -317,6 +319,20 @@
     // Evidence is shipped with the userscript: no external lookup per card.
     // Documented brand relationships do NOT identify the vacancy's legal employer.
     const COMPANY_ALIASES = [
+    {
+        "brand": "HiBob",
+        "entities": [
+            "Hi Bob (UK) Limited"
+        ],
+        "confidence": "documented",
+        "note": "Official HiBob group affiliate and UK contracting entity; not proof of vacancy employer. LinkedIn profile slug hibob and careers host are discovery evidence only.",
+        "sources": [
+            "https://www.hibob.com/privacy/hibob-subsidiaries-and-sub-processors/",
+            "https://www.hibob.com/privacy/customer-subscription-terms/",
+            "https://find-and-update.company-information.service.gov.uk/company/10568577"
+        ],
+        "reviewed": "2026-12-03"
+    },
     {
         "brand": "Iru",
         "entities": [
@@ -1020,6 +1036,117 @@
     // LINKEDIN COMPANY EXTRACTION
     // ==========================================
 
+    function publicUrl(value, base = 'https://www.linkedin.com/') {
+        try {
+            if (typeof value !== 'string' || !value.trim()) return null;
+            const u = new URL(value, base);
+            if (u.protocol !== 'https:' || u.username || u.password || u.port) return null;
+            return u;
+        } catch { return null; }
+    }
+    function linkedinHost(u) {
+        return u.hostname === 'www.linkedin.com' || u.hostname === 'linkedin.com';
+    }
+    function companyProfile(value) {
+        const u = publicUrl(value);
+        if (!u || !linkedinHost(u)) return null;
+        const m = u.pathname.match(/^\/company\/([a-z0-9][a-z0-9_-]*)(?:\/|$)/i);
+        return m ? {slug: m[1].toLowerCase(), url: 'https://www.linkedin.com/company/' + m[1].toLowerCase() + '/'} : null;
+    }
+    function applicationEvidence(value) {
+        let u = publicUrl(value);
+        if (!u) return null;
+        if (linkedinHost(u) && /^\/safety\/go\/?$/.test(u.pathname)) {
+            const targets = u.searchParams.getAll('url');
+            if (targets.length !== 1 || !/^https:\/\//i.test(targets[0])) return null;
+            u = publicUrl(targets[0]);
+        }
+        if (!u || linkedinHost(u) || u.hostname.endsWith('.linkedin.com')) return null;
+        const host = u.hostname;
+        const first = u.pathname.split('/')[1] || '';
+        let ats = null, account = null;
+        const pathPlatforms = {
+            'boards.greenhouse.io':'greenhouse', 'job-boards.greenhouse.io':'greenhouse',
+            'jobs.lever.co':'lever', 'jobs.eu.lever.co':'lever',
+            'jobs.ashbyhq.com':'ashby', 'apply.workable.com':'workable',
+            'jobs.smartrecruiters.com':'smartrecruiters'
+        };
+        if (Object.hasOwn(pathPlatforms, host)) {
+            ats = pathPlatforms[host];
+            if (/^[a-z0-9][a-z0-9_-]*$/i.test(first)) account = first;
+            if (ats === 'greenhouse' && first === 'embed') account = null;
+        } else {
+            const workday = host.match(/^([a-z0-9-]+)\.wd\d+\.myworkdayjobs\.com$/i);
+            if (workday) { ats = 'workday'; account = workday[1]; }
+        }
+        return {host, ats, account, url: u.origin + u.pathname};
+    }
+    function cardJobId(card) {
+        const ids = new Set();
+        for (const link of card.querySelectorAll('a[href]')) {
+            const u = publicUrl(link.getAttribute('href'));
+            if (!u || !linkedinHost(u)) continue;
+            const match = u.pathname.match(/^\/jobs\/view\/(?:[^/]*-)?(\d+)\/?$/);
+            if (match) ids.add(match[1]);
+        }
+        const key = (card.getAttribute('componentkey') || '').match(/^job-card-component-ref-(\d+)$/);
+        if (key) ids.add(key[1]);
+        return ids.size === 1 ? [...ids][0] : null;
+    }
+
+    // User-triggered export of loaded job cards only. Selected detail evidence
+    // stays separate: LinkedIn can temporarily show a previous job during navigation.
+    function collectEvidence(root = document, pageUrl = location.href) {
+        const cards = [...root.querySelectorAll(CONFIG.cardSelector)].filter(card =>
+            !card.parentElement?.closest(CONFIG.cardSelector));
+        const rows = [];
+        for (const card of cards) {
+            const info = extractCompany(card);
+            if (!info) continue;
+            const profiles = [...new Map([...card.querySelectorAll('a[href]')]
+                .map(a => companyProfile(a.getAttribute('href'))).filter(Boolean)
+                .map(p => [p.slug, p])).values()];
+            const profile = profiles.length === 1 ? profiles[0] : null;
+            rows.push({
+                jobId: cardJobId(card),
+                company: info.name,
+                linkedinProfile: profile,
+                profileAmbiguous: profiles.length > 1,
+                observedLabel: sponsorIndex.size ? getSponsorStatus(info.name).label : null
+            });
+        }
+        const outsideCards = a => !a.closest(CONFIG.cardSelector);
+        const companyCandidates = [...new Map([...root.querySelectorAll('a[aria-label^="Company,"]')]
+            .filter(outsideCards).map(a => {
+                const profile = companyProfile(a.getAttribute('href'));
+                const name = a.getAttribute('aria-label').replace(/^Company,\s*/, '').replace(/\.$/, '').trim();
+                return profile && name ? {name, ...profile} : null;
+            }).filter(Boolean).map(p => [p.slug + '|' + p.name, p])).values()];
+        const applyCandidates = [...new Map([...root.querySelectorAll('a[aria-label="Apply on company website"]')]
+            .filter(outsideCards).map(a => applicationEvidence(a.getAttribute('href')))
+            .filter(Boolean).map(a => [a.url, a])).values()];
+        const u = publicUrl(pageUrl);
+        const hint = u && linkedinHost(u) ? u.searchParams.get('currentJobId') || u.pathname.match(/^\/jobs\/view\/(\d+)\/?$/)?.[1] : null;
+        return {
+            schemaVersion: 1,
+            scriptVersion: '1.4.1',
+            capturedAt: new Date().toISOString(),
+            registerDate: CONFIG.registerDate,
+            registerLoaded: !!sponsorIndex.size,
+            rows,
+            selectedDetailObservation: {
+                jobIdHint: /^\d+$/.test(hint || '') ? hint : null,
+                companyCandidates,
+                applyCandidates,
+                binding: 'unverified; do not merge with card or use as sponsor proof without review'
+            }
+        };
+    }
+
+    function exportEvidence() {
+        GM_setClipboard(JSON.stringify(collectEvidence(), null, 2), 'text');
+    }
+
     function extractCompany(card) {
 
         // Prefer visible company profile links.
@@ -1368,7 +1495,7 @@
             </strong>
 
             <div id="uk-sponsor-version">
-                v1.4.0
+                v1.4.1
             </div>
 
             <div>
@@ -1546,12 +1673,14 @@
 
         createPanel();
 
+        GM_registerMenuCommand('Copy loaded job evidence (JSON)', exportEvidence);
+
         startObserver();
 
         loadRegister();
 
         log(
-            'UK Sponsor Checker v1.4.0 initialized.'
+            'UK Sponsor Checker v1.4.1 initialized.'
         );
     }
 
