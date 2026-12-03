@@ -132,7 +132,7 @@ def test_generic_careers_crawler_follows_same_site_job_links_for_jsonld(monkeypa
             return detail_html
         raise AssertionError(f"Unexpected URL fetched: {url}")
 
-    monkeypatch.setattr(jobs, "fetch_text", fake_fetch)
+    monkeypatch.setattr(jobs, "fetch_public_page", lambda url: (fake_fetch(url), url))
     result = jobs.fetch_jsonld_site({
         "company_name": "Acme",
         "careers_url": root_url,
@@ -149,7 +149,7 @@ def test_jsonld_crawler_avoids_external_hosts(monkeypatch):
     root_url = "https://careers.acme.example/careers"
     html = '<a href="https://other.example/jobs/123">Support Engineer</a>'
     requested = []
-    monkeypatch.setattr(jobs, "fetch_text", lambda url: requested.append(url) or html)
+    monkeypatch.setattr(jobs, "fetch_public_page", lambda url: (requested.append(url) or html, url))
 
     assert jobs.fetch_jsonld_site({"company_name": "Acme", "careers_url": root_url}) == []
     assert requested == [root_url]
