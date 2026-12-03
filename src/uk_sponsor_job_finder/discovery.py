@@ -48,6 +48,7 @@ AGGREGATOR_HOSTS = {
     "linkedin.com", "indeed.com", "glassdoor.com", "totaljobs.com", "reed.co.uk",
     "ziprecruiter.com", "monster.com", "talent.com", "jooble.org", "adzuna.co.uk",
     "simplyhired.com", "jobrapido.com", "bebee.com",
+    "wikipedia.org", "fandom.com", "companieshouse.gov.uk", "gov.uk",
 }
 
 
@@ -226,6 +227,10 @@ def _candidate_for_result(company_name: str, result: dict[str, str]) -> dict | N
     # become a company mapping merely because the sponsor name is common.
     if not matched_tokens:
         return None
+    # Snippet-only matches on unrelated domains frequently refer to namesakes.
+    title_match = any(re.search(rf"\b{re.escape(token)}\b", title.casefold()) for token in tokens)
+    if not host_match and not title_match:
+        return None
 
     score = 20 + min(30, len(matched_tokens) * 15)
     reasons = [f"company-name match: {', '.join(matched_tokens[:4])}"]
@@ -287,6 +292,12 @@ def discover_one(company_name: str, results: list[dict[str, str]]) -> dict:
     ]
     # Prefer a supported job-board URL, then a clearly labelled careers page,
     # then a company home page. Never elevate this heuristic to verified status.
+    unique = {}
+    for candidate in candidates:
+        key = candidate["candidate_url"]
+        if key not in unique or unique[key]["confidence_score"] < candidate["confidence_score"]:
+            unique[key] = candidate
+    candidates = list(unique.values())
     candidates.sort(
         key=lambda item: (
             item["confidence_score"],
@@ -331,6 +342,9 @@ def discover_register(
     output_file = Path(output_path)
     state = json.loads(state_file.read_text(encoding="utf-8")) if state_file.exists() else {"checked": {}}
     checked = state.setdefault("checked", {})
+    # Keep durable mappings, not duplicate raw search payloads.
+    for old in checked.values():
+        old.pop("search_results", None)
 
     _, all_rows = read_register(register_path)
     sponsors = filter_sponsor_rows(all_rows)
@@ -418,6 +432,7 @@ def discover_register(
                     if old.get("candidate") and not record.get("candidate"):
                         # A search miss does not invalidate a previously found board.
                         record = dict(old, last_checked=record["last_checked"], last_search_status="not_found")
+                    record.pop("search_results", None)
                     record.pop("retry_after", None)
                     record.pop("search_error", None)
                     record["search_query"] = query
@@ -425,14 +440,15 @@ def discover_register(
                     record.update(priority_metadata.get(key, {}))
                     checked[key] = record
                     print(f"[{record['status']}] {name}")
-            checkpoint()
+            if offset % (workers * 4 * 8) == 0 or halted.is_set():
+                checkpoint()
             if halted.is_set():
                 print("Search provider refused or throttled requests; stopping this batch.", file=sys.stderr)
                 break
     checkpoint()
 
     records = sorted(
-        checked.values(),
+        (record for key, record in checked.items() if key in seen),
         key=lambda item: (
             item.get("status", "") != "candidate_found",
             item.get("sponsor_name", "").casefold(),
