@@ -6,6 +6,8 @@ employer/ATS listing can make a job visible. No search-engine scraping.
 from __future__ import annotations
 
 import argparse
+import csv
+import io
 import json
 import re
 import sys
@@ -26,6 +28,7 @@ from .sponsors import read_register, filter_sponsor_rows
 
 SEARCH = "https://api.yubhub.co/search"
 FEED = "https://feeds.yubhub.co/facet/city/london.json"
+SNAPSHOT = "https://raw.githubusercontent.com/ConorsCode/open-jobs-data/main/data/jobs.csv"
 QUERIES = ("support engineer", "product support", "technical support", "application support",
            "software support", "support analyst", "technical account manager",
            "integration engineer", "technical operations", "customer success engineer")
@@ -145,6 +148,8 @@ def canonical(url):
     p = urlsplit(url)
     host = (p.hostname or "").casefold()
     path = unquote(p.path).rstrip("/")
+    if host == "jobs.ashbyhq.com" and path.endswith("/application"):
+        path = path.removesuffix("/application")
     # Workday locale prefixes and Greenhouse legacy host names are equivalent.
     if host.endswith(".myworkdayjobs.com"):
         path = re.sub(r"^/[a-z]{2}-[a-z]{2}/", "/", path, flags=re.I)
@@ -343,6 +348,50 @@ def fetch_json(url):
     return json.loads(payload)
 
 
+def snapshot_leads(cache_path, index, profile, now):
+    """Daily open-job snapshot, refreshed at most every six hours.
+
+    This is a lead source only. Never publish snapshot dates or active status
+    without independently verifying the current employer listing.
+    """
+    cache = Path(cache_path)
+    prior = json.loads(cache.read_text()) if cache.exists() else {}
+    checked = timestamp(prior.get("checked_at"))
+    if checked and checked > now - timedelta(hours=6):
+        return prior.get("jobs", []), prior.get("rows", 0), None
+    try:
+        req = Request(SNAPSHOT, headers={"User-Agent": "UKSponsorJobFinder/0.6"})
+        with urlopen(req, timeout=30) as response:
+            payload = response.read(24 * 1024 * 1024 + 1)
+        if len(payload) > 24 * 1024 * 1024:
+            raise ValueError("Snapshot exceeds size cap")
+        reader = csv.DictReader(io.StringIO(payload.decode("utf-8-sig"), newline=""))
+        if not {"company", "title", "locations", "applyUrl", "scrapedAt"}.issubset(reader.fieldnames or []):
+            raise ValueError("Invalid snapshot columns")
+        jobs, count = [], 0
+        for row in reader:
+            count += 1
+            scraped = timestamp(row.get("scrapedAt"))
+            if not scraped or scraped < now - timedelta(days=2) or scraped > now + timedelta(hours=1):
+                continue
+            job = decode_row(row)
+            if not job or not employer_match(job["company"], index):
+                continue
+            if not london_job(job, profile) or not rank_jobs([job], profile):
+                continue
+            job["discovery_provider"] = "Open Jobs Data"
+            job["source_reported_date"] = job.get("date_posted", "")
+            # Snapshot dates can be ATS update timestamps, not publication.
+            job["date_posted"] = ""
+            jobs.append(job)
+        write_json_atomic(cache, {"checked_at": now.isoformat(), "rows": count, "jobs": jobs})
+        return jobs, count, None
+    except Exception as exc:
+        # Cached leads still need live validation, and expire after two days.
+        usable = checked and checked > now - timedelta(days=2)
+        return prior.get("jobs", []) if usable else [], prior.get("rows", 0) if usable else 0, str(exc)[:180]
+
+
 def discover():
     # 10 targeted requests + 1 feed. Below the documented 30/minute limit.
     urls = [FEED] + [SEARCH + "?" + urlencode({"q": q, "country": "GB", "city": "London",
@@ -366,7 +415,8 @@ def direct_source_key(source):
     return (source.get("ats", ""), source.get("board", ""), source.get("region", "global"))
 
 
-def run(register, profile_path, configured_path, output_path, summary_path, *, max_checks=100):
+def run(register, profile_path, configured_path, output_path, summary_path, *, max_checks=150,
+        snapshot_cache="data/job_snapshot_cache.json"):
     if not 1 <= max_checks <= 200:
         raise ValueError("max_checks must be 1..200")
     started = time.monotonic()
@@ -390,8 +440,10 @@ def run(register, profile_path, configured_path, output_path, summary_path, *, m
 
     with ThreadPoolExecutor(max_workers=12) as pool:
         search_task = pool.submit(discover)
+        snapshot_task = pool.submit(snapshot_leads, snapshot_cache, index, profile, now)
         direct = list(pool.map(read_board, direct_sources))
         raw, errors = search_task.result()
+        snapshot, snapshot_count, snapshot_error = snapshot_task.result()
 
     direct_jobs = []
     direct_by_url = {}
@@ -414,7 +466,7 @@ def run(register, profile_path, configured_path, output_path, summary_path, *, m
             direct_by_url[canonical(job["url"])] = (source, rows)
     leads = {}
     prior_by_url = {canonical(j["url"]): j for j in previous if public_job_url(j.get("url", ""))}
-    for item in [*direct_jobs, *(decode_row(row) for row in raw), *previous]:
+    for item in [*direct_jobs, *(decode_row(row) for row in raw), *snapshot, *previous]:
         if not item or not fresh(item, now):
             continue
         match = employer_match(item["company"], index)
@@ -490,6 +542,8 @@ def run(register, profile_path, configured_path, output_path, summary_path, *, m
     write_json_atomic(output, verified)
     summary = {"source_rows": len(raw), "source_errors": errors,
                "configured_board_rows": direct_count, "configured_board_errors": direct_errors,
+               "snapshot_rows": snapshot_count, "snapshot_matched_leads": len(snapshot),
+               "snapshot_error": snapshot_error,
                "matched_leads": len(leads),
                "checked": len(ordered), "verified_open": len(verified), "finished_at": utcnow().isoformat(),
                "elapsed_seconds": round(time.monotonic() - started, 2)}
@@ -505,9 +559,10 @@ def main():
     parser.add_argument("--configured", default="data/career_sources.json")
     parser.add_argument("--out", default="docs/data/fresh-jobs.json")
     parser.add_argument("--summary", default="data/fresh_jobs_summary.json")
-    parser.add_argument("--max-checks", type=int, default=100)
+    parser.add_argument("--max-checks", type=int, default=150)
+    parser.add_argument("--snapshot-cache", default="data/job_snapshot_cache.json")
     args = parser.parse_args()
-    run(args.register, args.profile, args.configured, args.out, args.summary, max_checks=args.max_checks)
+    run(args.register, args.profile, args.configured, args.out, args.summary, max_checks=args.max_checks, snapshot_cache=args.snapshot_cache)
     return 0
 
 
