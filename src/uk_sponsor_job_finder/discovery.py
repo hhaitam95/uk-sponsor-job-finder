@@ -363,7 +363,7 @@ def linked_career_candidates(name: str, homepage: str, html: str) -> list[dict]:
             continue
         if not ats and not any(term in (parsed.path + " " + label).casefold() for term in CAREER_TERMS):
             continue
-        if ats and board.casefold() in {"job", "jobs", "j", "careers", "apply"}:
+        if ats == "workable" and board.casefold() in {"job", "jobs", "j", "apply"}:
             continue
         result = _candidate_for_result(name, {"url": url, "title": f"{name} {label}", "snippet": ""})
         if result is None:
