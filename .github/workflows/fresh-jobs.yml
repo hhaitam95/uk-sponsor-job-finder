@@ -10,7 +10,7 @@ on:
       - "docs/index.html"
       - "tests/test_job_first.py"
   schedule:
-    - cron: "11 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:

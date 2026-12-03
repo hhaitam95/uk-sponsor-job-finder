@@ -263,3 +263,49 @@ The 1,000-source refresh cap is a throughput limit: up to 6,000 sources/day
 at the current schedule. As the source registry grows, increase scan
 capacity or move scheduling and durable state to a dedicated worker/database.
 Do not equate scanning an employer with finding a live matching vacancy.
+
+
+## Fresh jobs first (default)
+
+The fast workflow searches targeted London support roles using the public
+[YubHub search API](https://yubhub.co/developers/api-reference/) and London
+feed, and simultaneously checks the small configured set of employer ATS
+boards. Data by [YubHub](https://yubhub.co) (CC BY 4.0). No API key, account,
+paid search API or cloud query service is required. The search interface
+permits 30 requests/minute per IP; a scan uses 10 targeted search requests
+and one London feed request. Free feeds can be cached for an hour.
+
+The fast workflow is separate from the bulk sponsor-directory import and
+does not wait for it. It runs on a 15-minute GitHub Actions schedule on
+main after merge. Schedules are best effort; GitHub queueing, upstream
+refresh delays and outages can delay discovery or publication.
+
+Only jobs with positive employer-listing evidence are visible:
+- Current structured employer ATS membership, or matching original
+  JobPosting with a future closing date or application control.
+- Workday detail must explicitly return canApply=true, matching vacancy
+  URL/title, and an unexpired closing date when supplied.
+- Current London sponsor name/unique legal-suffix or configured brand
+  mapping and relevant London location. Licence is not proof of sponsorship.
+- Closed, expired, missing, or inconclusive listings are omitted.
+- No legacy manual leads or stale cached jobs are displayed.
+- Original posting date, first-seen date and most recent check are separate.
+  Greenhouse updated_at is not a posting date. Unknown dates remain unknown.
+- The website loads the small fresh-jobs.json file first, sorts confirmed
+  posting dates newest first, and hides jobs 45 minutes after verification
+  if no new successful scan has refreshed them.
+
+Run locally:
+
+```bash
+python -m uk_sponsor_job_finder.job_first \
+  --register SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv
+```
+
+The feature-branch smoke tests processed 136 job-search rows and 2,791
+configured-board rows in a 4.71-second scan, yielding six currently listed
+matches. Timing is measured for the scan itself, excluding CI queue, setup,
+tests, commit and Pages deployment. These were not six newly posted roles.
+Coverage is limited to the available free sources; additional job boards
+can be integrated where automated access and republication are permitted.
+The optional slow directory workflow is now manual-only.

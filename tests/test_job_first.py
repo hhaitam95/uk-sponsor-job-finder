@@ -55,3 +55,31 @@ def test_jsonld_feed_and_query_identity():
            "jobLocation": {"address": {"addressLocality": "London", "addressCountry": "GB"}}}
     assert jf.decode_row(jf.extract_rows({"jobs": [row]})[0])["location"] == "London, GB"
     assert not jf.same_job("https://acme.test/job?id=1", "https://acme.test/job?id=2")
+
+
+def test_workday_requires_explicit_can_apply_and_valid_deadline(monkeypatch):
+    url = "https://acme.wd1.myworkdayjobs.com/en-US/External/job/London/Product-Support_R1"
+    job = dict(JOB, url=url)
+    seen = []
+    info = {"title": JOB["title"], "externalUrl": url, "canApply": True,
+            "startDate": "2026-12-02", "endDate": "2026-12-31",
+            "location": "London, United Kingdom", "jobDescription": "<p>Support SaaS</p>"}
+    def fetch(endpoint):
+        seen.append(endpoint)
+        return {"jobPostingInfo": info}
+    monkeypatch.setattr(jf, "fetch_json", fetch)
+    result = jf.validate(job, None, NOW)
+    assert result["date_posted"].startswith("2026-12-02")
+    assert result["availability_evidence"].startswith("Workday")
+    assert seen == ["https://acme.wd1.myworkdayjobs.com/wday/cxs/acme/External/job/London/Product-Support_R1"]
+    info["canApply"] = False
+    assert jf.validate(job, None, NOW) is None
+    info["canApply"] = True
+    info["endDate"] = "2026-12-01"
+    assert jf.validate(job, None, NOW) is None
+
+
+def test_non_uk_london_and_invalid_expiry_are_rejected():
+    assert not jf.london_job(dict(JOB, location="London, Ontario, Canada"), {})
+    assert jf.london_job(JOB, {})
+    assert not jf.fresh(dict(JOB, valid_through="unknown deadline"), NOW)
