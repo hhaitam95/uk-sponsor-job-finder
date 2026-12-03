@@ -1,0 +1,378 @@
+"""Fast, free job-first discovery with fail-closed employer-page verification.
+
+YubHub is a discovery source (CC BY 4.0); only evidence on the original
+employer/ATS listing can make a job visible. No search-engine scraping.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import time
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import urlencode, urlsplit, unquote
+from urllib.request import Request, urlopen
+
+from .bulk_discovery import legal_key, valid_key
+from .discovery import detect_ats, normalise, parse_date, write_json_atomic, RequestPacer
+from .jobs import fetch_source_jobs, _jsonld_jobs, _JsonLdExtractor, _walk_jsonld, strip_html
+from .matching import load_profile, rank_jobs
+from .public_web import fetch_public_page
+from .sponsors import read_register, filter_sponsor_rows
+
+SEARCH = "https://api.yubhub.co/search"
+FEED = "https://feeds.yubhub.co/facet/city/london.json"
+QUERIES = ("support engineer", "product support", "technical support", "application support",
+           "software support", "support analyst", "technical account manager",
+           "integration engineer", "technical operations", "customer success engineer")
+CLOSED = re.compile(r"(?:this (?:job|position|vacancy|posting) (?:is )?(?:no longer (?:available|open)|closed|filled|expired)|"
+                    r"(?:we are|we're) no longer accepting applications|applications (?:are|have) (?:now )?closed|"
+                    r"job (?:not found|no longer available)|this job has (?:expired|been filled))", re.I)
+ATS = {"greenhouse", "lever", "ashby", "smartrecruiters", "teamtailor", "recruitee", "workable", "workday"}
+
+
+def utcnow():
+    return datetime.now(timezone.utc)
+
+
+def timestamp(value):
+    if not value:
+        return None
+    if isinstance(value, (int, float)) or str(value).isdigit():
+        try:
+            v = float(value)
+            return datetime.fromtimestamp(v / 1000 if v > 1e11 else v, timezone.utc)
+        except (ValueError, OverflowError, OSError):
+            return None
+    return parse_date(str(value))
+
+
+def text(value):
+    if isinstance(value, dict):
+        return str(value.get("name") or value.get("display_name") or value.get("primary") or "")
+    return str(value or "")
+
+
+def first(row, *keys):
+    for key in keys:
+        if row.get(key) not in (None, "", [], {}):
+            return row[key]
+    return ""
+
+
+def location_text(value):
+    if isinstance(value, list):
+        return "; ".join(location_text(item) for item in value)
+    if isinstance(value, dict):
+        address = value.get("address", value)
+        if isinstance(address, dict):
+            return ", ".join(str(address[k]) for k in ("addressLocality", "addressRegion", "addressCountry",
+                             "city", "region", "country", "country_code") if address.get(k))
+        return text(address)
+    return text(value)
+
+
+def extract_rows(payload):
+    if isinstance(payload, list):
+        return payload
+    if isinstance(payload, dict):
+        if payload.get("@type") == "JobPosting":
+            return [payload]
+        for key in ("jobs", "results", "data", "items", "@graph", "jobPostings"):
+            if key in payload and isinstance(payload[key], (list, dict)):
+                return extract_rows(payload[key])
+    raise ValueError("Unrecognized public job feed schema")
+
+
+def decode_row(row):
+    if not isinstance(row, dict):
+        return None
+    company = text(first(row, "hiringOrganization", "company", "companyName", "company_name", "employer", "employer_name", "organization"))
+    url = text(first(row, "applyUrl", "apply_url", "applicationUrl", "application_url",
+                     "sourceUrl", "source_url", "originalUrl", "original_url", "jobUrl", "job_url", "url"))
+    title = text(first(row, "title", "jobTitle", "job_title", "name"))
+    location = location_text(first(row, "jobLocation", "location", "locations", "locationText", "location_text"))
+    if not location:
+        location = ", ".join(filter(None, (text(row.get("city")), text(row.get("country")))))
+    if not company or not title or not location or not public_job_url(url):
+        return None
+    if str(row.get("status", "")).casefold() in {"closed", "expired", "inactive", "filled", "archived"}:
+        return None
+    if row.get("active") is False or row.get("is_active") is False or row.get("isListed") is False:
+        return None
+    return {"company": company, "title": title, "location": location, "url": url,
+            "description": strip_html(text(first(row, "description", "jobDescription", "job_description", "summary"))),
+            "date_posted": text(first(row, "datePosted", "date_posted", "posted_at", "postedAt")),
+            "valid_through": text(first(row, "validThrough", "valid_through", "expires_at", "closing_date")),
+            "source_first_seen": text(first(row, "firstSeen", "first_seen", "first_seen_at", "firstSeenAt")),
+            "discovery_provider": "YubHub"}
+
+
+def public_job_url(url):
+    try:
+        p = urlsplit(url)
+        return bool(p.scheme == "https" and p.hostname and not p.username and not p.password
+                    and p.port in (None, 443) and p.path.strip("/")
+                    and not any(p.hostname == x or p.hostname.endswith("." + x) for x in
+                                ("yubhub.co", "indeed.com", "linkedin.com", "glassdoor.com", "reed.co.uk", "adzuna.co.uk")))
+    except (ValueError, TypeError):
+        return False
+
+
+def source_for(job):
+    url = job["url"]
+    ats, board = detect_ats(url)
+    if ats not in ATS or not board:
+        return None
+    p = urlsplit(url)
+    # Workable's /j/<id> is a job link, not an account identifier.
+    if ats == "workable" and board in {"j", "job", "jobs", "apply"}:
+        return None
+    root = f"https://{p.hostname}/{board}"
+    if ats == "teamtailor":
+        root = f"https://{p.hostname}/jobs"
+    if ats == "recruitee":
+        root = f"https://{p.hostname}"
+    return {"ats": ats, "board": board, "careers_url": root, "company_name": job["company"],
+            "region": "eu" if p.hostname == "jobs.eu.lever.co" else "global"}
+
+
+def canonical(url):
+    p = urlsplit(url)
+    host = (p.hostname or "").casefold()
+    path = unquote(p.path).rstrip("/")
+    # Workday locale prefixes and Greenhouse legacy host names are equivalent.
+    if host.endswith(".myworkdayjobs.com"):
+        path = re.sub(r"^/[a-z]{2}-[a-z]{2}/", "/", path, flags=re.I)
+    if host == "boards.greenhouse.io":
+        host = "job-boards.greenhouse.io"
+    return host, path
+
+
+def same_job(url, other):
+    if not public_job_url(url) or not public_job_url(other):
+        return False
+    return canonical(url) == canonical(other)
+
+
+def sponsor_index(register, configured):
+    _, rows = read_register(register)
+    sponsors = {normalise(r["Organisation Name"]): r["Organisation Name"] for r in filter_sponsor_rows(rows)}
+    idx = defaultdict(set)
+    for name in sponsors.values():
+        key = legal_key(name)
+        if valid_key(key) and len(key.replace(" ", "")) >= 4:
+            idx[key].add(name)
+    aliases = defaultdict(set)
+    for row in configured:
+        name = sponsors.get(normalise(row.get("sponsor_name", "")))
+        if name and row.get("company_name"):
+            aliases[normalise(row["company_name"])].add(name)
+    return sponsors, idx, aliases
+
+
+def employer_match(company, index):
+    sponsors, idx, aliases = index
+    key = normalise(company)
+    if key in sponsors:
+        return sponsors[key], "Exact register name"
+    names = aliases.get(key, set())
+    if len(names) == 1:
+        return next(iter(names)), "Configured brand mapping"
+    names = idx.get(legal_key(company), set())
+    if len(names) == 1:
+        return next(iter(names)), "Unique legal-suffix name match; confirm employing entity"
+    return None
+
+
+def fresh(job, now):
+    end = timestamp(job.get("valid_through"))
+    posted = timestamp(job.get("date_posted"))
+    return not ((end and end <= now) or (posted and posted > now + timedelta(days=1)))
+
+
+def explicit_open_page(job, html, url, now):
+    """Require a matching JobPosting plus positive deadline or application evidence.
+
+    A plain 200, login screen or generic careers landing page is insufficient.
+    """
+    visible = strip_html(html)
+    if CLOSED.search(visible):
+        return None
+    parser = _JsonLdExtractor()
+    parser.feed(html)
+    for block in parser.blocks:
+        try:
+            payload = json.loads(block)
+        except (ValueError, TypeError):
+            continue
+        for item in _walk_jsonld(payload):
+            if normalise(text(item.get("title"))) != normalise(job["title"]):
+                continue
+            declared_url = item.get("url")
+            if declared_url and not same_job(str(declared_url), url):
+                continue
+            end = timestamp(item.get("validThrough"))
+            if end and end <= now:
+                continue
+            # Explicit future deadline or a live application control is required.
+            # Do not infer open status merely because JSON-LD is present.
+            if not end and not re.search(r"<(?:a|button)\b[^>]*>[\s\S]{0,100}?\b(?:apply now|apply for (?:this|the) (?:job|role|position)|apply online)\b", html, re.I):
+                continue
+            original_company = text(item.get("hiringOrganization"))
+            if original_company and legal_key(original_company) != legal_key(job["company"]):
+                continue
+            result = dict(job, url=url, availability_evidence="Matching employer job page and application evidence")
+            if item.get("datePosted"):
+                result["date_posted"] = str(item["datePosted"])
+            if item.get("validThrough"):
+                result["valid_through"] = str(item["validThrough"])
+            location = location_text(item.get("jobLocation"))
+            if location:
+                result["location"] = location
+            return result
+    return None
+
+
+def validate(job, board_jobs, now):
+    source = source_for(job)
+    if source and board_jobs is not None:
+        for item in board_jobs:
+            if same_job(job["url"], item.get("url", "")):
+                if normalise(item.get("title")) != normalise(job["title"]):
+                    continue
+                result = dict(job, location=item.get("location") or job["location"],
+                              availability_evidence="Present in current employer ATS listings",
+                              source_url=source["careers_url"], ats=source["ats"])
+                # Only use known creation dates. Greenhouse updated_at is NOT posted_at.
+                if source["ats"] in {"ashby", "lever", "recruitee", "workable", "smartrecruiters", "teamtailor"} and item.get("date_posted"):
+                    posted = timestamp(item["date_posted"])
+                    if posted:
+                        result["date_posted"] = posted.isoformat()
+                if item.get("description"):
+                    result["description"] = item["description"]
+                return result
+        # A complete structured board without this job is not an active listing.
+        # Workday is a targeted/partial search, so absence is inconclusive.
+        if source["ats"] not in {"workday"}:
+            return None
+    try:
+        html, final_url = fetch_public_page(job["url"])
+    except (OSError, ValueError, TimeoutError):
+        return None
+    if not same_job(job["url"], final_url):
+        return None
+    return explicit_open_page(job, html, final_url, now)
+
+
+def fetch_json(url):
+    req = Request(url, headers={"Accept": "application/json", "User-Agent": "UKSponsorJobFinder/0.5"})
+    with urlopen(req, timeout=15) as response:
+        payload = response.read(8 * 1024 * 1024 + 1)
+    if len(payload) > 8 * 1024 * 1024:
+        raise ValueError("Job feed too large")
+    return json.loads(payload)
+
+
+def discover():
+    # 10 targeted requests + 1 feed. Below the documented 30/minute limit.
+    urls = [FEED] + [SEARCH + "?" + urlencode({"q": q, "country": "GB", "city": "London",
+                                             "page": 1, "perPage": 100}) for q in QUERIES]
+    def get(url):
+        try:
+            rows = extract_rows(fetch_json(url))
+            return rows, None
+        except Exception as exc:
+            return [], str(exc)[:180]
+    rows, failures = [], []
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for result, error in pool.map(get, urls):
+            rows.extend(result)
+            if error:
+                failures.append(error)
+    return rows, failures
+
+
+def run(register, profile_path, configured_path, output_path, summary_path, *, max_checks=100):
+    started = time.monotonic()
+    now = utcnow()
+    configured = json.loads(Path(configured_path).read_text()).get("sources", [])
+    index = sponsor_index(register, configured)
+    profile = load_profile(profile_path)
+    output = Path(output_path)
+    previous = json.loads(output.read_text()) if output.exists() else []
+    raw, errors = discover()
+    leads = {}
+    for item in [*previous, *(decode_row(row) for row in raw)]:
+        if not item or not fresh(item, now):
+            continue
+        match = employer_match(item["company"], index)
+        if not match:
+            continue
+        if not rank_jobs([item], profile):
+            continue
+        key = canonical(item["url"])
+        if key in leads:
+            continue
+        item = dict(item, sponsor_name=match[0], sponsor_match_method=match[1])
+        leads[key] = item
+    # Prefer newest known posting dates, never use discovery dates as posting dates.
+    ordered = sorted(leads.values(), key=lambda j: timestamp(j.get("date_posted")) or datetime.min.replace(tzinfo=timezone.utc), reverse=True)[:max_checks]
+    sources = {}
+    for job in ordered:
+        source = source_for(job)
+        if source:
+            sources[source["careers_url"]] = source
+    def board_fetch(source):
+        try:
+            return source["careers_url"], fetch_source_jobs(source)
+        except Exception:
+            return source["careers_url"], None
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        boards = dict(pool.map(board_fetch, sources.values()))
+    def verify(job):
+        source = source_for(job)
+        try:
+            return validate(job, boards.get(source["careers_url"]) if source else None, now)
+        except Exception:
+            return None
+    verified = []
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for result in pool.map(verify, ordered):
+            if not result or not fresh(result, now):
+                continue
+            result.update(last_verified_at=utcnow().isoformat(), scan_status="current",
+                          source_type="job_first", first_seen_at=result.get("first_seen_at") or now.isoformat(),
+                          sponsorship_caveat="Employer name matched to London sponsor register; vacancy-specific sponsorship not confirmed.")
+            ranked = rank_jobs([result], profile)
+            if ranked:
+                verified.append(ranked[0])
+    verified.sort(key=lambda j: (timestamp(j.get("date_posted")) or datetime.min.replace(tzinfo=timezone.utc), j["match_score"]), reverse=True)
+    write_json_atomic(output, verified)
+    summary = {"source_rows": len(raw), "source_errors": errors, "matched_leads": len(leads),
+               "checked": len(ordered), "verified_open": len(verified), "finished_at": utcnow().isoformat(),
+               "elapsed_seconds": round(time.monotonic() - started, 2)}
+    write_json_atomic(Path(summary_path), summary)
+    print(json.dumps(summary, indent=2))
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--register", required=True)
+    parser.add_argument("--profile", default="config/job_profile.json")
+    parser.add_argument("--configured", default="data/career_sources.json")
+    parser.add_argument("--out", default="docs/data/fresh-jobs.json")
+    parser.add_argument("--summary", default="data/fresh_jobs_summary.json")
+    parser.add_argument("--max-checks", type=int, default=100)
+    args = parser.parse_args()
+    run(args.register, args.profile, args.configured, args.out, args.summary, max_checks=args.max_checks)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
