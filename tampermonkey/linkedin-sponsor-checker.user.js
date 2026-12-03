@@ -1,0 +1,1290 @@
+
+// ==UserScript==
+// @name         UK Skilled Worker Sponsor Checker
+// @namespace    https://github.com/hhaitam95/uk-sponsor-job-finder
+// @version      1.2.0
+// @description  Checks LinkedIn jobs against the UK Skilled Worker sponsor register.
+// @author       Haitam
+// @match        https://www.linkedin.com/jobs/*
+// @grant        GM_xmlhttpRequest
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @connect      raw.githubusercontent.com
+// @run-at       document-idle
+// ==/UserScript==
+
+(function () {
+    'use strict';
+
+    // ==========================================
+    // CONFIGURATION
+    // ==========================================
+
+    const CONFIG = {
+        csvUrl: 'https://raw.githubusercontent.com/hhaitam95/uk-sponsor-job-finder/refs/heads/main/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv',
+
+        registerDate: '2026-12-02',
+
+        cacheKey: 'uk_sponsor_register_v2',
+        cacheDuration: 24 * 60 * 60 * 1000,
+
+        cardSelector: 'div[componentkey^="job-card-component-ref-"]',
+
+        scanDelay: 120,
+        debug: false
+    };
+
+    const BADGE = 'uk-sponsor-badge';
+    const PANEL = 'uk-sponsor-panel';
+
+    let sponsorIndex = new Map();
+    let aliasIndex = new Map();
+
+    let loading = false;
+    let generation = 0;
+    let timer = null;
+
+    let source = '';
+    let warning = '';
+
+    // ==========================================
+    // CSV PARSER
+    // ==========================================
+
+    function parseCSV(text) {
+        const rows = [];
+
+        let row = [];
+        let field = '';
+        let quoted = false;
+
+        text = text.replace(/^\uFEFF/, '');
+
+        for (let i = 0; i < text.length; i++) {
+            const c = text[i];
+            const next = text[i + 1];
+
+            if (c === '"') {
+
+                if (quoted && next === '"') {
+                    field += '"';
+                    i++;
+                } else {
+                    quoted = !quoted;
+                }
+
+            } else if (c === ',' && !quoted) {
+
+                row.push(field.trim());
+                field = '';
+
+            } else if (
+                (c === '\r' || c === '\n') && !quoted
+            ) {
+
+                if (c === '\r' && next === '\n') {
+                    i++;
+                }
+
+                row.push(field.trim());
+
+                if (row.some(Boolean)) {
+                    rows.push(row);
+                }
+
+                row = [];
+                field = '';
+
+            } else {
+
+                field += c;
+
+            }
+        }
+
+        if (quoted) {
+            throw new Error(
+                'Malformed CSV: unclosed quoted field.'
+            );
+        }
+
+        row.push(field.trim());
+
+        if (row.some(Boolean)) {
+            rows.push(row);
+        }
+
+        return rows;
+    }
+
+    // ==========================================
+    // COMPANY NAME NORMALIZATION
+    // ==========================================
+
+    function words(name) {
+        return String(name || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/&/g, ' and ')
+            .replace(/[’']/g, '')
+            .replace(/[^a-z0-9]+/g, ' ')
+            .trim()
+            .replace(/\s+/g, ' ');
+    }
+
+    function normalizeCompany(name) {
+        return words(name).replace(/\s+/g, '');
+    }
+
+    // ==========================================
+    // IMPROVED COMPANY ALIAS MATCHING
+    //
+    // Retool UK Limited -> retool
+    // Retool (UK) Ltd -> retool
+    // Retool United Kingdom Limited -> retool
+    // ==========================================
+
+    function alias(name) {
+        let value = words(name);
+        let previous;
+
+        do {
+            previous = value;
+
+            // Remove legal company suffixes.
+
+            value = value.replace(
+                /\s+(?:limited|ltd|llp|plc|incorporated|inc|llc|l l p|p l c|l t d)$/,
+                ''
+            ).trim();
+
+            // Remove geographical suffixes.
+
+            value = value.replace(
+                /\s+(?:uk|u k|united kingdom|great britain|gb)$/,
+                ''
+            ).trim();
+
+        } while (value !== previous);
+
+        return value.replace(/\s+/g, '');
+    }
+
+    // ==========================================
+    // REGISTER INDEX
+    // ==========================================
+
+    function buildIndex(csv) {
+        const rows = parseCSV(csv);
+
+        if (rows.length < 2) {
+            throw new Error(
+                'CSV contains no sponsor records.'
+            );
+        }
+
+        const headers = rows[0].map(
+            x => x.trim().toLowerCase()
+        );
+
+        const nameIndex = headers.indexOf(
+            'organisation name'
+        );
+
+        const townIndex = headers.indexOf(
+            'town/city'
+        );
+
+        const ratingIndex = headers.indexOf(
+            'type & rating'
+        );
+
+        const routeIndex = headers.indexOf(
+            'route'
+        );
+
+        if (
+            [nameIndex, ratingIndex, routeIndex]
+                .some(i => i < 0)
+        ) {
+            throw new Error(
+                'Unexpected CSV headers: ' +
+                rows[0].join(', ').slice(0, 180)
+            );
+        }
+
+        const exact = new Map();
+        const aliases = new Map();
+
+        for (let i = 1; i < rows.length; i++) {
+
+            const row = rows[i];
+
+            const name = row[nameIndex] || '';
+            const key = normalizeCompany(name);
+
+            if (!key || !row[routeIndex]) {
+                continue;
+            }
+
+            if (!exact.has(key)) {
+                exact.set(key, {
+                    names: new Set(),
+                    routes: new Map(),
+                    towns: new Set()
+                });
+            }
+
+            const entry = exact.get(key);
+
+            entry.names.add(name.trim());
+
+            const route = row[routeIndex]
+                .toLowerCase()
+                .trim();
+
+            if (!entry.routes.has(route)) {
+                entry.routes.set(route, new Set());
+            }
+
+            if (row[ratingIndex]) {
+                entry.routes
+                    .get(route)
+                    .add(row[ratingIndex].trim());
+            }
+
+            if (townIndex >= 0 && row[townIndex]) {
+                entry.towns.add(
+                    row[townIndex].trim()
+                );
+            }
+
+            // Build secondary alias index.
+
+            const aliasKey = alias(name);
+
+            if (aliasKey) {
+
+                if (!aliases.has(aliasKey)) {
+                    aliases.set(
+                        aliasKey,
+                        new Set()
+                    );
+                }
+
+                aliases.get(aliasKey).add(key);
+            }
+        }
+
+        if (!exact.size) {
+            throw new Error(
+                'No usable organisations found in CSV.'
+            );
+        }
+
+        return {
+            exact,
+            aliases
+        };
+    }
+
+    // ==========================================
+    // SPONSOR LOOKUP
+    // ==========================================
+
+    function getSponsorStatus(name) {
+
+        const exactKey = normalizeCompany(name);
+
+        let entry = sponsorIndex.get(exactKey);
+        let possible = false;
+
+        // Step 1: Exact normalized match.
+        // Step 2: Legal/geographical alias match.
+
+        if (!entry) {
+
+            const aliasKey = alias(name);
+            const candidates = aliasIndex.get(aliasKey);
+
+            if (!candidates || !candidates.size) {
+
+                return {
+                    status: 'missing',
+
+                    label: '? NO NAME MATCH',
+
+                    detail: [
+                        'LinkedIn company: ' + name,
+                        'No matching company name found.',
+                        'The employer may use a different trading or legal name.',
+                        'Register snapshot: ' + CONFIG.registerDate
+                    ].join('\n')
+                };
+            }
+
+            // Multiple possible legal entities.
+
+            if (candidates.size !== 1) {
+
+                const matches = [...candidates]
+                    .map(key => sponsorIndex.get(key))
+                    .filter(Boolean);
+
+                const skilledMatches = matches.filter(
+                    match => match.routes.has(
+                        'skilled worker'
+                    )
+                );
+
+                const preferred = skilledMatches.length
+                    ? skilledMatches
+                    : matches;
+
+                const names = preferred
+                    .flatMap(match => [...match.names]);
+
+                return {
+                    status: 'other',
+
+                    label: skilledMatches.length
+                        ? '? ' + skilledMatches.length +
+                          ' POSSIBLE SPONSOR MATCHES'
+                        : '? MULTIPLE POSSIBLE MATCHES',
+
+                    detail: [
+                        'LinkedIn company: ' + name,
+                        'Possible registered organisations:',
+                        ...names.slice(0, 20),
+                        'Verify the actual legal employer.'
+                    ].join('\n')
+                };
+            }
+
+            entry = sponsorIndex.get(
+                [...candidates][0]
+            );
+
+            possible = true;
+        }
+
+        const skilled = entry.routes.get(
+            'skilled worker'
+        );
+
+        const ratings = skilled
+            ? [...skilled]
+            : [];
+
+        const registeredNames = [...entry.names]
+            .join(' / ');
+
+        const ratingText = ratings.join(', ')
+            || 'Rating unavailable';
+
+        const detail = [
+            'LinkedIn company: ' + name,
+
+            'Registered organisation: ' +
+                registeredNames,
+
+            'Registered routes: ' +
+                [...entry.routes.keys()].join(', '),
+
+            'Skilled Worker rating: ' +
+                (ratings.join(', ') || 'None listed'),
+
+            'Registered towns: ' +
+                ([...entry.towns].join(', ') ||
+                    'Not specified'),
+
+            'Register snapshot: ' +
+                CONFIG.registerDate,
+
+            'Match type: ' +
+                (possible
+                    ? 'Possible legal-name match'
+                    : 'Normalized name match'),
+
+            'Confirm the legal employer and vacancy sponsorship before applying.'
+
+        ].join('\n');
+
+        // Alias matches or ambiguous names require review.
+
+        if (
+            possible ||
+            (
+                entry.names.size > 1 &&
+                !entry.names.has(name) &&
+                new Set(
+                    [...entry.names].map(words)
+                ).size > 1
+            )
+        ) {
+
+            return {
+                status: 'other',
+
+                label: skilled
+                    ? '? POSSIBLE SPONSOR: ' +
+                        registeredNames
+                    : '? OTHER ROUTE: ' +
+                        registeredNames,
+
+                detail
+            };
+        }
+
+        // Registered, but not for Skilled Worker.
+
+        if (!skilled) {
+
+            return {
+                status: 'other',
+
+                label: '! OTHER ROUTE ONLY',
+
+                detail
+            };
+        }
+
+        // Check specifically for an A rating.
+
+        const aRated = ratings.some(r =>
+            /\(\s*a rating\s*\)/i.test(r) ||
+            /^a[ -]?rating$/i.test(r)
+        );
+
+        return {
+            status: aRated
+                ? 'verified'
+                : 'other',
+
+            label: aRated
+                ? '✓ SKILLED WORKER · ' + ratingText
+                : '! SKILLED WORKER · ' + ratingText,
+
+            detail
+        };
+    }
+
+    // ==========================================
+    // CROSS-ORIGIN CSV REQUEST
+    // ==========================================
+
+    function fetchRegisterCsv(url) {
+
+        return new Promise((resolve, reject) => {
+
+            GM_xmlhttpRequest({
+
+                method: 'GET',
+
+                url,
+
+                timeout: 30000,
+
+                anonymous: true,
+
+                headers: {
+                    'Cache-Control': 'no-cache'
+                },
+
+                onload(response) {
+
+                    if (
+                        response.status < 200 ||
+                        response.status >= 300
+                    ) {
+
+                        reject(
+                            new Error(
+                                'HTTP ' +
+                                response.status +
+                                ' from GitHub'
+                            )
+                        );
+
+                        return;
+                    }
+
+                    const csv =
+                        response.responseText || '';
+
+                    if (!csv.trim()) {
+
+                        reject(
+                            new Error(
+                                'GitHub returned an empty file.'
+                            )
+                        );
+
+                        return;
+                    }
+
+                    resolve(csv);
+                },
+
+                onerror() {
+
+                    reject(
+                        new Error(
+                            'GitHub request failed. Check Tampermonkey permissions.'
+                        )
+                    );
+                },
+
+                ontimeout() {
+
+                    reject(
+                        new Error(
+                            'GitHub request timed out after 30 seconds.'
+                        )
+                    );
+                },
+
+                onabort() {
+
+                    reject(
+                        new Error(
+                            'GitHub request was aborted.'
+                        )
+                    );
+                }
+            });
+        });
+    }
+
+    // ==========================================
+    // TAMPERMONKEY CACHE
+    // ==========================================
+
+    function readCache() {
+
+        try {
+
+            const cached = GM_getValue(
+                CONFIG.cacheKey,
+                null
+            );
+
+            return cached &&
+                cached.url === CONFIG.csvUrl &&
+                typeof cached.csv === 'string'
+                ? cached
+                : null;
+
+        } catch (error) {
+
+            console.warn(
+                '[UK Sponsor Checker] Cache read failed:',
+                error
+            );
+
+            return null;
+        }
+    }
+
+    function saveCache(csv) {
+
+        try {
+
+            GM_setValue(
+                CONFIG.cacheKey,
+                {
+                    url: CONFIG.csvUrl,
+                    timestamp: Date.now(),
+                    csv
+                }
+            );
+
+        } catch (error) {
+
+            warning = ' · Cache unavailable';
+
+            console.warn(
+                '[UK Sponsor Checker] Cache write failed:',
+                error
+            );
+        }
+    }
+
+    function installIndex(data, label) {
+
+        sponsorIndex = data.exact;
+        aliasIndex = data.aliases;
+
+        generation++;
+
+        source = label;
+
+        log(
+            'Loaded organisations:',
+            sponsorIndex.size
+        );
+
+        log(
+            'Loaded aliases:',
+            aliasIndex.size
+        );
+    }
+
+    // ==========================================
+    // LOAD REGISTER
+    // ==========================================
+
+    async function loadRegister(force = false) {
+
+        if (loading) return;
+
+        loading = true;
+        warning = '';
+
+        updateButton();
+
+        setStatus(
+            'Loading sponsor register...'
+        );
+
+        const cached = readCache();
+
+        try {
+
+            if (
+                !force &&
+                cached &&
+                Date.now() - cached.timestamp <
+                    CONFIG.cacheDuration
+            ) {
+
+                try {
+
+                    installIndex(
+                        buildIndex(cached.csv),
+                        'cached'
+                    );
+
+                } catch (error) {
+
+                    console.warn(
+                        '[UK Sponsor Checker] Invalid cache:',
+                        error
+                    );
+                }
+            }
+
+            if (force || !sponsorIndex.size) {
+
+                setStatus(
+                    'Downloading sponsor register from GitHub...'
+                );
+
+                const csv = await fetchRegisterCsv(
+                    CONFIG.csvUrl
+                );
+
+                setStatus(
+                    'Building company index...'
+                );
+
+                const data = buildIndex(csv);
+
+                installIndex(
+                    data,
+                    'downloaded'
+                );
+
+                saveCache(csv);
+            }
+
+        } catch (error) {
+
+            console.error(
+                '[UK Sponsor Checker]',
+                error
+            );
+
+            warning =
+                ' · Refresh failed: ' +
+                error.message;
+
+            // Fall back to an older cached register.
+
+            if (!sponsorIndex.size && cached) {
+
+                try {
+
+                    installIndex(
+                        buildIndex(cached.csv),
+                        'older cache'
+                    );
+
+                } catch (_) {
+
+                    // Cache is invalid.
+                }
+            }
+
+            if (!sponsorIndex.size) {
+
+                setStatus(
+                    'Error: ' + error.message
+                );
+            }
+
+        } finally {
+
+            loading = false;
+
+            updateButton();
+
+            if (sponsorIndex.size) {
+                processCards();
+            }
+        }
+    }
+
+    // ==========================================
+    // LINKEDIN COMPANY EXTRACTION
+    // ==========================================
+
+    function extractCompany(card) {
+
+        // Prefer visible company profile links.
+
+        const link = [
+            ...card.querySelectorAll(
+                'a[href*="/company/"]'
+            )
+        ].find(a =>
+            (a.innerText ||
+                a.textContent ||
+                '').trim()
+        );
+
+        if (link) {
+
+            return {
+                name: (
+                    link.innerText ||
+                    link.textContent
+                ).trim(),
+
+                anchor: link
+            };
+        }
+
+        // LinkedIn's current card structure:
+        // p[0] = Job title
+        // p[1] = Company name
+        // p[2] = Location
+
+        const paragraphs =
+            card.querySelectorAll('p');
+
+        const companyParagraph = paragraphs[1];
+
+        if (!companyParagraph) {
+            return null;
+        }
+
+        const name = (
+            companyParagraph.innerText ||
+            companyParagraph.textContent ||
+            ''
+        ).trim();
+
+        return name
+            ? {
+                name,
+                anchor: companyParagraph
+            }
+            : null;
+    }
+
+    // ==========================================
+    // PROCESS INDIVIDUAL JOB CARD
+    // ==========================================
+
+    function processCard(card) {
+
+        const info = extractCompany(card);
+
+        const existing = card.querySelector(
+            '.' + BADGE
+        );
+
+        if (!info) {
+
+            if (existing) {
+                existing.remove();
+            }
+
+            return 'unknown';
+        }
+
+        // Avoid duplicate badges.
+        // Recheck if LinkedIn recycles the card.
+
+        if (
+            existing &&
+            existing.dataset.company === info.name &&
+            existing.dataset.generation ===
+                String(generation)
+        ) {
+
+            return existing.dataset.status;
+        }
+
+        if (existing) {
+            existing.remove();
+        }
+
+        const result = getSponsorStatus(info.name);
+
+        const badge = document.createElement('span');
+
+        badge.className =
+            BADGE +
+            ' uk-sponsor-' +
+            result.status;
+
+        badge.textContent = result.label;
+
+        badge.title = result.detail;
+
+        badge.dataset.company = info.name;
+        badge.dataset.status = result.status;
+        badge.dataset.generation =
+            String(generation);
+
+        info.anchor.insertAdjacentElement(
+            'afterend',
+            badge
+        );
+
+        log(
+            info.name,
+            result
+        );
+
+        return result.status;
+    }
+
+    // ==========================================
+    // PROCESS ALL LOADED JOB CARDS
+    // ==========================================
+
+    function processCards() {
+
+        if (!sponsorIndex.size || loading) {
+            return;
+        }
+
+        // LinkedIn sometimes uses nested elements
+        // with the same componentkey.
+        // Keep only the outermost job card.
+
+        const cards = [
+            ...document.querySelectorAll(
+                CONFIG.cardSelector
+            )
+        ].filter(card =>
+            !card.parentElement?.closest(
+                CONFIG.cardSelector
+            )
+        );
+
+        let verified = 0;
+        let other = 0;
+        let missing = 0;
+        let unknown = 0;
+
+        for (const card of cards) {
+
+            const status = processCard(card);
+
+            if (status === 'verified') {
+                verified++;
+
+            } else if (status === 'other') {
+                other++;
+
+            } else if (status === 'missing') {
+                missing++;
+
+            } else {
+                unknown++;
+            }
+        }
+
+        const statusText = [
+
+            sponsorIndex.size.toLocaleString() +
+                ' registered organisations',
+
+            aliasIndex.size.toLocaleString() +
+                ' searchable aliases',
+
+            'Source: ' + source,
+
+            '',
+
+            cards.length + ' loaded job cards',
+
+            '✓ ' + verified + ' A-rated matches',
+
+            '? ' + other + ' require review',
+
+            '– ' + missing + ' no name match',
+
+            unknown
+                ? unknown + ' unreadable cards'
+                : '',
+
+            cards.length === 0
+                ? 'No compatible job cards found.'
+                : '',
+
+            warning
+
+        ].filter(
+            line => line !== ''
+        ).join('\n');
+
+        setStatus(statusText);
+    }
+
+    // ==========================================
+    // STATUS PANEL
+    // ==========================================
+
+    function setStatus(message) {
+
+        const element = document.getElementById(
+            'uk-sponsor-status'
+        );
+
+        if (
+            element &&
+            element.textContent !== message
+        ) {
+
+            element.textContent = message;
+        }
+    }
+
+    function updateButton() {
+
+        const button = document.getElementById(
+            'uk-sponsor-refresh'
+        );
+
+        if (!button) return;
+
+        button.disabled = loading;
+
+        button.textContent = loading
+            ? 'Loading...'
+            : 'Refresh register';
+    }
+
+    function createPanel() {
+
+        if (document.getElementById(PANEL)) {
+            return;
+        }
+
+        const style = document.createElement('style');
+
+        style.textContent = `
+
+            .${BADGE} {
+                display: table;
+                max-width: 100%;
+                box-sizing: border-box;
+                padding: 3px 7px;
+                margin: 4px 0;
+                border-radius: 4px;
+                font-size: 11px;
+                font-weight: 700;
+                line-height: 1.35;
+                font-family: -apple-system,
+                    BlinkMacSystemFont, sans-serif;
+                cursor: help;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+
+            .uk-sponsor-verified {
+                background: #d1fae5;
+                color: #065f46;
+                border: 1px solid #6ee7b7;
+            }
+
+            .uk-sponsor-other {
+                background: #fef3c7;
+                color: #92400e;
+                border: 1px solid #fcd34d;
+            }
+
+            .uk-sponsor-missing {
+                background: #f3f4f6;
+                color: #4b5563;
+                border: 1px solid #d1d5db;
+            }
+
+            #${PANEL} {
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                z-index: 999999;
+                background: white;
+                color: #111827;
+                border: 1px solid #d1d5db;
+                border-radius: 10px;
+                padding: 12px 15px;
+                box-shadow: 0 4px 18px #0003;
+                font-family: -apple-system,
+                    BlinkMacSystemFont, sans-serif;
+                font-size: 12px;
+                line-height: 1.5;
+                min-width: 210px;
+                max-width: 320px;
+            }
+
+            #${PANEL} button {
+                background: #0a66c2;
+                color: white;
+                border: 0;
+                border-radius: 5px;
+                padding: 6px 10px;
+                cursor: pointer;
+                font-weight: 600;
+                margin-top: 8px;
+            }
+
+            #${PANEL} button:disabled {
+                opacity: .5;
+                cursor: wait;
+            }
+
+            #uk-sponsor-status {
+                white-space: pre-line;
+                overflow-wrap: anywhere;
+                margin-top: 6px;
+                color: #374151;
+            }
+
+            #uk-sponsor-version {
+                font-size: 10px;
+                color: #6b7280;
+            }
+
+        `;
+
+        document.head.appendChild(style);
+
+        const panel = document.createElement('div');
+
+        panel.id = PANEL;
+
+        panel.innerHTML = `
+
+            <strong style="font-size:13px;">
+                🇬🇧 UK Sponsor Checker
+            </strong>
+
+            <div id="uk-sponsor-version">
+                v1.2.0
+            </div>
+
+            <div>
+                Register: ${CONFIG.registerDate}
+            </div>
+
+            <div id="uk-sponsor-status" role="status">
+                Initializing...
+            </div>
+
+            <button
+                id="uk-sponsor-refresh"
+                type="button"
+            >
+                Refresh register
+            </button>
+
+        `;
+
+        document.body.appendChild(panel);
+
+        panel.querySelector('button')
+            .addEventListener(
+                'click',
+                () => loadRegister(true)
+            );
+    }
+
+    // ==========================================
+    // DYNAMIC LINKEDIN CONTENT
+    // ==========================================
+
+    function owned(node) {
+
+        const element = node.nodeType === 1
+            ? node
+            : node.parentElement;
+
+        return !!element?.closest(
+            '#' + PANEL + ', .' + BADGE
+        );
+    }
+
+    function relevant(mutation) {
+
+        // Ignore modifications to our own UI.
+
+        if (owned(mutation.target)) {
+            return false;
+        }
+
+        if (
+            mutation.type === 'characterData' ||
+            mutation.type === 'attributes'
+        ) {
+
+            return (
+                !!mutation.target.parentElement
+                    ?.closest(CONFIG.cardSelector) ||
+
+                !!mutation.target.closest
+                    ?.(CONFIG.cardSelector)
+            );
+        }
+
+        const nodes = [
+
+            ...mutation.addedNodes,
+            ...mutation.removedNodes
+
+        ];
+
+        // Ignore our own badge insertions.
+
+        if (
+            mutation.addedNodes.length &&
+            !mutation.removedNodes.length &&
+            [...mutation.addedNodes].every(owned)
+        ) {
+
+            return false;
+        }
+
+        // Detect updates inside existing cards.
+
+        if (
+            mutation.target.closest
+                ?.(CONFIG.cardSelector)
+        ) {
+
+            return true;
+        }
+
+        // Detect newly loaded job cards.
+
+        return nodes.some(node =>
+
+            node.nodeType === 1 &&
+
+            (
+                node.matches(CONFIG.cardSelector) ||
+
+                node.querySelector(CONFIG.cardSelector)
+            )
+        );
+    }
+
+    function startObserver() {
+
+        const observer = new MutationObserver(
+            mutations => {
+
+                if (
+                    !sponsorIndex.size ||
+                    loading ||
+                    timer !== null ||
+                    !mutations.some(relevant)
+                ) {
+
+                    return;
+                }
+
+                timer = setTimeout(() => {
+
+                    timer = null;
+
+                    processCards();
+
+                }, CONFIG.scanDelay);
+            }
+        );
+
+        observer.observe(document.body, {
+
+            childList: true,
+
+            subtree: true,
+
+            characterData: true,
+
+            attributes: true,
+
+            attributeFilter: [
+                'componentkey',
+                'role',
+                'href'
+            ]
+        });
+
+        log(
+            'LinkedIn observer started.'
+        );
+    }
+
+    // ==========================================
+    // DEBUG UTILITIES
+    // ==========================================
+
+    function log(...args) {
+
+        if (CONFIG.debug) {
+
+            console.log(
+                '[UK Sponsor Checker]',
+                ...args
+            );
+        }
+    }
+
+    // ==========================================
+    // INITIALIZATION
+    // ==========================================
+
+    function init() {
+
+        createPanel();
+
+        startObserver();
+
+        loadRegister();
+
+        log(
+            'UK Sponsor Checker v1.2.0 initialized.'
+        );
+    }
+
+    init();
+
+})();
