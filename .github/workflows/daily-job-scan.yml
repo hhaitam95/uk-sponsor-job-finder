@@ -1,18 +1,6 @@
-name: London Sponsor Job Finder
+name: London Sponsor Directory Maintenance
 
 on:
-  push:
-    branches: [main]
-    # The workflow commits generated JSON itself. Ignore those paths to avoid
-    # a deployment loop while still deploying after source/site changes.
-    paths-ignore:
-      - "docs/data/**"
-      - "data/discovery_state.json"
-      - "data/discovery_scan_state.json"
-      - "data/bulk_discovery_summary.json"
-      - "reports/**"
-  schedule:
-    - cron: "25 */4 * * *"
   workflow_dispatch:
     inputs:
       search_limit:
