@@ -1,6 +1,6 @@
 # Project context and handover
 
-Last updated: 2026-12-03. Active project: LinkedIn Tampermonkey sponsor checker. Canonical repository: https://github.com/hhaitam95/uk-sponsor-job-finder/tree/main/tampermonkey . Read current main and this document before changing anything. Current code and actual test results take precedence over this handover.
+Last updated: 2026-12-04. Active project: LinkedIn Tampermonkey sponsor checker. Canonical repository: https://github.com/hhaitam95/uk-sponsor-job-finder/tree/main/tampermonkey . Read current main and this document before changing anything. Current code and actual test results take precedence over this handover.
 
 ## Objective and constraints
 
@@ -105,3 +105,11 @@ Next: independently review the changed candidates and adjudicate unseen employer
 User priority: fast application triage, simple badges, no new classification architecture. Removed the early recruitment-agency return and appended its warning to every existing sponsor result, so exact, related, likely, possible, other route, conflicting, non-A and unresolved outcomes remain visible. No changes to matching/index/network/permissions or badge layout. JSON schema remains 2; observedLabel includes the combined result. La Fosse mapping upgraded from candidate to documented relationship using https://www.lafosse.com/terms_and_conditions/ , https://www.lafosse.com/privacy/ and https://find-and-update.company-information.service.gov.uk/company/06729790 ; pinned register lists La Fosse Associates Ltd as Worker (A rating), Skilled Worker. Exact reviewed agency names include its two legal suffix spellings. This does not confirm the vacancy's actual employer.
 
 Full pinned-register replay in JS tool runtime: 142569 rows, 286 unique jobs, 240 display names; 16 agency labels changed, all retained warning, 5 revealed A-rated leads (La Fosse documented; Mondrian Alpha, Oho Group and Next Ventures likely; Investigo possible with two candidates); 11 unresolved, not negatives. Zero non-agency label changes. Updated v1.4.6 agency test and corrected its malformed literal-newline CSV fixture; new v1.4.10 test covers exact/related/likely/possible A, B, other route, conflict, unresolved, unchanged ordinary employer and register changes. Both test groups passed in JS runtime. Full Node suite and live browser not run. No claim of overall accuracy or job-level sponsorship. Legacy benchmark categories still count agency warnings as agency for historical comparability. Do not request further manual exports by default. Next: maintain a simple sponsor-first experience and independently review high-impact missed or misleading candidates without adding user-facing complexity.
+
+## v1.4.11 release, 2026-12-04
+
+Candidate counts now include only entities with a single Skilled Worker rating of Worker (A rating). If every A-rated lead also carries a conflicting Skilled Worker rating, the badge flags that conflict. A mixed set lists the unambiguous A-rated leads and retains all entries in the details.
+
+Node 24.22.3 passed all 23 test groups. The pinned register benchmark replayed 286 distinct jobs and 240 display names with the same classification totals as v1.4.10. The reviewed pilot recovered 10/10 known A-rated leads and flagged 5/5 reviewed agencies. Index build took 2.35 seconds and the lookup sweep took 51 ms in this run.
+
+Headless Chromium exercised the complete script on both saved LinkedIn layouts (the same 25 cards), with Tampermonkey APIs simulated and the pinned CSV supplied locally. All 25 company names matched the sample in each layout. A recycled card updated to the expected exact-name badge, warm startup made zero register requests, and manual refresh produced one register request without duplicate badges. Live authenticated LinkedIn, extension permissions and optional third-party careers investigations were outside this fixture check.

@@ -434,3 +434,21 @@ test('v1.4.10 sponsor result survives recruitment warnings for every register ou
     assert.match(changed.label,/NO A-RATED SKILLED WORKER/);
     assert.match(changed.label,/RECRUITMENT AGENCY/);
 });
+
+test('candidate badges count only entities with an unambiguous A rating', () => {
+    const e = engine();
+    const rows = [
+        'Organisation Name,Town/City,County,Type & Rating,Route',
+        'Kandji UK Limited,London,,Worker (A rating),Skilled Worker',
+        'Kandji UK Limited,Leeds,,Worker (B rating),Skilled Worker'
+    ];
+    e.installIndex(e.buildIndex(rows.join('\n')), 'test');
+    for (const brand of ['Iru', 'Kandji']) {
+        assert.match(e.getSponsorStatus(brand).label, /CONFLICTING SKILLED WORKER RATINGS/);
+    }
+    rows.push('Kandji Services Ltd,London,,Worker (A rating),Skilled Worker');
+    e.installIndex(e.buildIndex(rows.join('\n')), 'test');
+    const mixed = e.getSponsorStatus('Kandji');
+    assert.equal(mixed.label, 'POSSIBLE A-RATED: Kandji Services Ltd');
+    assert.equal(mixed.candidates.length, 2);
+});

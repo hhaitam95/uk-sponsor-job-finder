@@ -4,7 +4,7 @@
 
 ## Source and installation
 
-The canonical installable file is [`linkedin-sponsor-checker.user.js`](linkedin-sponsor-checker.user.js). Current version: **v1.4.4**.
+The canonical installable file is [`linkedin-sponsor-checker.user.js`](linkedin-sponsor-checker.user.js). Current version: **v1.4.11**.
 
 For cross-chat continuity, read [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md) before making changes.
 
@@ -15,6 +15,12 @@ To install or update:
 4. Reload LinkedIn Jobs and confirm the displayed version and sponsor-register status.
 
 Commit each subsequent change to the same file on main, bump the userscript version, and document the changes. Keep the script self-contained and copy/paste-installable. No build step, paid APIs, account credentials or server required.
+
+## Reading the badge
+
+Start with **A-RATED · EXACT REGISTER NAME**. A **related entity** badge identifies a documented group company. **Likely** and **possible** badges show names to check. Hover over a badge to see the registered names, ratings and match reasons. For a recruitment agency, check who will employ you. **Unresolved** means the checker could not identify the employer reliably.
+
+The panel shows the register snapshot date. Refresh downloads that same snapshot. Check the vacancy itself for sponsorship terms.
 
 ## Shared register
 
