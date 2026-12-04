@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         UK Skilled Worker Sponsor Checker
 // @namespace    https://github.com/hhaitam95/uk-sponsor-job-finder
-// @version      1.4.11
+// @version      2.0.0
 // @description  Checks LinkedIn jobs against the UK Skilled Worker sponsor register.
 // @author       Haitam
 // @match        https://www.linkedin.com/jobs/*
@@ -11,6 +11,8 @@
 // @grant        GM_setValue
 // @grant        GM_registerMenuCommand
 // @grant        GM_setClipboard
+// @connect      www.gov.uk
+// @connect      assets.publishing.service.gov.uk
 // @connect      raw.githubusercontent.com
 // @connect      find-and-update.company-information.service.gov.uk
 // @connect      *
@@ -25,9 +27,10 @@
     // ==========================================
 
     const CONFIG = {
+        publicationUrl: 'https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers',
         csvUrl: 'https://raw.githubusercontent.com/hhaitam95/uk-sponsor-job-finder/refs/heads/main/SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv',
 
-        registerDate: '2026-12-02',
+        pinnedDate: '2026-12-02',
 
         cacheKey: 'uk_sponsor_register_v2',
         cacheDuration: 24 * 60 * 60 * 1000,
@@ -52,6 +55,7 @@
     let generation = 0;
     let timer = null;
 
+    let registerDate = null;
     let source = '';
     let warning = '';
 
@@ -866,7 +870,7 @@
         const related = rated.filter(r => r.reasons.includes('Documented brand relationship'));
         const details = [
             'LinkedIn company: ' + name,
-            'Register snapshot: ' + CONFIG.registerDate,
+            'Register snapshot: ' + registerDate,
             'Scope: full UK register; Skilled Worker / Worker (A rating).',
             ...records.slice(0,20).map(r => describeEntry(r.entry) + ' [' + r.reasons.join('; ') + ']'),
             records.length > 20 ? (records.length - 20) + ' additional candidates not shown' : '',
@@ -932,7 +936,7 @@
     // CROSS-ORIGIN CSV REQUEST
     // ==========================================
 
-    function fetchRegisterCsv(url) {
+    function fetchRegisterText(url) {
 
         return new Promise((resolve, reject) => {
 
@@ -961,7 +965,7 @@
                             new Error(
                                 'HTTP ' +
                                 response.status +
-                                ' from GitHub'
+                                ' from ' + new URL(url).hostname
                             )
                         );
 
@@ -975,7 +979,7 @@
 
                         reject(
                             new Error(
-                                'GitHub returned an empty file.'
+                                'Register source returned an empty file.'
                             )
                         );
 
@@ -989,7 +993,7 @@
 
                     reject(
                         new Error(
-                            'GitHub request failed. Check Tampermonkey permissions.'
+                            'Register request failed. Check Tampermonkey permissions.'
                         )
                     );
                 },
@@ -998,7 +1002,7 @@
 
                     reject(
                         new Error(
-                            'GitHub request timed out after 30 seconds.'
+                            'Register request timed out after 30 seconds.'
                         )
                     );
                 },
@@ -1007,7 +1011,7 @@
 
                     reject(
                         new Error(
-                            'GitHub request was aborted.'
+                            'Register request was aborted.'
                         )
                     );
                 }
@@ -1019,6 +1023,23 @@
     // TAMPERMONKEY CACHE
     // ==========================================
 
+    function officialCsvDate(value) {
+        try {
+            const url = new URL(value);
+            if (url.origin !== 'https://assets.publishing.service.gov.uk' ||
+                url.username || url.password || url.search || url.hash) return null;
+            return url.pathname.match(/^\/media\/[^/]+\/[^/]*?(\d{4}-\d{2}-\d{2})\.csv$/i)?.[1] || null;
+        } catch { return null; }
+    }
+
+    function officialAttachment(html) {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const urls = new Set([...doc.querySelectorAll('a[href]')]
+            .map(a => a.getAttribute('href')).filter(officialCsvDate));
+        if (urls.size !== 1) throw new Error('Could not identify one dated official register CSV.');
+        return [...urls][0];
+    }
+
     function readCache() {
 
         try {
@@ -1029,7 +1050,7 @@
             );
 
             return cached &&
-                cached.url === CONFIG.csvUrl &&
+                (cached.url === CONFIG.csvUrl || officialCsvDate(cached.url)) &&
                 typeof cached.csv === 'string'
                 ? cached
                 : null;
@@ -1045,14 +1066,14 @@
         }
     }
 
-    function saveCache(csv) {
+    function saveCache(url, csv) {
 
         try {
 
             GM_setValue(
                 CONFIG.cacheKey,
                 {
-                    url: CONFIG.csvUrl,
+                    url,
                     timestamp: Date.now(),
                     csv
                 }
@@ -1112,90 +1133,44 @@
 
         const cached = readCache();
 
+        function useSnapshot(url, csv, label) {
+            const data = buildIndex(csv);
+            registerDate = officialCsvDate(url) || CONFIG.pinnedDate;
+            installIndex(data, label);
+            document.getElementById('uk-sponsor-date').textContent = registerDate;
+        }
+
+        function useCache() {
+            if (!cached) return false;
+            try {
+                useSnapshot(cached.url, cached.csv, cached.url === CONFIG.csvUrl ? 'pinned fallback' : 'official cache');
+                return true;
+            } catch { return false; }
+        }
+
         try {
+            const age = cached ? Date.now() - cached.timestamp : Infinity;
+            if (!force && cached && officialCsvDate(cached.url) &&
+                age >= 0 && age < CONFIG.cacheDuration && useCache()) return;
 
-            if (
-                !force &&
-                cached &&
-                Date.now() - cached.timestamp <
-                    CONFIG.cacheDuration
-            ) {
-
-                try {
-
-                    installIndex(
-                        buildIndex(cached.csv),
-                        'cached'
-                    );
-
-                } catch (error) {
-
-                    console.warn(
-                        '[UK Sponsor Checker] Invalid cache:',
-                        error
-                    );
-                }
-            }
-
-            if (force || !sponsorIndex.size) {
-
-                setStatus(
-                    'Downloading sponsor register from GitHub...'
-                );
-
-                const csv = await fetchRegisterCsv(
-                    CONFIG.csvUrl
-                );
-
-                setStatus(
-                    'Building company index...'
-                );
-
-                const data = buildIndex(csv);
-
-                installIndex(
-                    data,
-                    'downloaded'
-                );
-
-                saveCache(csv);
-            }
-
+            setStatus('Checking the official GOV.UK register...');
+            const url = officialAttachment(await fetchRegisterText(CONFIG.publicationUrl));
+            setStatus('Downloading the official register...');
+            const csv = await fetchRegisterText(url);
+            useSnapshot(url, csv, 'GOV.UK');
+            saveCache(url, csv);
         } catch (error) {
-
-            console.error(
-                '[UK Sponsor Checker]',
-                error
-            );
-
-            warning =
-                ' · Refresh failed: ' +
-                error.message;
-
-            // Fall back to an older cached register.
-
-            if (!sponsorIndex.size && cached) {
-
+            warning = ' · Official refresh failed: ' + error.message;
+            if (!sponsorIndex.size && !useCache()) {
                 try {
-
-                    installIndex(
-                        buildIndex(cached.csv),
-                        'older cache'
-                    );
-
-                } catch (_) {
-
-                    // Cache is invalid.
+                    const csv = await fetchRegisterText(CONFIG.csvUrl);
+                    useSnapshot(CONFIG.csvUrl, csv, 'pinned fallback');
+                    saveCache(CONFIG.csvUrl, csv);
+                } catch {
+                    document.getElementById('uk-sponsor-date').textContent = 'unavailable';
+                    setStatus('Register unavailable. ' + warning.trim());
                 }
             }
-
-            if (!sponsorIndex.size) {
-
-                setStatus(
-                    'Error: ' + error.message
-                );
-            }
-
         } finally {
 
             loading = false;
@@ -1361,9 +1336,9 @@
         }
         return {
             schemaVersion: 2,
-            scriptVersion: '1.4.11',
+            scriptVersion: '2.0.0',
             capturedAt: new Date().toISOString(),
-            registerDate: CONFIG.registerDate,
+            registerDate,
             registerLoaded: !!sponsorIndex.size,
             rows,
             selectedDetailObservation: {
@@ -1673,7 +1648,7 @@
         const state=profileCorroboration(lead,profile);
         const matches=state==='active-name-and-number-corroborated' ? careersRegisterCandidates([{name:profile.legalName,field:'CompaniesHouse.legalName'}])[0].matches : [];
         const uniqueA=matches.length===1 && matches[0].aRated && !matches[0].ambiguous;
-        return {lead,profile,source,state,agency,registerLoaded:!!sponsorIndex.size,registerDate:CONFIG.registerDate,matches,
+        return {lead,profile,source,state,agency,registerLoaded:!!sponsorIndex.size,registerDate,matches,
             result: state!=='active-name-and-number-corroborated'?'identity-unresolved':agency?'agency-client-unconfirmed':!sponsorIndex.size?'register-unavailable':uniqueA?'corroborated-entity-a-rated-candidate':'corroborated-entity-register-review',
             note:'Companies House corroborates the registered entity, not ownership of the careers site, authenticity of the vacancy or the actual hiring entity. Register lacks company numbers; an exact name is still a candidate.'};
     }
@@ -1869,7 +1844,7 @@
         const active=normalizeCompany(profile.companyStatus)==='active';
         const matches=!conflict&&active?careersRegisterCandidates([{name:profile.legalName,field:'Disclosure.CompaniesHouse.legalName'}])[0].matches:[];
         return {state:conflict?'disclosure-identity-conflict':!active?'disclosed-company-not-active':'disclosed-company-record-found',
-            source,lead,profile,matches,agency,registerDate:CONFIG.registerDate,registerLoaded:!!sponsorIndex.size,
+            source,lead,profile,matches,agency,registerDate,registerLoaded:!!sponsorIndex.size,
             result:'related-entity-lead-only',note:'A public company record does not verify control of this domain or identify the vacancy employer. No automatic brand mapping, sponsor confirmation or job cache.'};
     }
     async function investigateDisclosures(body,data,url,obs) {
@@ -1917,14 +1892,14 @@
         const key=identityJobKey(obs);
         const cached=cachedHiringIdentity(obs,key);
         if (cached) {
-            GM_setClipboard(JSON.stringify({scriptVersion:'1.4.11',selectedDetailObservation:obs,identity:cached},null,2),'text');
+            GM_setClipboard(JSON.stringify({scriptVersion:'2.0.0',selectedDetailObservation:obs,identity:cached},null,2),'text');
             alert('Cached identity evidence copied. No requests sent; sponsor register rechecked locally. Existing badges unchanged. Clear identity cache to force fresh evidence.');
             return;
         }
         if (!confirm('Inspect public careers page for '+company.name+' (job '+obs.jobIdHint+')?\n\n'+url.href+'\n\nConfirm this is the expected public careers site and job. Unbound observations are not cached by vacancy. Up to four anonymous GETs: careers, then either a Companies House name search and profile, or up to two explicitly linked same-origin legal disclosures and one Companies House profile. The public search sends only the structured company name to Companies House. No redirects, login or applications. Results are candidates, not confirmed employers.')) return;
         removeJobEvidence(key);
         resolvingCareers = true;
-        const report = {scriptVersion:'1.4.11', observedAt:new Date().toISOString(), registerDate:CONFIG.registerDate,
+        const report = {scriptVersion:'2.0.0', observedAt:new Date().toISOString(), registerDate,
             registerLoaded:!!sponsorIndex.size, selectedDetailObservation:obs, sourceUrl:url.href,
             status:'unverified', note:'User-selected page; company/job binding and legal hiring entity are not independently confirmed. No badge changes.'};
         try {
@@ -2011,6 +1986,97 @@
     // ==========================================
     // PROCESS INDIVIDUAL JOB CARD
     // ==========================================
+
+    const vacancySelector = '#job-details, .jobs-description__content .jobs-box__html-content, [data-testid="expandable-text-box"]';
+    const vacancyNoteId = 'uk-sponsor-vacancy';
+
+    function vacancyWording(text) {
+        const mentions = [];
+        const lines = text.replace(/\?/g, '?\n').split(/[\n.!;]+/).map(s => s.trim()).filter(Boolean);
+        for (const [index, raw] of lines.entries()) {
+            const line = raw.trim().replace(/\s+/g, ' ');
+            const normalized = line.toLowerCase().replace(/[’‘]/g, "'");
+            const workPermission = /\bright to work in (?:the )?(?:uk|united kingdom) without (?:the need for )?(?:visa )?sponsorship\b/.test(normalized);
+            if (!workPermission && !/\b(?:(?:visa|immigration|skilled worker|work (?:permit|visa)) sponsorship|sponsor (?:a |your |work |skilled worker )?visas?)\b/.test(normalized)) continue;
+            const adjacentCaveat = /^(?:but|however|unless|except|only|subject to|this (?:offer|benefit) (?:only|does not))\b/i.test(lines[index + 1] || '');
+            const qualification = adjacentCaveat || /\b(if|except|unless|only|may|might|subject to|depending|case.by.case|other (?:roles|positions)|previously|formerly)\b/.test(normalized);
+            let state = 'review';
+            if (!qualification) {
+                if (/^this (?:role|position) (?:does not (?:offer|provide)|is not eligible for) (?:uk )?visa sponsorship$/.test(normalized) ||
+                    /^(?:applicants|candidates|you) must (?:already )?have (?:the )?right to work in (?:the )?(?:uk|united kingdom) without (?:the need for )?(?:visa )?sponsorship$/.test(normalized) ||
+                    /^(?:(?:unfortunately|please note)[,:]? )?(?:we (?:cannot|can't|do not|don't|will not|won't|are (?:unable|not able) to) (?:offer|provide) (?:uk )?(?:visa|immigration|skilled worker) sponsorship|(?:uk )?(?:visa|immigration|skilled worker) sponsorship is (?:not available|unavailable|not (?:offered|provided))|no (?:uk )?visa sponsorship(?: available)?)(?: (?:for (?:this|the) (?:role|position)|at (?:this time|present)))?$/.test(normalized) ||
+                    /^we (?:cannot|can't|do not|don't) sponsor (?:work |skilled worker )?visas?(?: for this (?:role|position))?$/.test(normalized)) state = 'refused';
+                else if (/^(?:we (?:offer|provide|can (?:offer|provide)) (?:uk )?(?:visa|immigration|skilled worker) sponsorship|(?:uk )?(?:visa|immigration|skilled worker) sponsorship (?:is )?(?:available|provided|offered))(?: for this (?:role|position))?$/.test(normalized)) state = 'offered';
+            }
+            const evidence = adjacentCaveat ? line + '. ' + lines[index + 1] : line;
+            mentions.push({state, line: evidence.slice(0, 300)});
+        }
+        if (!mentions.length) return {state:'none', quote:''};
+        const states = new Set(mentions.map(m => m.state));
+        return {state:states.size === 1 ? mentions[0].state : 'review',
+            quote:mentions.map(m => m.line).slice(0, 3).join('\n')};
+    }
+
+    function visibleDescription() {
+        const nodes = [...document.querySelectorAll(vacancySelector)].filter(node => {
+            if (!node.getClientRects().length || node.closest(CONFIG.cardSelector)) return false;
+            if (node.matches('#job-details, .jobs-description__content .jobs-box__html-content')) return true;
+            const heading = node.parentElement?.previousElementSibling?.querySelector('h2');
+            return heading?.textContent.trim().toLowerCase() === 'about the job';
+        });
+        const leaves = nodes.filter(node => !nodes.some(other => other !== node && node.contains(other)));
+        return leaves.length === 1 ? leaves[0] : null;
+    }
+
+    function updateVacancyNote() {
+        const description = visibleDescription();
+        let note = document.getElementById(vacancyNoteId);
+        if (!description) {
+            note?.remove();
+            return;
+        }
+        const {state, quote} = vacancyWording(description.innerText);
+        const labels = {
+            offered:'Vacancy says visa sponsorship is available',
+            refused:'Vacancy says visa sponsorship is unavailable',
+            review:'Visa sponsorship mentioned · check wording',
+            none:'No explicit visa sponsorship wording detected'
+        };
+        if (!note) {
+            note = document.createElement('div');
+            note.id = vacancyNoteId;
+            note.style.cssText = 'font-size:13px;font-weight:600;margin:6px 0';
+        }
+        if (note.textContent !== labels[state]) note.textContent = labels[state];
+        if (note.title !== quote) note.title = quote;
+        if (description.previousElementSibling !== note) description.before(note);
+    }
+
+    function observeVacancy() {
+        let pending = false;
+        const selector = vacancySelector + ', h2';
+        function schedule() {
+            if (pending) return;
+            pending = true;
+            setTimeout(() => { pending = false; updateVacancyNote(); }, CONFIG.scanDelay);
+        }
+        new MutationObserver(mutations => {
+            if (pending) return;
+            for (const m of mutations) {
+                const target = m.target.nodeType === 1 ? m.target : m.target.parentElement;
+                const changedContainer = m.type === 'attributes' && (m.oldValue === 'job-details' ||
+                    m.oldValue === 'expandable-text-box' || target?.querySelector('#' + vacancyNoteId));
+                if (changedContainer || target?.closest(selector) || [...m.addedNodes, ...m.removedNodes].some(n =>
+                    n.nodeType === 1 && (n.matches(selector) || n.querySelector(selector)))) {
+                    schedule();
+                    break;
+                }
+            }
+        }).observe(document.body, {subtree:true, childList:true, characterData:true, attributes:true, attributeOldValue:true,
+            attributeFilter:['hidden','aria-hidden','class','style','id','data-testid']});
+        window.addEventListener('popstate', schedule);
+        updateVacancyNote();
+    }
 
     function processCard(card) {
 
@@ -2302,11 +2368,11 @@
             </strong>
 
             <div id="uk-sponsor-version">
-                v1.4.11
+                v2.0.0
             </div>
 
             <div>
-                Register: ${CONFIG.registerDate}
+                Register: <span id="uk-sponsor-date">loading</span>
             </div>
 
             <div id="uk-sponsor-status" role="status">
@@ -2485,11 +2551,12 @@
         GM_registerMenuCommand('Clear verified identity evidence cache', clearIdentityCache);
 
         startObserver();
+        observeVacancy();
 
         loadRegister();
 
         log(
-            'UK Sponsor Checker v1.4.11 initialized.'
+            'UK Sponsor Checker v2.0.0 initialized.'
         );
     }
 

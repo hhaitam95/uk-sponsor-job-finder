@@ -4,7 +4,7 @@
 
 ## Source and installation
 
-The canonical installable file is [`linkedin-sponsor-checker.user.js`](linkedin-sponsor-checker.user.js). Current version: **v1.4.11**.
+The canonical installable file is [`linkedin-sponsor-checker.user.js`](linkedin-sponsor-checker.user.js). Current version: **v2.0.0**.
 
 For cross-chat continuity, read [`PROJECT_CONTEXT.md`](PROJECT_CONTEXT.md) before making changes.
 
@@ -20,14 +20,15 @@ Commit each subsequent change to the same file on main, bump the userscript vers
 
 Start with **A-RATED · EXACT REGISTER NAME**. A **related entity** badge identifies a documented group company. **Likely** and **possible** badges show names to check. Hover over a badge to see the registered names, ratings and match reasons. For a recruitment agency, check who will employ you. **Unresolved** means the checker could not identify the employer reliably.
 
-The panel shows the register snapshot date. Refresh downloads that same snapshot. Check the vacancy itself for sponsorship terms.
+## Vacancy wording
 
-## Shared register
+Open a job to see a separate note beside its English description. The note flags direct offers and refusals of visa sponsorship. Conditional, conflicting or unfamiliar visa sponsorship wording prompts you to check the text. Hover over the note for the matching excerpt. Job cards keep their employer register badges. The note reads only the displayed description and makes no requests.
 
-Reuse the existing Home Office CSV at the repository root:
-`SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-02.csv`.
+## Official register and offline fallback
 
-Match Worker (A rating) and Skilled Worker entries, not Temporary Worker routes. A London vacancy can belong to an employer registered elsewhere in the UK. The userscript indexes the full UK snapshot; job location filtering remains on LinkedIn. Display the register snapshot date and do not claim the snapshot is live.
+The script checks the [GOV.UK worker sponsor register](https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers) on startup when its official cache is missing or at least 24 hours old. **Refresh register** checks immediately. The script downloads the dated CSV linked from that publication and displays the date of the file actually loaded. If the check fails, it keeps the loaded index, tries the saved register, or uses the bundled repository snapshot dated 2 December 2026. The panel reports the failure and the source in use.
+
+Matching covers the full UK register and checks the Skilled Worker route and rating separately. LinkedIn handles the job location and posting date filters.
 
 ## Matching accuracy roadmap
 

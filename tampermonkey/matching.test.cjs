@@ -8,7 +8,7 @@ const source = fs.readFileSync(path.join(__dirname, 'linkedin-sponsor-checker.us
 function engine() {
     const end = /\binit\(\);\s*\}\)\(\);\s*$/;
     assert.match(source, end);
-    return vm.runInNewContext(source.replace(end, 'return {buildIndex, installIndex, getSponsorStatus, companyProfile, applicationEvidence, cardJobId, collectEvidence, careersClaims, careersRegisterCandidates, permittedCareersUrl, parseCompanyProfile, hiringIdentityLeads, profileCorroboration, cleanIdentityCache, currentIdentityResult, disclosureKind, disclosureLinks, disclosureEvidence, disclosureNumberLead, disclosureProfileResult, detailComponentJobId, selectedJobHint, selectedProfileBinding, selectedApplyBinding, identityJobKey, careersRelatedEntityLeads, discoveryHiringName, chSearchUrl, parseCompanySearch, validDiscoveryRecord, discoveryProfileResult};\n})();'), { URL });
+    return vm.runInNewContext(source.replace(end, 'return {vacancyWording, officialCsvDate, buildIndex, installIndex, getSponsorStatus, companyProfile, applicationEvidence, cardJobId, collectEvidence, careersClaims, careersRegisterCandidates, permittedCareersUrl, parseCompanyProfile, hiringIdentityLeads, profileCorroboration, cleanIdentityCache, currentIdentityResult, disclosureKind, disclosureLinks, disclosureEvidence, disclosureNumberLead, disclosureProfileResult, detailComponentJobId, selectedJobHint, selectedProfileBinding, selectedApplyBinding, identityJobKey, careersRelatedEntityLeads, discoveryHiringName, chSearchUrl, parseCompanySearch, validDiscoveryRecord, discoveryProfileResult};\n})();'), { URL });
 }
 test('real register: documented brands, agency and uncertain identities', () => {
     const e = engine();
@@ -451,4 +451,29 @@ test('candidate badges count only entities with an unambiguous A rating', () => 
     const mixed = e.getSponsorStatus('Kandji');
     assert.equal(mixed.label, 'POSSIBLE A-RATED: Kandji Services Ltd');
     assert.equal(mixed.candidates.length, 2);
+});
+
+test('vacancy statements distinguish direct, qualified, mixed and unrelated wording', () => {
+    const e = engine();
+    for (const [text, state] of [
+        ['We offer visa sponsorship for this role.', 'offered'],
+        ['Unfortunately, we cannot provide visa sponsorship.', 'refused'],
+        ['You must have the right to work in the UK without sponsorship.', 'refused'],
+        ['Visa sponsorship may be available.', 'review'],
+        ['Visa sponsorship available?', 'review'],
+        ['Visa sponsorship is available. Only for exceptional candidates.', 'review'],
+        ['This role does not offer visa sponsorship.', 'refused'],
+        ['Visa sponsorship is available only for transfers.', 'review'],
+        ['We offer visa sponsorship. Visa sponsorship is not available for this position.', 'review'],
+        ['We cannot guarantee visa sponsorship.', 'review'],
+        ['We sell event sponsorship packages. UK right to work required.', 'none']
+    ]) assert.equal(e.vacancyWording(text).state, state, text);
+});
+
+test('official register attachment dates require the government asset origin and a dated CSV', () => {
+    const e = engine();
+    const url = 'https://assets.publishing.service.gov.uk/media/abc/Worker_Register_2026-12-04.csv';
+    assert.equal(e.officialCsvDate(url), '2026-12-04');
+    for (const other of [url.replace('gov.uk', 'gov.uk.example.com'), url.replace('https:', 'http:'),
+        url.replace('.csv', '.pdf'), url.replace('2026-12-04', 'latest')]) assert.equal(e.officialCsvDate(other), null);
 });
